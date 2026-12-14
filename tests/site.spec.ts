@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { test, expect } from '@playwright/test';
 
 const routes=['/','/about/','/services/','/classic-cars/','/repair-stories/','/reviews/','/contact/','/privacy/','/services/brakes/','/services/diagnostics/','/services/maintenance/','/services/steering-suspension/','/services/heating-cooling/','/services/transmission/','/guides/understanding-brake-vibration/','/guides/shocks-and-struts/','/guides/check-engine-light/'];
@@ -84,4 +85,223 @@ test('desktop and small-screen layouts fit without horizontal scrolling',async({
    expect(await page.evaluate(()=>document.documentElement.scrollWidth),`${route} at ${width}px`).toBeLessThanOrEqual(width);
   }
  }
+});
+
+test('booking calendar shows available Mountain times, validates notes, and handles a slot that was taken', async ({ page }) => {
+ const slots = [
+  { local_date: '2027-01-29', starts_at: '2027-01-29T15:30:00.000Z' },
+  { local_date: '2027-01-29', starts_at: '2027-01-29T16:30:00.000Z' },
+  { local_date: '2027-02-01', starts_at: '2027-02-01T17:30:00.000Z' },
+  { local_date: '2027-02-02', starts_at: '2027-02-02T16:30:00.000Z' },
+  { local_date: '2027-02-03', starts_at: '2027-02-03T15:30:00.000Z' },
+ ];
+ let submitted = 0;
+ await page.route('https://challenges.cloudflare.com/turnstile/v0/api.js?*', route => route.fulfill({
+  contentType: 'text/javascript',
+  body: "window.turnstile={render:()=> 'test-widget',getResponse:()=> 'test-token',reset:()=>{}}",
+ }));
+ await page.route(url => url.origin === 'https://resellpros.com' && url.pathname === '/api/appointments/online', async route => {
+  const headers = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Content-Type',
+   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS' };
+  if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
+  if (route.request().method() === 'GET') {
+   const params = new URL(route.request().url()).searchParams;
+   if (params.get('view') === 'hours') return route.fulfill({ headers, json: { ok: true, hours: [] } });
+   expect(params.getAll('service').length).toBeGreaterThan(0);
+   expect(params.get('visit')).toBe('wait');
+   return route.fulfill({ headers, json: { ok: true, site_key: 'test', slots: slots.slice(submitted), other_service_days: ['2027-01-31'] } });
+  }
+  const payload = route.request().postDataJSON();
+  expect(payload).toMatchObject({ starts_at: slots[submitted].starts_at, email: 'driver@example.com',
+   phone: '(303) 555-0100', last_name: 'Example', address: { street: '5030 Kipling Street', unit: '', city: 'Wheat Ridge', state: 'CO', zip: '80033' },
+   service_types: ['Alignment', 'Oil Change', 'Pre-purchase inspection', 'Other'], reason: 'A rattle on startup', visit_type: 'wait' });
+  submitted++;
+  return route.fulfill({ headers, status: submitted === 1 ? 409 : 201, json: submitted === 1 ? { ok: false, error: 'slot_taken' } : { ok: true, ends_at: '2027-01-29T18:00:00.000Z', needs_confirmation: true } });
+ });
+ await page.goto('/');
+ await page.getByRole('link', { name: 'Book Appointment' }).click();
+ await expect(page).toHaveURL(/\/appointments\//);
+ const contact = page.getByRole('group', { name: 'Contact information', exact: true });
+ const details = page.getByRole('group', { name: 'Appointment details', exact: true });
+ await expect(contact.getByRole('group', { name: 'Address (optional)', exact: true })).toBeVisible();
+ await expect(details.getByRole('group', { name: 'Date', exact: true })).toBeVisible();
+ await expect(details.getByRole('combobox', { name: 'Time', exact: true })).toBeVisible();
+ await expect(page.getByText('If you add an address, include the street, city, state, and ZIP.', { exact: true })).toHaveCount(0);
+ const submit = page.getByRole('button', { name: 'Request appointment' });
+ const date = details.getByRole('radio', { name: 'Friday, January 29, 2027', exact: true });
+ const time = details.getByRole('combobox', { name: 'Time', exact: true });
+ const service = (name: string) => details.getByRole('checkbox', { name, exact: true });
+ const visit = details.getByRole('combobox', { name: 'Visit preference', exact: true });
+ await expect(submit).toBeEnabled();
+ await expect(time).toBeDisabled();
+ await page.getByLabel('Street address').fill('5030 Kipling Street');
+ await submit.click();
+ await expect(contact.getByLabel('First name')).toBeFocused();
+ await contact.getByLabel('First name').fill('Website test');
+ await submit.click();
+ await expect(contact.getByLabel('Last name')).toBeFocused();
+ await contact.getByLabel('Last name').fill('Example');
+ await submit.click();
+ await expect(contact.getByLabel('Phone number')).toBeFocused();
+ await contact.getByLabel('Phone number').fill('3035550100');
+ await submit.click();
+ await expect(contact.getByLabel('Email', { exact: true })).toBeFocused();
+ await contact.getByLabel('Email', { exact: true }).fill('driver@example.com');
+ await submit.click();
+ await expect(contact.getByLabel('City', { exact: true })).toBeFocused();
+ await contact.getByLabel('City', { exact: true }).fill('Wheat Ridge');
+ await submit.click();
+ await expect(contact.getByLabel('State', { exact: true })).toBeFocused();
+ await contact.getByLabel('State', { exact: true }).fill('CO');
+ await submit.click();
+ await expect(contact.getByLabel('ZIP', { exact: true })).toBeFocused();
+ await contact.getByLabel('ZIP', { exact: true }).fill('80033');
+ await submit.click();
+ await expect(service('Alignment')).toBeFocused();
+ await service('Alignment').check();
+ await submit.click();
+ await expect(visit).toBeFocused();
+ await visit.selectOption('wait');
+ const otherDay = details.getByRole('radio', { name: 'Sunday, January 31, 2027, other services available' });
+ await otherDay.check();
+ await expect(time).toBeDisabled();
+ await expect(page.locator('#booking-day-status')).toContainText('Try a different service or date.');
+ await submit.click();
+ expect(submitted).toBe(0);
+ await expect(details.getByRole('radio', { name: 'Saturday, January 30, 2027, no appointments available' })).toBeDisabled();
+ await details.getByRole('button', { name: 'Next month' }).click();
+ await expect(details.locator('#booking-month')).toHaveText('February 2027');
+ await expect(details.getByRole('radio', { name: 'Wednesday, February 3, 2027', exact: true })).toBeEnabled();
+ await details.getByRole('radio', { name: 'Monday, February 1, 2027', exact: true }).check();
+ await expect(time.locator('option')).toHaveText(['Select a time', '10:30 AM']);
+ await details.getByRole('button', { name: 'Previous month' }).click();
+ await expect(time).toBeDisabled();
+ const notes = details.getByLabel('More information');
+ await expect(notes).toBeVisible();
+ for (const selection of ['Oil Change', 'Pre-purchase inspection']) {
+  await service(selection).check();
+  await expect(notes).not.toHaveAttribute('required', '');
+ }
+ for (const selection of ['Repair', 'Diagnosis', 'Other']) {
+  await service(selection).check();
+  await expect(notes).toBeVisible();
+  await expect(notes).toHaveAttribute('required', '');
+  await service(selection).uncheck();
+  await expect(notes).not.toHaveAttribute('required', '');
+ }
+ await service('Other').check();
+ await submit.click();
+ await expect(date).toBeFocused();
+ await date.check();
+ await submit.click();
+ await expect(time).toBeFocused();
+ await time.selectOption(slots[0].starts_at);
+ await submit.click();
+ await expect(notes).toBeFocused();
+ await notes.fill('A rattle on startup');
+ await contact.getByLabel('First name').fill('Website test');
+ await contact.getByLabel('Last name').fill('Example');
+ await expect(page.getByLabel('Phone number')).toHaveAttribute('required', '');
+ await expect(page.getByLabel('Email', { exact: true })).toHaveAttribute('required', '');
+ await page.getByLabel('Phone number').fill('(303) 214-87238546486');
+ await expect(page.locator('#booking-phone-error')).toBeVisible();
+ await page.getByLabel('Phone number').fill('3035550100');
+ await expect(page.getByLabel('Phone number')).toHaveValue('(303) 555-0100');
+ await page.getByLabel('Email', { exact: true }).fill('driver@example');
+ await expect(page.locator('#booking-email-error')).toBeVisible();
+ await page.getByLabel('Email', { exact: true }).fill('driver@example.com');
+ await expect(page.getByLabel('Unit #', { exact: true })).not.toHaveAttribute('required', '');
+ await page.getByLabel('City', { exact: true }).fill('');
+ await page.getByLabel('Street address').fill('5030 Kipling Street');
+ await page.getByRole('button', { name: 'Request appointment' }).click();
+ await expect(page.locator('#booking-address-error')).toContainText('Enter the city.');
+ expect(submitted).toBe(0);
+ await page.getByLabel('City', { exact: true }).fill('Wheat Ridge');
+ await page.getByLabel('State', { exact: true }).fill('co');
+ await page.getByLabel('ZIP', { exact: true }).fill('80033');
+ await expect(page.getByLabel('State', { exact: true })).toHaveValue('CO');
+ await page.getByRole('button', { name: 'Request appointment' }).click();
+ await expect(page.getByRole('status')).toContainText('That time is no longer available.');
+ await date.check();
+ await expect(page.getByRole('option', { name: '8:30 AM', exact: true })).toHaveCount(0);
+ await page.getByRole('combobox', { name: 'Time', exact: true }).selectOption(slots[1].starts_at);
+ await page.getByRole('button', { name: 'Request appointment' }).click();
+ const heading = page.getByRole('heading', { name: 'Appointment request received.' });
+ const confirmation = page.getByRole('region', { name: 'Appointment request received.' });
+ await expect(heading).toBeFocused();
+ await expect(confirmation.locator('time')).toHaveAttribute('datetime', slots[1].starts_at);
+ await expect(confirmation.getByText('Friday, January 29, 2027', { exact: true })).toBeVisible();
+ await expect(confirmation.getByText('9:30 AM Mountain Time', { exact: true })).toBeVisible();
+ await expect(confirmation.getByRole('link', { name: 'Need to make a change? Call 303-421-1414' })).toHaveAttribute('href', 'tel:+13034211414');
+ await expect(confirmation.getByRole('link', { name: 'Get directions' })).toHaveAttribute('href', /google.com\/maps/);
+ const downloadEvent = page.waitForEvent('download');
+ await confirmation.getByRole('link', { name: 'Add to calendar' }).click();
+ const download = await downloadEvent;
+ expect(download.suggestedFilename()).toBe('nichols-auto-appointment.ics');
+ const calendar = await readFile(await download.path(), 'utf8');
+ expect(calendar).toContain('DTSTART:20270129T163000Z');
+ expect(calendar).toContain('DTEND:20270129T180000Z');
+ expect(calendar).toContain('STATUS:TENTATIVE');
+ expect(calendar).toContain('LOCATION:5030 Kipling Street');
+ await page.setViewportSize({ width: 390, height: 844 });
+ await expect(confirmation).toBeVisible();
+ expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+ expect(submitted).toBe(2);
+});
+
+test('home and contact show Resell Pros hours and holiday closures', async ({ page }) => {
+ const hours = [
+  { local_date: '2027-01-04', opens: '09:30:00', closes: '17:30:00', special: false, closed: false },
+  { local_date: '2027-01-05', opens: null, closes: null, special: true, closed: true },
+ ];
+ await page.route('https://resellpros.com/api/appointments/online?view=hours', route => route.fulfill({
+  headers: { 'Access-Control-Allow-Origin': '*' }, json: { ok: true, hours },
+ }));
+ for (const path of ['/', '/contact/']) {
+  await page.goto(path);
+  const hours = page.locator('[data-shop-hours]');
+  await expect(hours.getByText('9:30 AM–5:30 PM')).toBeVisible();
+  await expect(hours.getByText('Tue, Jan 5 · Special hours')).toBeVisible();
+  await expect(hours.getByText('Closed', { exact: true })).toBeVisible();
+ }
+});
+
+test('same-day limited services direct customers to call and a mixed request shows times', async ({ page }) => {
+ const today = '2027-01-29';
+ const tomorrow = { local_date: '2027-01-30', starts_at: '2027-01-30T15:30:00.000Z' };
+ await page.route('https://challenges.cloudflare.com/turnstile/v0/api.js?*', route => route.fulfill({
+  contentType: 'text/javascript',
+  body: "window.turnstile={render:()=> 'test-widget',getResponse:()=> 'test-token',reset:()=>{}}",
+ }));
+ await page.route(url => url.origin === 'https://resellpros.com' && url.pathname === '/api/appointments/online', route => {
+  const allowed = new URL(route.request().url()).searchParams.getAll('service').includes('Diagnosis');
+  return route.fulfill({ headers: { 'Access-Control-Allow-Origin': '*' }, json: {
+   ok: true, site_key: 'test', phone_only_date: allowed ? null : today, other_service_days: allowed ? [] : [today],
+   slots: allowed ? [{ local_date: today, starts_at: '2027-01-29T16:30:00.000Z' }, tomorrow] : [tomorrow],
+  } });
+ });
+ await page.goto('/appointments/');
+ await page.getByRole('checkbox', { name: 'Oil Change' }).check();
+ await page.getByRole('checkbox', { name: 'Alignment' }).check();
+ await page.getByRole('combobox', { name: 'Visit preference' }).selectOption('wait');
+ const restricted = page.getByRole('radio', { name: 'Friday, January 29, 2027, call for same-day availability' });
+ const banner = page.locator('#booking-phone-only');
+ const phone = banner.getByRole('link', { name: 'Call 303-421-1414' });
+ await expect(banner.getByRole('heading', { name: 'Need an appointment today?' })).toBeVisible();
+ expect((await banner.boundingBox())!.y).toBeLessThan((await page.locator('#booking-date-step').boundingBox())!.y);
+ await page.setViewportSize({ width: 390, height: 844 });
+ await expect(phone).toBeVisible();
+ expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+ await expect(phone).toHaveAttribute('href', 'tel:+13034211414');
+ await restricted.check();
+ const time = page.getByRole('combobox', { name: 'Time', exact: true });
+ await expect(time).toBeDisabled();
+ await expect(time.locator('option')).toHaveText('Call for same-day availability');
+ await page.getByRole('radio', { name: 'Saturday, January 30, 2027', exact: true }).check();
+ await expect(time).toBeEnabled();
+ await page.getByRole('checkbox', { name: 'Diagnosis' }).check();
+ await expect(phone).toBeHidden();
+ await page.getByRole('radio', { name: 'Friday, January 29, 2027', exact: true }).check();
+ await expect(time).toBeEnabled();
+ await expect(time.locator('option')).toHaveText(['Select a time', '9:30 AM']);
 });

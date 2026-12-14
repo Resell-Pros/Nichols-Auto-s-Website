@@ -1,0 +1,70 @@
+---
+import Icon from './Icon.astro';
+import { shop } from '../data/site';
+---
+<section id="booking-confirmation" class="confirmation" aria-labelledby="booking-confirmation-title" hidden>
+  <div class="confirmation-header">
+    <span class="confirmation-check"><Icon name="check"/></span>
+  </div>
+  <div class="confirmation-body">
+    <h2 id="booking-confirmation-title" tabindex="-1">Appointment request received.</h2>
+    <p class="confirmation-intro">Your appointment is awaiting confirmation from the shop.</p>
+    <div class="confirmation-visit">
+      <div class="confirmation-visit-icon"><Icon name="calendar"/></div>
+      <div>
+        <time id="booking-confirmation-time">
+          <span id="booking-confirmation-date"></span>
+          <span id="booking-confirmation-clock"></span>
+        </time>
+        <p>{shop.name} · Wheat Ridge</p>
+      </div>
+    </div>
+    <div class="confirmation-actions">
+      <a id="booking-calendar-download" class="button" download="nichols-auto-appointment.ics"><Icon name="calendar"/> Add to calendar</a>
+      <a class="text-link" href={shop.phoneHref}>Need to make a change? Call {shop.phone}</a>
+    </div>
+    <div class="confirmation-location">
+      <span><Icon name="pin"/> {shop.street} · {shop.city}</span>
+      <a class="text-link" href={shop.maps} target="_blank" rel="noopener noreferrer">Get directions</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .confirmation { overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: #fdfbf5; box-shadow: 0 12px 32px #182d4a18, 0 2px 6px #182d4a12; }
+  .confirmation-header { position: relative; height: clamp(3rem, 6vw, 4.25rem); background: var(--ink); }
+  .confirmation-check {
+    position: absolute; bottom: 0; left: 50%; transform: translate(-50%, 50%);
+    display: grid; place-items: center; width: 4rem; height: 4rem;
+    border-radius: 50%; background: var(--yellow); color: var(--ink);
+    box-shadow: 0 3px 8px #182d4a26;
+  }
+  .confirmation-check :global(svg) { width: 2.4rem; height: 2.4rem; stroke-width: 3; }
+  .confirmation-body { padding: 3.25rem clamp(1rem, 4vw, 3rem) 1.5rem; text-align: center; }
+  .confirmation h2 { font-size: clamp(2.15rem, 3.2vw, 3.4rem); margin: 0; text-wrap: balance; scroll-margin-top: 7rem; }
+  .confirmation h2:focus { outline: none; }
+  .confirmation-intro { margin: .7rem 0 1.5rem; font-size: clamp(1rem, 1.5vw, 1.15rem); }
+  .confirmation-visit {
+    display: flex; align-items: center; gap: clamp(.75rem, 3vw, 1.5rem);
+    padding: clamp(.8rem, 2.5vw, 1.4rem); border: 1px solid var(--line);
+    border-radius: 12px; background: var(--cream); text-align: left;
+  }
+  .confirmation-visit-icon { flex: none; padding-right: clamp(.7rem, 2vw, 1.4rem); border-right: 2px solid var(--yellow); }
+  .confirmation-visit-icon :global(svg) { display: block; width: clamp(1.7rem, 4vw, 3rem); height: auto; }
+  .confirmation-visit time {
+    display: block; font: 700 clamp(1.3rem, 2.5vw, 2.3rem)/1.12 LocalSerif, Georgia, serif;
+    letter-spacing: -.025em; color: var(--ink);
+  }
+  .confirmation-visit time span { display: block; }
+  .confirmation-visit p { margin: .55rem 0 0; }
+  .confirmation-actions, .confirmation-location { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .7rem 1.25rem; }
+  .confirmation-actions { margin: 1.5rem 0; }
+  .confirmation-actions .button { border-radius: 8px; gap: .65rem; min-height: 2.9rem; padding: .6rem 1rem; }
+  .confirmation-location { border-top: 1px solid var(--line); padding-top: 1rem; font-size: .95rem; }
+  .confirmation-location span { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; color: var(--muted); }
+  .confirmation-location :global(svg) { flex: none; width: 1.2rem; height: 1.2rem; }
+  @media (max-width: 540px) {
+    .confirmation-actions { flex-direction: column; }
+    .confirmation-actions .button { justify-content: center; width: 100%; }
+  }
+</style>

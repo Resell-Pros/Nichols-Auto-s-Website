@@ -1,0 +1,192 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import BookingConfirmation from '../components/BookingConfirmation.astro';
+import { shop } from '../data/site';
+
+const bookingApi = import.meta.env.PUBLIC_BOOKING_API || 'https://resellpros.com/api/appointments/online';
+---
+<Base title="Book an appointment" description="Choose an available appointment at Nichols Auto Repair in Wheat Ridge, Colorado.">
+  <section class="page-intro wrap">
+    <h1>Book an <em>appointment.</em></h1>
+    <p>Choose a time that works for you at our Wheat Ridge shop.</p>
+  </section>
+  <section class="contact-grid wrap section-bottom booking-grid">
+    <aside class="booking-location">
+      <div class="contact-detail">
+        <span class="eyebrow">WHEAT RIDGE</span>
+        <h2>{shop.street}</h2>
+        <p>{shop.city}</p>
+        <a class="text-link" href={shop.maps} target="_blank" rel="noopener noreferrer">Get directions <Icon name="pin"/></a>
+      </div>
+      <div class="contact-detail">
+        <h3>Questions about your visit?</h3>
+        <a class="text-link" href={shop.phoneHref}>Call {shop.phone} <Icon name="phone"/></a>
+      </div>
+    </aside>
+    <div id="booking-form-panel" class="contact-form-panel">
+      <form id="booking-form" data-endpoint={bookingApi} novalidate>
+        <fieldset id="booking-fields" disabled>
+          <fieldset class="booking-section">
+            <legend><h2>Contact information</h2></legend>
+            <div class="form-row">
+              <label>First name<input name="first_name" autocomplete="given-name" maxlength="100" required/></label>
+              <label>Last name<input name="last_name" autocomplete="family-name" maxlength="100" required/></label>
+            </div>
+            <div class="form-row">
+              <div><label>Phone number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" placeholder="(303) 555-0123" aria-describedby="booking-phone-hint booking-phone-error" required/></label><p class="small" id="booking-phone-hint">10 digits, optionally preceded by 1.</p><p id="booking-phone-error" class="booking-field-error" aria-live="polite" hidden></p></div>
+              <div><label>Email<input name="email" type="email" autocomplete="email" maxlength="150" placeholder="name@example.com" aria-describedby="booking-email-error" required/></label><p id="booking-email-error" class="booking-field-error" aria-live="polite" hidden></p></div>
+            </div>
+            <fieldset id="booking-address">
+              <legend>Address <span>(optional)</span></legend>
+              <div class="form-row booking-street-row">
+                <label>Street address<input name="street" autocomplete="address-line1" maxlength="100" aria-describedby="booking-address-error"/></label>
+                <label>Unit #<input name="unit" autocomplete="address-line2" maxlength="30" aria-describedby="booking-address-error"/></label>
+              </div>
+              <div class="form-row booking-city-row">
+                <label>City<input name="city" autocomplete="address-level2" maxlength="80" aria-describedby="booking-address-error"/></label>
+                <label>State<input name="state" autocomplete="address-level1" placeholder="CO" maxlength="2" aria-describedby="booking-address-error"/></label>
+                <label>ZIP<input name="zip" autocomplete="postal-code" inputmode="numeric" placeholder="80033" maxlength="10" aria-describedby="booking-address-error"/></label>
+              </div>
+              <p id="booking-address-error" class="booking-field-error" aria-live="polite" hidden></p>
+            </fieldset>
+          </fieldset>
+          <fieldset class="booking-section">
+            <legend><h2>Appointment details</h2></legend>
+            <fieldset class="booking-services" id="booking-services">
+              <legend>Services (select all that apply)</legend>
+              <div class="booking-service-options">
+                {['Alignment', 'Oil Change', 'Diagnosis', 'Repair', 'Pre-purchase inspection', 'Other'].map(service =>
+                  <label><input type="checkbox" name="service_types" value={service}/>{service}</label>
+                )}
+              </div>
+            </fieldset>
+            <label>Visit preference<select name="visit_type" required>
+              <option value="">Select an option</option>
+              <option value="drop_off">Drop off the vehicle</option>
+              <option value="wait">Wait with the vehicle</option>
+            </select></label>
+            <div id="booking-phone-only" class="booking-phone-only" hidden>
+              <div role="status">
+                <h3 class="booking-phone-only-title">Need an appointment today?</h3>
+                <p>Call the shop to check same-day availability for your selected services.</p>
+              </div>
+              <a class="button booking-phone-only-link" href={shop.phoneHref}><Icon name="phone"/> Call {shop.phone}</a>
+            </div>
+            <fieldset id="booking-date-step" disabled>
+              <p>Available times are shown in Mountain time.</p>
+              <fieldset class="booking-calendar" aria-describedby="booking-calendar-help">
+                <legend>Date</legend>
+                <p id="booking-calendar-help" class="small">Select your services and visit preference to see available dates.</p>
+                <div class="booking-month-nav">
+                  <button type="button" id="booking-previous-month" aria-label="Previous month" disabled><span aria-hidden="true">‹</span></button>
+                  <span id="booking-month" aria-live="polite"></span>
+                  <button type="button" id="booking-next-month" aria-label="Next month" disabled><span aria-hidden="true">›</span></button>
+                </div>
+                <div class="booking-month-grid booking-weekdays" aria-hidden="true">
+                  <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                </div>
+                <div class="booking-month-grid" id="booking-days"></div>
+              </fieldset>
+              <label>Time<select name="starts_at" required disabled><option value="">Select a date first</option></select></label>
+              <p id="booking-day-status" class="small" role="status" hidden></p>
+            </fieldset>
+            <label>More information <span id="booking-notes-optional">(optional)</span><textarea name="reason" rows="3" maxlength="2000"></textarea></label>
+          </fieldset>
+          <div id="booking-challenge"></div>
+          <button class="button" type="submit">Request appointment <Icon/></button>
+        </fieldset>
+        <p id="booking-status" class="form-status" role="status" tabindex="-1"></p>
+        <button id="booking-retry" class="text-link booking-retry" type="button" hidden>Refresh available times</button>
+        <noscript><p>Call <a href={shop.phoneHref}>{shop.phone}</a> to book an appointment.</p></noscript>
+      </form>
+    </div>
+    <BookingConfirmation/>
+  </section>
+</Base>
+
+<style>
+  .booking-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .booking-grid fieldset { padding: 0; margin: 0; border: 0; min-width: 0; }
+  .booking-grid legend { padding: 0; }
+  .booking-grid .booking-section { margin-bottom: 1.25rem; }
+  .booking-section > legend { padding-bottom: .8rem; }
+  .booking-grid .booking-street-row { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .booking-grid #booking-address { border-top: 1px solid var(--line); margin-top: .75rem; padding-top: .65rem; }
+  #booking-address legend { font-weight: 700; padding-right: .5rem; }
+  #booking-address legend span { font-weight: 400; color: var(--muted); }
+  .booking-grid .booking-city-row { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); }
+  .booking-grid .booking-field-error { display: block; color: #9b1c1c; font-weight: 600; }
+  .booking-grid input[aria-invalid="true"] { border-color: #9b1c1c; }
+  .booking-grid h3 { margin: 1.15rem 0 .85rem; }
+  .booking-grid select {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 10px;
+    border: 1px solid var(--line);
+    background: var(--cream);
+    color: var(--ink);
+    font: inherit;
+  }
+  .booking-grid .booking-services { margin-bottom: 1rem; }
+  .booking-services legend { font-weight: 700; margin-bottom: .45rem; }
+  .booking-service-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr)); gap: .5rem; }
+  .booking-service-options label { display: flex; align-items: center; gap: .5rem; margin: 0; }
+  .booking-service-options input { width: auto; margin: 0; }
+  .booking-grid select:focus-visible { outline: 3px solid #276ab1; outline-offset: 3px; }
+  .booking-grid .booking-calendar { margin: 0 0 1rem; border: 1px solid var(--line); padding: .65rem .75rem .75rem; }
+  .booking-calendar legend { padding-inline: .35rem; font-weight: 700; }
+  .booking-calendar p { margin: 0 0 .5rem; }
+  .booking-phone-only {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .9rem 1.25rem;
+    margin: .5rem 0 1.5rem;
+    padding: clamp(1rem, 2.8vw, 1.6rem);
+    border-inline-start: 6px solid var(--yellow);
+    border-radius: 8px;
+    background: var(--ink);
+    color: var(--cream);
+  }
+  .booking-grid .booking-phone-only-title {
+    margin: 0 0 .4rem;
+    color: inherit;
+    font: 700 clamp(1.5rem, 2.4vw, 2rem)/1.15 LocalSerif, Georgia, serif;
+  }
+  .booking-phone-only p { margin: 0; color: inherit; font-size: 1rem; }
+  .booking-phone-only-link { justify-content: center; gap: .55rem; min-height: 44px; padding: .6rem .9rem; font-size: .95rem; white-space: nowrap; }
+  .booking-phone-only-link:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
+  @media (max-width: 600px) {
+    .booking-phone-only { grid-template-columns: 1fr; }
+  }
+  .booking-month-nav { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .4rem; font-weight: 700; }
+  .booking-month-nav button { min-width: 2.5rem; min-height: 2.5rem; border: 1px solid var(--line); background: var(--cream); color: var(--ink); font: inherit; font-size: 1.3rem; }
+  .booking-month-nav button:disabled { opacity: .4; }
+  .booking-month-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .25rem; text-align: center; }
+  .booking-weekdays { font-size: .75rem; font-weight: 700; color: var(--muted); margin: .2rem 0 .35rem; }
+  .booking-calendar :global(.booking-day) { display: grid; position: relative; margin: 0; color: var(--ink); font-size: .9rem; }
+  .booking-calendar :global(.booking-day > input) { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
+  .booking-calendar :global(.booking-day > span) { display: grid; place-items: center; min-height: 2.5rem; border: 1px solid var(--line); background: var(--cream); color: var(--ink); font-size: inherit; }
+  .booking-calendar :global(.booking-day > input:disabled + span) { background: transparent; border-color: transparent; color: var(--muted); font-weight: 400; }
+  .booking-calendar :global(.booking-day--other-services > span), .booking-calendar :global(.booking-day--phone-only > span) { border-style: dashed; background: transparent; }
+  .booking-calendar :global(.booking-day > input:checked + span) { background: var(--yellow); border-color: var(--ink); font-weight: 700; }
+  .booking-calendar :global(.booking-day > input:focus-visible + span) { outline: 2px solid #276ab1; outline-offset: -2px; }
+  .booking-calendar :global(.booking-day > input:disabled) { cursor: default; }
+
+  .booking-grid [hidden] { display: none !important; }
+  .booking-grid :disabled { cursor: default; }
+  #booking-challenge { margin: .5rem 0 .85rem; }
+  .booking-retry { padding: .5rem 0; background: none; border: 0; color: var(--ink); }
+  @media (max-width: 850px) {
+    .booking-grid { grid-template-columns: minmax(0, 1fr); }
+    .booking-location { grid-row: 2; }
+  }
+  @media (max-width: 540px) {
+    .booking-grid .form-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  }
+</style>
+
+<script>
+  import '../scripts/booking';
+</script>
