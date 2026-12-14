@@ -1,0 +1,12 @@
+{
+  "name": "nichols-auto-s-website",
+  "main": "./worker/index.mjs",
+  "compatibility_date": "2026-12-08",
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/google-reviews"],
+    "not_found_handling": "404-page"
+  }
+}

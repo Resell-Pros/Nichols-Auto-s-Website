@@ -54,3 +54,17 @@ The attempted save of `install_script` and `start_skill` could not be confirmed 
 ## Cloudflare Pages preview
 
 The website branch is `preview/website`. Configure Cloudflare Pages with build command `npm run build` and output directory `dist`, using the repository root. Enable preview deployments for this branch. Keep `SITE_LIVE` unset or `false` for previews. Do not attach or change the live domain until launch is approved. No Cloudflare account configuration is managed by this repository.
+
+## Google reviews
+
+The reviews page requests `/api/google-reviews` from the website Worker. It displays up to 12 recent 4- and 5-star entries, with the overall rating and review count supplied by Google for the full location. The feed refreshes as people visit the page, using a five-minute edge cache.
+
+To connect the Wheat Ridge location, the shop must authorize an OAuth client from a Google Cloud project approved for Google Business Profile API access. Authorize the `https://www.googleapis.com/auth/business.manage` scope with offline access using a Google account that manages the location. Use the business account and location numeric IDs from the authorized Google Business Profile. Set these five variables on the **website Worker** through the Cloudflare dashboard, using secrets for the OAuth values:
+
+- `GOOGLE_BUSINESS_ACCOUNT_ID`
+- `GOOGLE_BUSINESS_LOCATION_ID`
+- `GOOGLE_OAUTH_CLIENT_ID`
+- `GOOGLE_OAUTH_CLIENT_SECRET`
+- `GOOGLE_OAUTH_REFRESH_TOKEN`
+
+Build with `npm run build` before deploying the Worker using `wrangler.jsonc`. Test the endpoint on a configured review environment before deployment to the customer site. The static Sites preview has no Google credentials or Worker route, so it shows the review layout and its unavailable state until a live feed is connected.
