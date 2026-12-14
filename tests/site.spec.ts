@@ -107,7 +107,7 @@ test('booking calendar shows available Mountain times, validates notes, and hand
   const payload = route.request().postDataJSON();
   expect(payload).toMatchObject({ starts_at: slots[submitted].starts_at, email: 'driver@example.com',
    phone: '(303) 555-0100', last_name: 'Example', address: { street: '5030 Kipling Street', unit: '', city: 'Wheat Ridge', state: 'CO', zip: '80033' },
-   service_type: 'Other', reason: 'A rattle on startup', visit_type: 'wait' });
+   service_types: ['Oil Change', 'Pre-purchase inspection', 'Other'], reason: 'A rattle on startup', visit_type: 'wait' });
   submitted++;
   return route.fulfill({ headers, status: submitted === 1 ? 409 : 201, json: submitted === 1 ? { ok: false, error: 'slot_taken' } : { ok: true } });
  });
@@ -123,7 +123,7 @@ test('booking calendar shows available Mountain times, validates notes, and hand
  const submit = page.getByRole('button', { name: 'Book appointment' });
  const date = details.getByRole('radio', { name: 'Friday, January 29, 2027', exact: true });
  const time = details.getByRole('combobox', { name: 'Time', exact: true });
- const service = details.getByRole('combobox', { name: 'Service', exact: true });
+ const service = (name: string) => details.getByRole('checkbox', { name, exact: true });
  const visit = details.getByRole('combobox', { name: 'Visit preference', exact: true });
  await expect(submit).toBeEnabled();
  await expect(time).toBeDisabled();
@@ -164,15 +164,15 @@ test('booking calendar shows available Mountain times, validates notes, and hand
  await expect(time).toBeFocused();
  await time.selectOption(slots[0].starts_at);
  await submit.click();
- await expect(service).toBeFocused();
- await service.selectOption('Other');
+ await expect(service('Alignment')).toBeFocused();
+ await service('Other').check();
  await submit.click();
  await expect(details.getByLabel('More information')).toBeFocused();
  await details.getByLabel('More information').fill('A rattle on startup');
  await submit.click();
  await expect(visit).toBeFocused();
  expect(submitted).toBe(0);
- await service.selectOption('');
+ await service('Other').uncheck();
  for (const label of ['Street address', 'City', 'State', 'ZIP']) {
   await contact.getByLabel(label, { exact: true }).fill('');
  }
@@ -183,15 +183,18 @@ test('booking calendar shows available Mountain times, validates notes, and hand
  await page.getByRole('combobox', { name: 'Time', exact: true }).selectOption(slots[0].starts_at);
  const notes = details.getByLabel('More information');
  await expect(notes).toBeVisible();
- for (const selection of ['Alignment', 'Oil Change']) {
-  await service.selectOption(selection);
+ for (const selection of ['Oil Change', 'Pre-purchase inspection']) {
+  await service(selection).check();
   await expect(notes).not.toHaveAttribute('required', '');
  }
  for (const selection of ['Repair', 'Diagnosis', 'Other']) {
-  await service.selectOption(selection);
+  await service(selection).check();
   await expect(notes).toBeVisible();
   await expect(notes).toHaveAttribute('required', '');
+  await service(selection).uncheck();
+  await expect(notes).not.toHaveAttribute('required', '');
  }
+ await service('Other').check();
  await page.getByLabel('More information').fill('A rattle on startup');
  await page.getByRole('combobox', { name: 'Visit preference', exact: true }).selectOption('wait');
  await contact.getByLabel('First name').fill('Website test');

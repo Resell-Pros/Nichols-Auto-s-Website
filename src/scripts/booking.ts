@@ -16,7 +16,9 @@ const monthLabel = document.querySelector<HTMLElement>('#booking-month')!;
 const previousMonth = document.querySelector<HTMLButtonElement>('#booking-previous-month')!;
 const nextMonth = document.querySelector<HTMLButtonElement>('#booking-next-month')!;
 const time = form.elements.namedItem('starts_at') as HTMLSelectElement;
-const service = form.elements.namedItem('service_type') as HTMLSelectElement;
+const serviceGroup = document.querySelector<HTMLFieldSetElement>('#booking-services')!;
+const serviceChoices = Array.from(serviceGroup.querySelectorAll<HTMLInputElement>('input'));
+const selectedServices = () => serviceChoices.filter(choice => choice.checked).map(choice => choice.value);
 const phone = form.elements.namedItem('phone') as HTMLInputElement;
 const email = form.elements.namedItem('email') as HTMLInputElement;
 const addressGroup = document.querySelector<HTMLFieldSetElement>('#booking-address')!;
@@ -173,10 +175,12 @@ days.addEventListener('change', showTimes);
 previousMonth.addEventListener('click', () => moveMonth(-1));
 nextMonth.addEventListener('click', () => moveMonth(1));
 function updateNotesRequirement() {
-  details.required = ['Other', 'Diagnosis', 'Repair'].includes(service.value);
+  const services = selectedServices();
+  serviceChoices[0].setCustomValidity(services.length ? '' : 'Select at least one service.');
+  details.required = services.some(service => ['Other', 'Diagnosis', 'Repair'].includes(service));
   notesOptional.hidden = details.required;
 }
-service.addEventListener('change', updateNotesRequirement);
+serviceGroup.addEventListener('change', updateNotesRequirement);
 updateNotesRequirement();
 const phoneError = document.querySelector<HTMLElement>('#booking-phone-error')!;
 const emailError = document.querySelector<HTMLElement>('#booking-email-error')!;
@@ -227,7 +231,8 @@ form.addEventListener('submit', async event => {
   const data = new FormData(form);
   data.delete('day');
   for (const key of addressKeys) data.delete(key);
-  const booking = { ...Object.fromEntries(data), address };
+  data.delete('service_types');
+  const booking = { ...Object.fromEntries(data), service_types: selectedServices(), address };
   const payload = JSON.stringify(booking);
   if (pending?.payload !== payload) pending = { payload, id: crypto.randomUUID() };
   const submittedAt = time.value;
