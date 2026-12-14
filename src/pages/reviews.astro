@@ -1,122 +1,32 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+
+const isDesignPreview = import.meta.env.SITE_LIVE !== 'true' && import.meta.env.PUBLIC_SITE_PRODUCTION !== 'true';
 ---
-<Base title="Customer reviews" description="Featured 4- and 5-star Google reviews from customers of Nichols Auto Repair in Wheat Ridge, Colorado.">
-  <section class="wrap reviews-page" data-review-page>
+<Base title="Customer reviews" description="Customer reviews for Nichols Auto Repair in Wheat Ridge, Colorado.">
+  <section class="wrap reviews-page">
     <div class="reviews-heading">
-      <div class="review-ornament" aria-hidden="true"><span>☆ ☆ ☆ ☆ ☆</span></div>
+      <div class="review-ornament" aria-hidden="true">
+        <span class="review-ornament-stars">
+          {Array.from({ length: 5 }, () => <Icon name="star" />)}
+        </span>
+      </div>
       <span class="eyebrow">KIND WORDS FROM WHEAT RIDGE DRIVERS</span>
       <h1>Hear it from our customers.</h1>
-      <p>Featured 4- and 5-star Google reviews from Nichols Auto Repair customers.</p>
+      {isDesignPreview && <p>Good work means more when our customers say it.</p>}
     </div>
 
-    <div class="reviews-layout">
-      <aside class="google-summary" aria-label="Google review summary">
-        <h2>Google reviews</h2>
-        <div data-review-summary class="summary-rating" hidden>
-          <strong data-average-rating></strong>
-          <span data-review-count></span>
-        </div>
-        <p data-review-source>Customer reviews of Nichols Auto Repair on Google.</p>
-      </aside>
-
-      <div class="reviews-feed">
-        <p class="reviews-status" data-review-status role="status">Loading customer reviews…</p>
-        <div class="reviews-grid" data-review-list></div>
-        <button class="button reviews-more" type="button" data-review-more hidden>Show more reviews</button>
-        <noscript><style>[data-review-status] { display: none; }</style><p>Enable JavaScript to see featured reviews.</p></noscript>
+    {isDesignPreview ? (
+      <div class="reviews-grid">
+        <blockquote>“Friendly service, clear communication, and a team that takes the time to explain the work.”</blockquote>
+        <blockquote>“They made the repair process simple and kept me informed from start to finish.”</blockquote>
       </div>
-    </div>
+    ) : (
+      <p class="reviews-status">Customer reviews are coming soon.</p>
+    )}
   </section>
-
-  <template id="google-review-card">
-    <article class="google-review-card">
-      <span class="review-stars" data-stars></span>
-      <blockquote data-review-text></blockquote>
-      <div class="review-byline">
-        <strong data-reviewer></strong>
-        <time data-review-date></time>
-      </div>
-    </article>
-  </template>
 </Base>
-
-<script>
-  const page = document.querySelector<HTMLElement>('[data-review-page]');
-  const template = document.querySelector<HTMLTemplateElement>('#google-review-card');
-  const status = page?.querySelector<HTMLElement>('[data-review-status]');
-  const list = page?.querySelector<HTMLElement>('[data-review-list]');
-  const more = page?.querySelector<HTMLButtonElement>('[data-review-more]');
-  const dateFormat = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
-  const numberFormat = new Intl.NumberFormat('en-US');
-
-  type Review = { rating: number; name: string; text: string; date: string };
-
-  function renderCard(review: Review) {
-    const card = template!.content.firstElementChild!.cloneNode(true) as HTMLElement;
-    const stars = card.querySelector<HTMLElement>('[data-stars]')!;
-    const quote = card.querySelector<HTMLElement>('[data-review-text]')!;
-    const name = card.querySelector<HTMLElement>('[data-reviewer]')!;
-    const time = card.querySelector<HTMLTimeElement>('[data-review-date]')!;
-    const spokenRating = `${review.rating} out of 5 stars`;
-    stars.textContent = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
-    stars.setAttribute('role', 'img');
-    stars.setAttribute('aria-label', spokenRating);
-    quote.textContent = review.text;
-    quote.hidden = !review.text;
-    name.textContent = review.name || 'Google reviewer';
-
-    const date = new Date(review.date);
-    if (Number.isNaN(date.getTime())) {
-      time.hidden = true;
-    } else {
-      time.dateTime = date.toISOString().slice(0, 10);
-      time.textContent = dateFormat.format(date);
-    }
-
-    return card;
-  }
-
-  async function loadReviews() {
-    try {
-      const response = await fetch('/api/google-reviews', { signal: AbortSignal.timeout(9000) });
-      if (!response.ok) throw new Error('Review feed unavailable');
-      const {averageRating, totalReviewCount, reviews} = await response.json();
-      if (!Array.isArray(reviews)) throw new Error('Review feed unavailable');
-
-      const selected: Review[] = reviews.filter(review => review && (review.rating === 4 || review.rating === 5));
-
-      if (Number.isFinite(averageRating) && averageRating >= 1 && averageRating <= 5 &&
-        Number.isInteger(totalReviewCount) && totalReviewCount > 0) {
-        page!.querySelector('[data-average-rating]')!.textContent = `${averageRating.toFixed(1)} out of 5`;
-        page!.querySelector('[data-review-count]')!.textContent = `${numberFormat.format(totalReviewCount)} Google ${totalReviewCount === 1 ? 'review' : 'reviews'}`;
-        page!.querySelector('[data-review-source]')!.textContent = 'Overall rating across all Google reviews.';
-        page!.querySelector<HTMLElement>('[data-review-summary]')!.hidden = false;
-      }
-
-      if (selected.length === 0) {
-        status!.textContent = 'No featured reviews are available right now.';
-        return;
-      }
-
-      const cards = selected.map(renderCard);
-      list!.append(...cards.slice(0, 4));
-      status!.hidden = true;
-      more!.hidden = cards.length <= 4;
-      more!.addEventListener('click', () => {
-        const remaining = cards.slice(4);
-        list!.append(...remaining);
-        remaining[0].tabIndex = -1;
-        remaining[0].focus();
-        more!.hidden = true;
-      }, { once: true });
-    } catch {
-      status!.textContent = 'Customer reviews are temporarily unavailable.';
-    }
-  }
-
-  if (page && template && status && list && more) void loadReviews();
-</script>
 
 <style>
   .reviews-page {
@@ -138,8 +48,19 @@ import Base from '../layouts/Base.astro';
     justify-content: center;
     gap: 16px;
     color: #8b6922;
-    font-size: clamp(19px, 4vw, 28px);
     margin-bottom: 10px;
+  }
+
+  .review-ornament-stars {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .review-ornament-stars :global(svg) {
+    width: clamp(19px, 4vw, 28px);
+    height: auto;
+    fill: var(--yellow);
   }
 
   .review-ornament::before,
@@ -159,106 +80,28 @@ import Base from '../layouts/Base.astro';
     margin-bottom: 12px;
   }
 
-  .reviews-heading p {
+  .reviews-heading p,
+  .reviews-status {
     margin: 0 auto;
     max-width: 38rem;
-  }
-
-  .reviews-layout {
-    display: grid;
-    grid-template-columns: minmax(0, .75fr) minmax(0, 1.85fr);
-    gap: 18px;
-    align-items: start;
-  }
-
-  .google-summary,
-  .google-review-card,
-  .reviews-status {
-    padding: clamp(18px, 3vw, 28px);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--cream);
-  }
-
-  .google-summary {
-    border-color: #ab9157;
     text-align: center;
-  }
-
-  .google-summary h2 {
-    font-size: clamp(25px, 4vw, 36px);
-    margin-bottom: 12px;
-  }
-
-  .summary-rating strong {
-    display: block;
-    color: var(--ink);
-    font: 700 clamp(24px, 3vw, 36px)/1.2 Georgia, serif;
-  }
-
-  .summary-rating {
-    margin-bottom: 12px;
-  }
-
-  .summary-rating span,
-  .google-summary p,
-  .review-byline {
-    font-size: 14px;
   }
 
   .reviews-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+    gap: clamp(14px, 2vw, 24px);
+    max-width: 940px;
+    margin-inline: auto;
   }
 
-  .reviews-status {
-    margin-bottom: 0;
-  }
-
-  .google-review-card {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    overflow-wrap: anywhere;
-  }
-
-  .review-stars {
-    color: #8b6922;
-    letter-spacing: 2px;
-  }
-
-  .google-review-card blockquote {
-    font: italic clamp(17px, 2vw, 22px)/1.5 Georgia, serif;
+  .reviews-grid blockquote {
     margin: 0;
-    white-space: pre-line;
-  }
-
-  .review-byline {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 4px 12px;
-    margin-top: auto;
-  }
-
-  .review-byline time {
-    color: var(--muted);
-  }
-
-  .reviews-more {
-    margin-top: 18px;
-  }
-
-  .reviews-more[hidden] {
-    display: none;
-  }
-
-  @media (max-width: 1000px) {
-    .reviews-layout {
-      grid-template-columns: 1fr;
-    }
+    padding: clamp(18px, 3vw, 32px);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--cream);
+    font: italic clamp(19px, 2vw, 25px)/1.5 Georgia, serif;
   }
 
   @media (max-width: 620px) {

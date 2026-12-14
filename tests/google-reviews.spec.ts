@@ -53,43 +53,23 @@ test('an unconfigured Google feed returns a generic, uncached error', async () =
   expect(await response.json()).toEqual({error:'Reviews are temporarily unavailable'});
 });
 
-test('featured reviews label the selection and display accurate ratings without a Google review link', async ({ page }) => {
-  await page.route('**/api/google-reviews', route => route.fulfill({
-    json:{
-      averageRating:4.7,
-      totalReviewCount:120,
-      reviews:[
-        {rating:4, name:'Test reviewer', text:'<strong>Shown as plain text</strong>', date:'2026-10-12T00:00:00Z'},
-        {rating:2, name:'Hidden reviewer', text:'Two-star feedback'},
-        ...Array.from({length:4}, (_, index) => ({
-          rating:5, name:`Test reviewer ${index}`, text:'Five-star feedback', date:'2026-11-01T00:00:00Z',
-        })),
-      ],
-    },
-  }));
+test('review preview presents the two mockup quotes without Google review UI', async ({ page }) => {
+  const feedRequests: string[] = [];
+  page.on('request', request => {
+    if (request.url().endsWith('/api/google-reviews')) feedRequests.push(request.url());
+  });
   await page.setViewportSize({width:390,height:850});
   await page.goto('/reviews/');
   const main = page.locator('main');
-  await expect(main).toContainText('Featured 4- and 5-star Google reviews');
-  await expect(main).toContainText('4.7 out of 5');
-  await expect(main).toContainText('120 Google reviews');
-  await expect(main).toContainText('Overall rating across all Google reviews.');
-  await expect(main.getByRole('img', {name:'4 out of 5 stars'})).toBeVisible();
-  await expect(main.getByRole('article')).toHaveCount(4);
-  await expect(main.getByText('<strong>Shown as plain text</strong>', {exact:true})).toBeVisible();
-  await expect(main.getByText('Hidden reviewer')).toHaveCount(0);
+  await expect(main.locator('blockquote')).toHaveText([
+    '“Friendly service, clear communication, and a team that takes the time to explain the work.”',
+    '“They made the repair process simple and kept me informed from start to finish.”',
+  ]);
+  const stars = main.locator('.review-ornament svg');
+  await expect(stars).toHaveCount(5);
+  for (const star of await stars.all()) await expect(star).toHaveCSS('fill', 'rgb(244, 201, 81)');
+  await expect(main).not.toContainText(/sample|google reviews|featured 4-/i);
   await expect(main.locator('a[href*="google"]')).toHaveCount(0);
-  await main.getByRole('button', {name:'Show more reviews'}).click();
-  await expect(main.getByRole('article')).toHaveCount(5);
-  await expect(main.getByRole('article').last()).toBeFocused();
+  expect(feedRequests).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-});
-
-test('an unavailable review feed shows neither a rating nor example reviews', async ({ page }) => {
-  await page.route('**/api/google-reviews', route => route.fulfill({status:503}));
-  await page.goto('/reviews/');
-  const main = page.locator('main');
-  await expect(main.getByRole('status')).toHaveText('Customer reviews are temporarily unavailable.');
-  await expect(main.locator('[data-review-summary]')).toBeHidden();
-  await expect(main.getByRole('article')).toHaveCount(0);
 });
