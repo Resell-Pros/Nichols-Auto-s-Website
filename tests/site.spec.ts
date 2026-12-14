@@ -223,3 +223,20 @@ test('booking calendar shows available Mountain times, validates notes, and hand
  await expect(page.getByRole('status')).toContainText('Your appointment is booked');
  expect(submitted).toBe(2);
 });
+
+test('home and contact show Resell Pros hours and holiday closures', async ({ page }) => {
+ const hours = [
+  { local_date: '2027-01-04', opens: '09:30:00', closes: '17:30:00', special: false, closed: false },
+  { local_date: '2027-01-05', opens: null, closes: null, special: true, closed: true },
+ ];
+ await page.route('https://resellpros.com/api/appointments/online?view=hours', route => route.fulfill({
+  headers: { 'Access-Control-Allow-Origin': '*' }, json: { ok: true, hours },
+ }));
+ for (const path of ['/', '/contact/']) {
+  await page.goto(path);
+  const hours = page.locator('[data-shop-hours]');
+  await expect(hours.getByText('9:30 AM–5:30 PM')).toBeVisible();
+  await expect(hours.getByText('Tue, Jan 5 · Special hours')).toBeVisible();
+  await expect(hours.getByText('Closed', { exact: true })).toBeVisible();
+ }
+});
