@@ -15,3 +15,5 @@ Media source: `https://static.wixstatic.com/media/` followed by the media ID. Wi
 The classic car outline is an original simple SVG illustration; it is not a photo of a customer vehicle. Typography uses device-local Arial and Georgia; no remote fonts are required.
 
 The 35 make images in `public/images/vehicles/` were generated for the new vehicle pages and exported as individual WebP files. Each represents the example vehicle identified in its caption. The images are illustrative and do not depict actual Nichols customer vehicles.
+
+The service details, city pages, and shop information pages use 54 distinct generated illustrations. The WebP files in `public/images/services/`, `public/images/service-areas/`, and `public/images/shop/` are independent of the live site. Captions identify them as illustrations.

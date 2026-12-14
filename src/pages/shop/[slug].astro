@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import EditorialHero from '../../components/EditorialHero.astro';
+import Icon from '../../components/Icon.astro';
+import { shop } from '../../data/site';
+import { shopPages } from '../../data/shop-pages';
+
+export function getStaticPaths() {
+  return shopPages.map(page => ({ params: { slug: page.slug }, props: { page } }));
+}
+
+const { page } = Astro.props;
+---
+<Base title={page.title} description={page.intro}>
+  <EditorialHero title={page.title} intro={page.intro} image={`/images/shop/${page.slug}.webp`} />
+  <section class="wrap detail-grid section-bottom">
+    <div class="prose">
+      {page.sections.map(section => (
+        <section class="shop-page-section">
+          <h2>{section.title}</h2>
+          <p>{section.body}</p>
+          {section.link && <a class="text-link" href={section.link.href}>{section.link.label} <Icon /></a>}
+        </section>
+      ))}
+    </div>
+    <aside class="service-aside">
+      <Icon name="phone" />
+      <h3>Contact the shop</h3>
+      <p>{shop.street}<br />{shop.city}</p>
+      <a class="text-link" href={shop.phoneHref}>{shop.phone} <Icon name="phone" /></a>
+      <br />
+      <a class="text-link" href="/contact/">Send a message <Icon /></a>
+    </aside>
+  </section>
+</Base>
+
+<style>
+  .shop-page-section + .shop-page-section {
+    border-top: 1px solid var(--line);
+    margin-top: 26px;
+    padding-top: 26px;
+  }
+
+  .shop-page-section h2 {
+    font-size: clamp(27px, 4vw, 40px);
+    margin-bottom: 14px;
+  }
+</style>

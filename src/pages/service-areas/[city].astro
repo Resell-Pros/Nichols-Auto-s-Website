@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import EditorialHero from '../../components/EditorialHero.astro';
+import Icon from '../../components/Icon.astro';
+import ShopHours from '../../components/ShopHours.astro';
+import { shop } from '../../data/site';
+import { serviceAreaPath, serviceAreas } from '../../data/service-areas';
+import { serviceDetails, serviceDetailPath } from '../../data/service-details';
+
+export function getStaticPaths() {
+  return serviceAreas.map(area => ({ params: { city: area.slug }, props: { area } }));
+}
+
+const { area } = Astro.props;
+const title = `Auto repair ${area.slug === 'wheat-ridge' ? 'in' : 'near'} ${area.name}`;
+const directions = new URL('https://www.google.com/maps/dir/');
+directions.search = new URLSearchParams({
+  api: '1',
+  destination: `${shop.name}, ${shop.street}, ${shop.city}`,
+  travelmode: 'driving',
+}).toString();
+const nearby = serviceAreas.filter(other => other.slug !== area.slug);
+---
+<Base title={`${title}, CO`} description={area.intro}>
+  <EditorialHero
+    title={title}
+    intro={area.intro}
+    image={`/images/service-areas/${area.slug}.webp`}
+    eyebrow="NICHOLS AUTO REPAIR · WHEAT RIDGE, CO"
+  >
+    <a class="button" href="/appointments/">Book an appointment <Icon /></a>
+  </EditorialHero>
+  <section class="wrap detail-grid section-bottom">
+    <div class="prose">
+      <h2>Local driving, local care</h2>
+      <p>{area.body}</p>
+      <h3>Services to explore</h3>
+      <ul class="check-list area-links">
+        {area.services.map(slug => (
+          <li><Icon name="check" /><a href={serviceDetailPath(slug)}>{serviceDetails.find(service => service.slug === slug)?.title}</a></li>
+        ))}
+      </ul>
+      <a class="text-link" href="/services/">See all services <Icon /></a>
+    </div>
+    <aside class="service-aside">
+      <Icon name="pin" />
+      <h3>Find our Wheat Ridge shop</h3>
+      <p>{shop.street}<br />{shop.city}</p>
+      <p>{area.directions}</p>
+      <a class="text-link" href={directions} target="_blank" rel="noopener noreferrer">Get directions <Icon /></a>
+      <hr />
+      <ShopHours />
+      <a class="text-link" href={shop.phoneHref}>{shop.phone} <Icon name="phone" /></a>
+    </aside>
+    <div class="prose areas-nearby">
+      <h3>Other communities we serve</h3>
+      <ul class="area-links">
+        {nearby.map(other => <li><a href={serviceAreaPath(other.slug)}>{other.name}</a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .area-links a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .areas-nearby {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--line);
+  }
+
+  .areas-nearby ul {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    gap: 12px 25px;
+    padding: 0;
+  }
+</style>

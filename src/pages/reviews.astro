@@ -1,6 +1,112 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import {shop} from '../data/site';
+
+const isDesignPreview = import.meta.env.SITE_LIVE !== 'true' && import.meta.env.PUBLIC_SITE_PRODUCTION !== 'true';
 ---
-<Base title="Customer reviews" description="Hear from customers of Nichols Auto Repair in Wheat Ridge. Find the shop on Google to read reviews and share your experience."><section class="page-intro wrap"><span class="eyebrow">THE WORD AROUND THE NEIGHBORHOOD</span><h1>Good relationships.<br/><em>Real experiences.</em></h1><p>Choosing a mechanic is personal. Hearing from other drivers can help you get to know a shop.</p></section><section class="wrap section-bottom"><div class="review-panel"><Icon name="star"/><h2>Hear it from our customers.</h2><p>Visit our Google business listing to read customer reviews or share your own experience with Nichols.</p><a class="button" href={shop.maps} target="_blank" rel="noopener noreferrer">Find Nichols on Google <Icon/></a></div></section></Base>
+<Base title="Customer reviews" description="Customer reviews for Nichols Auto Repair in Wheat Ridge, Colorado.">
+  <section class="wrap reviews-page">
+    <div class="reviews-heading">
+      <div class="review-ornament" aria-hidden="true">
+        <span class="review-ornament-stars">
+          {Array.from({ length: 5 }, () => <Icon name="star" />)}
+        </span>
+      </div>
+      <span class="eyebrow">KIND WORDS FROM WHEAT RIDGE DRIVERS</span>
+      <h1>Hear it from our customers.</h1>
+      {isDesignPreview && <p>Good work means more when our customers say it.</p>}
+    </div>
+
+    {isDesignPreview ? (
+      <div class="reviews-grid">
+        <blockquote>“Friendly service, clear communication, and a team that takes the time to explain the work.”</blockquote>
+        <blockquote>“They made the repair process simple and kept me informed from start to finish.”</blockquote>
+      </div>
+    ) : (
+      <p class="reviews-status">Customer reviews are coming soon.</p>
+    )}
+  </section>
+</Base>
+
+<style>
+  .reviews-page {
+    margin-block: clamp(25px, 5vw, 70px);
+    padding: clamp(20px, 4vw, 52px);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+
+  .reviews-heading {
+    text-align: center;
+    margin-bottom: clamp(22px, 4vw, 40px);
+  }
+
+  .review-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    color: #8b6922;
+    margin-bottom: 10px;
+  }
+
+  .review-ornament-stars {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .review-ornament-stars :global(svg) {
+    width: clamp(19px, 4vw, 28px);
+    height: auto;
+    fill: var(--yellow);
+  }
+
+  .review-ornament::before,
+  .review-ornament::after {
+    content: '';
+    width: min(10vw, 105px);
+    height: 1px;
+    background: currentColor;
+  }
+
+  .reviews-heading .eyebrow {
+    margin-bottom: 10px;
+  }
+
+  .reviews-heading h1 {
+    font-size: clamp(36px, 6vw, 66px);
+    margin-bottom: 12px;
+  }
+
+  .reviews-heading p,
+  .reviews-status {
+    margin: 0 auto;
+    max-width: 38rem;
+    text-align: center;
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(14px, 2vw, 24px);
+    max-width: 940px;
+    margin-inline: auto;
+  }
+
+  .reviews-grid blockquote {
+    margin: 0;
+    padding: clamp(18px, 3vw, 32px);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--cream);
+    font: italic clamp(19px, 2vw, 25px)/1.5 Georgia, serif;
+  }
+
+  @media (max-width: 620px) {
+    .reviews-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

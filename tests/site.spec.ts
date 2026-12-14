@@ -73,7 +73,19 @@ test('preview indexing controls and sitemap are valid',async({request})=>{
  expect(await robots.text()).toContain('Disallow: /');
  const sitemap=await request.get('/sitemap.xml');
  expect(sitemap.headers()['content-type']).toMatch(/(?:application|text)\/xml/);
- expect(await sitemap.text()).toContain('https://nicholsautorepair.net/services/brakes/');
+ const urls = [...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).pathname);
+ const canonicalPaths = new Set(urls);
+ expect(canonicalPaths.size).toBe(urls.length);
+ expect(canonicalPaths).toContain('/services/brakes/');
+ const redirectRules = (await readFile('dist/_redirects', 'utf8')).trim().split('\n');
+ const oldPaths = new Set<string>();
+ for (const rule of redirectRules) {
+  const [oldPath, destination, status] = rule.split(/\s+/);
+  expect(oldPaths.has(oldPath), rule).toBe(false);
+  oldPaths.add(oldPath);
+  expect(canonicalPaths.has(destination), rule).toBe(true);
+  expect(status, rule).toBe('301');
+ }
  expect((await request.get('/this-page-does-not-exist/')).status()).toBe(404);
 });
 
@@ -145,6 +157,66 @@ test('vehicle submenu works on a small screen', async ({page}) => {
  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
  await page.getByRole('link',{name:'European',exact:true}).click();
  await expect(page.getByRole('heading',{level:1})).toHaveText('European vehicles');
+});
+
+test('service dropdown exposes all migrated service pages in the live menu categories', async ({page}) => {
+ await page.goto('/');
+ const menu = page.locator('.services-menu');
+ const summary = menu.locator(':scope > summary');
+ await summary.focus();
+ await page.keyboard.press('Enter');
+ await expect(menu.getByRole('link', {name:'View all services'})).toBeVisible();
+ const groups = menu.locator('.nav-submenu > summary');
+ await expect(groups).toHaveText([
+  'A/C', 'Auto Repair', 'Brakes', 'Diagnostics', 'Electrical', 'Glass Repair',
+  'Maintenance', 'Tires / Wheels', 'Transmission Repair', 'Underhood',
+ ]);
+ const links = await menu.locator('.nav-submenu a').evaluateAll(anchors => anchors.map(anchor => anchor.getAttribute('href')!));
+ const redirects = (await readFile('dist/_redirects', 'utf8')).trim().split('\n');
+ const services = redirects.filter(rule => rule.startsWith('/service-')).map(rule => rule.split(/\s+/)[1]);
+ expect(links.sort()).toEqual(services.sort());
+
+ const maintenance = groups.getByText('Maintenance', {exact:true});
+ await maintenance.click();
+ const oilChange = menu.getByRole('link', {name:'Oil change service', exact:true});
+ await expect(oilChange).toBeVisible();
+ await oilChange.focus();
+ await page.keyboard.press('Escape');
+ await expect(oilChange).toBeHidden();
+ await expect(maintenance).toBeFocused();
+ await page.keyboard.press('Escape');
+ await expect(summary).toBeFocused();
+ await expect(menu.getByRole('link', {name:'View all services'})).toBeHidden();
+ await summary.click();
+ await maintenance.click();
+ await oilChange.click();
+ await expect(page).toHaveURL(/\/services\/oil-change\//);
+ await expect(page.getByRole('heading', {level:1})).toHaveText('Oil change service');
+});
+
+test('mobile header reaches city and shop pages without using the footer', async ({page}) => {
+ await page.setViewportSize({width:320,height:740});
+ await page.goto('/');
+ await page.getByRole('button', {name:'Menu'}).click();
+ const nav = page.getByRole('navigation', {name:'Main navigation'});
+ const shop = nav.locator('.shop-menu');
+ await shop.locator(':scope > summary').click();
+ for (const name of ['About us', 'Meet the team', 'Reviews', 'FAQs', 'Service specials', 'Careers', 'Site map']) {
+  await expect(shop.getByRole('link', {name, exact:true})).toBeVisible();
+ }
+ await shop.getByText('Service areas', {exact:true}).click();
+ const cities = shop.locator('.nav-submenu li');
+ await expect(cities).toHaveText(['Arvada, CO', 'Edgewater, CO', 'Golden, CO', 'Lakewood, CO', 'Wheat Ridge, CO']);
+ expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+ await shop.getByRole('link', {name:'Arvada, CO', exact:true}).click();
+ await expect(page).toHaveURL(/\/service-areas\/arvada\//);
+
+ await page.getByRole('button', {name:'Menu'}).click();
+ const services = nav.locator('.services-menu');
+ await services.locator(':scope > summary').click();
+ await services.getByText('Brakes', {exact:true}).click();
+ await services.getByRole('link', {name:'Brake repair', exact:true}).click();
+ await expect(page).toHaveURL(/\/services\/brake-repair\//);
 });
 
 test('booking calendar shows available Mountain times, validates notes, and handles a slot that was taken', async ({ page }) => {
