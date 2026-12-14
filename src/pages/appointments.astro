@@ -30,9 +30,12 @@ const bookingApi = import.meta.env.PUBLIC_BOOKING_API || 'https://resellpros.com
             <legend><h2>Contact information</h2></legend>
             <div class="form-row">
               <label>First name<input name="first_name" autocomplete="given-name" maxlength="100" required/></label>
-              <div><label>Phone number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" placeholder="(303) 555-0123" aria-describedby="booking-phone-hint booking-phone-error" required/></label><p class="small" id="booking-phone-hint">10 digits, optionally preceded by 1.</p><p id="booking-phone-error" class="booking-field-error" aria-live="polite" hidden></p></div>
+              <label>Last name<input name="last_name" autocomplete="family-name" maxlength="100"/></label>
             </div>
-            <label>Email<input name="email" type="email" autocomplete="email" maxlength="150" placeholder="name@example.com" aria-describedby="booking-email-error" required/></label><p id="booking-email-error" class="booking-field-error" aria-live="polite" hidden></p>
+            <div class="form-row">
+              <div><label>Phone number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" placeholder="(303) 555-0123" aria-describedby="booking-phone-hint booking-phone-error" required/></label><p class="small" id="booking-phone-hint">10 digits, optionally preceded by 1.</p><p id="booking-phone-error" class="booking-field-error" aria-live="polite" hidden></p></div>
+              <div><label>Email<input name="email" type="email" autocomplete="email" maxlength="150" placeholder="name@example.com" aria-describedby="booking-email-error" required/></label><p id="booking-email-error" class="booking-field-error" aria-live="polite" hidden></p></div>
+            </div>
             <fieldset id="booking-address">
               <legend>Address <span>(optional)</span></legend>
               <div class="form-row booking-street-row">

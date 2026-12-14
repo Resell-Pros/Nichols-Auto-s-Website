@@ -103,7 +103,7 @@ test('booking shows available Mountain times, asks for Other details, and handle
   if (route.request().method() === 'GET') return route.fulfill({ headers, json: { ok: true, site_key: 'test', slots: slots.slice(submitted) } });
   const payload = route.request().postDataJSON();
   expect(payload).toMatchObject({ starts_at: slots[submitted].starts_at, email: 'driver@example.com',
-   phone: '(303) 555-0100', address: { street: '5030 Kipling Street', unit: '', city: 'Wheat Ridge', state: 'CO', zip: '80033' },
+   phone: '(303) 555-0100', last_name: 'Example', address: { street: '5030 Kipling Street', unit: '', city: 'Wheat Ridge', state: 'CO', zip: '80033' },
    service_type: 'Other', reason: 'A rattle on startup', visit_type: 'wait' });
   submitted++;
   return route.fulfill({ headers, status: submitted === 1 ? 409 : 201, json: submitted === 1 ? { ok: false, error: 'slot_taken' } : { ok: true } });
@@ -130,7 +130,8 @@ test('booking shows available Mountain times, asks for Other details, and handle
  await page.getByRole('combobox', { name: 'Service', exact: true }).selectOption('Other');
  await page.getByLabel('More information').fill('A rattle on startup');
  await page.getByRole('combobox', { name: 'Visit preference', exact: true }).selectOption('wait');
- await page.getByLabel('First name').fill('Website test');
+ await contact.getByLabel('First name').fill('Website test');
+ await contact.getByLabel('Last name').fill('Example');
  await expect(page.getByLabel('Phone number')).toHaveAttribute('required', '');
  await expect(page.getByLabel('Email', { exact: true })).toHaveAttribute('required', '');
  await page.getByLabel('Phone number').fill('(303) 214-87238546486');
