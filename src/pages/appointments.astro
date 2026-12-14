@@ -24,13 +24,13 @@ const bookingApi = import.meta.env.PUBLIC_BOOKING_API || 'https://resellpros.com
       </div>
     </aside>
     <div class="contact-form-panel">
-      <form id="booking-form" data-endpoint={bookingApi}>
+      <form id="booking-form" data-endpoint={bookingApi} novalidate>
         <fieldset id="booking-fields" disabled>
           <fieldset class="booking-section">
             <legend><h2>Contact information</h2></legend>
             <div class="form-row">
               <label>First name<input name="first_name" autocomplete="given-name" maxlength="100" required/></label>
-              <label>Last name<input name="last_name" autocomplete="family-name" maxlength="100"/></label>
+              <label>Last name<input name="last_name" autocomplete="family-name" maxlength="100" required/></label>
             </div>
             <div class="form-row">
               <div><label>Phone number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" placeholder="(303) 555-0123" aria-describedby="booking-phone-hint booking-phone-error" required/></label><p class="small" id="booking-phone-hint">10 digits, optionally preceded by 1.</p><p id="booking-phone-error" class="booking-field-error" aria-live="polite" hidden></p></div>

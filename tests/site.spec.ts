@@ -117,6 +117,54 @@ test('booking shows available Mountain times, asks for Other details, and handle
  await expect(details.getByRole('combobox', { name: 'Date', exact: true })).toBeVisible();
  await expect(details.getByRole('combobox', { name: 'Time', exact: true })).toBeVisible();
  await expect(page.getByText('If you add an address, include the street, city, state, and ZIP.', { exact: true })).toHaveCount(0);
+ const submit = page.getByRole('button', { name: 'Book appointment' });
+ const date = details.getByRole('combobox', { name: 'Date', exact: true });
+ const time = details.getByRole('combobox', { name: 'Time', exact: true });
+ const service = details.getByRole('combobox', { name: 'Service', exact: true });
+ const visit = details.getByRole('combobox', { name: 'Visit preference', exact: true });
+ await expect(submit).toBeEnabled();
+ await page.getByLabel('Street address').fill('5030 Kipling Street');
+ await submit.click();
+ await expect(contact.getByLabel('First name')).toBeFocused();
+ await contact.getByLabel('First name').fill('Website test');
+ await submit.click();
+ await expect(contact.getByLabel('Last name')).toBeFocused();
+ await contact.getByLabel('Last name').fill('Example');
+ await submit.click();
+ await expect(contact.getByLabel('Phone number')).toBeFocused();
+ await contact.getByLabel('Phone number').fill('3035550100');
+ await submit.click();
+ await expect(contact.getByLabel('Email', { exact: true })).toBeFocused();
+ await contact.getByLabel('Email', { exact: true }).fill('driver@example.com');
+ await submit.click();
+ await expect(contact.getByLabel('City', { exact: true })).toBeFocused();
+ await contact.getByLabel('City', { exact: true }).fill('Wheat Ridge');
+ await submit.click();
+ await expect(contact.getByLabel('State', { exact: true })).toBeFocused();
+ await contact.getByLabel('State', { exact: true }).fill('CO');
+ await submit.click();
+ await expect(contact.getByLabel('ZIP', { exact: true })).toBeFocused();
+ await contact.getByLabel('ZIP', { exact: true }).fill('80033');
+ await submit.click();
+ await expect(date).toBeFocused();
+ await date.selectOption('2027-01-04');
+ await submit.click();
+ await expect(time).toBeFocused();
+ await time.selectOption(slots[0].starts_at);
+ await submit.click();
+ await expect(service).toBeFocused();
+ await service.selectOption('Other');
+ await submit.click();
+ await expect(details.getByLabel('More information')).toBeFocused();
+ await details.getByLabel('More information').fill('A rattle on startup');
+ await submit.click();
+ await expect(visit).toBeFocused();
+ expect(submitted).toBe(0);
+ await service.selectOption('');
+ for (const label of ['Street address', 'City', 'State', 'ZIP']) {
+  await contact.getByLabel(label, { exact: true }).fill('');
+ }
+
 
  await page.getByRole('combobox', { name: 'Date', exact: true }).selectOption('2027-01-04');
  await expect(page.getByRole('option', { name: '8:30 AM', exact: true })).toHaveCount(1);

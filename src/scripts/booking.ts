@@ -106,7 +106,7 @@ function checkAddress(show = false) {
     input.setCustomValidity(errors[key] || '');
     input.setAttribute('aria-invalid', String(show && Boolean(errors[key])));
   }
-  const message = show ? Object.values(errors)[0] : '';
+  const message = show ? addressKeys.map(key => errors[key]).find(Boolean) : '';
   addressError.textContent = message || '';
   addressError.hidden = !message;
   return parts;
@@ -135,7 +135,6 @@ for (const key of addressKeys) {
     if (input.validity.valid && (key === 'state' || key === 'zip')) input.value = address[key];
     if (input.value && !input.validity.valid) checkAddress(true);
   });
-  input.addEventListener('invalid', () => { checkAddress(true); });
 }
 retry.addEventListener('click', () => { void refresh(); });
 
@@ -144,8 +143,22 @@ form.addEventListener('submit', async event => {
   if (fields.disabled) return;
   checkPhone();
   checkEmail();
-  const address = checkAddress(true);
-  if (!form.reportValidity()) return;
+  const address = checkAddress();
+  const name = form.elements.namedItem('first_name') as HTMLInputElement;
+  const lastName = form.elements.namedItem('last_name') as HTMLInputElement;
+  name.setCustomValidity(name.value && !name.value.trim() ? 'Enter a first name.' : '');
+  lastName.setCustomValidity(lastName.value && !lastName.value.trim() ? 'Enter a last name.' : '');
+  details.setCustomValidity(details.required && details.value && !details.value.trim() ? 'Enter more information about the service.' : '');
+
+  const controls = form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input, select, textarea');
+  const invalid = Array.from(controls).find(field => field.willValidate && !field.validity.valid);
+  if (invalid) {
+    if (addressGroup.contains(invalid)) checkAddress(true);
+    invalid.focus({ preventScroll: true });
+    invalid.scrollIntoView({ block: 'nearest' });
+    invalid.reportValidity();
+    return;
+  }
   const token = widget === undefined ? undefined : turnstile?.getResponse(widget);
   if (!token) {
     showStatus('Complete the verification before booking.', true);
