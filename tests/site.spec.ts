@@ -285,7 +285,13 @@ test('same-day limited services direct customers to call and a mixed request sho
  await page.getByRole('checkbox', { name: 'Alignment' }).check();
  await page.getByRole('combobox', { name: 'Visit preference' }).selectOption('wait');
  const restricted = page.getByRole('radio', { name: 'Friday, January 29, 2027, call for same-day availability' });
- const phone = page.locator('#booking-phone-only').getByRole('link', { name: '303-421-1414' });
+ const banner = page.locator('#booking-phone-only');
+ const phone = banner.getByRole('link', { name: 'Call 303-421-1414' });
+ await expect(banner.getByRole('heading', { name: 'Need an appointment today?' })).toBeVisible();
+ expect((await banner.boundingBox())!.y).toBeLessThan((await page.locator('#booking-date-step').boundingBox())!.y);
+ await page.setViewportSize({ width: 390, height: 844 });
+ await expect(phone).toBeVisible();
+ expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
  await expect(phone).toHaveAttribute('href', 'tel:+13034211414');
  await restricted.check();
  const time = page.getByRole('combobox', { name: 'Time', exact: true });
