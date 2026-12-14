@@ -18,6 +18,7 @@ const previousMonth = document.querySelector<HTMLButtonElement>('#booking-previo
 const nextMonth = document.querySelector<HTMLButtonElement>('#booking-next-month')!;
 const dateStep = document.querySelector<HTMLFieldSetElement>('#booking-date-step')!;
 const calendarHelp = document.querySelector('#booking-calendar-help')!;
+const phoneOnlyNotice = document.querySelector<HTMLParagraphElement>('#booking-phone-only')!;
 const dayStatus = document.querySelector<HTMLParagraphElement>('#booking-day-status')!;
 const visit = form.elements.namedItem('visit_type') as HTMLSelectElement;
 const time = form.elements.namedItem('starts_at') as HTMLSelectElement;
@@ -38,6 +39,7 @@ const timeFormat = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '
 const visitDateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'full', timeZone: zone });
 const slotsByDay = new Map<string, Slot[]>();
 const otherServiceDays = new Set<string>();
+let phoneOnlyDate: string | null = null;
 let shownMonth = '';
 let firstMonth = '';
 let lastMonth = '';
@@ -89,10 +91,11 @@ function showConfirmation(startsAt: string, endsAt: string, requestId: string, a
 function showTimes() {
   const selected = days.querySelector<HTMLInputElement>('input:checked')?.value;
   const slots = selected ? slotsByDay.get(selected) ?? [] : [];
-  const offersOtherServices = Boolean(selected && otherServiceDays.has(selected));
+  const phoneOnly = Boolean(selected && selected === phoneOnlyDate);
+  const offersOtherServices = Boolean(!phoneOnly && selected && otherServiceDays.has(selected));
   dayStatus.textContent = offersOtherServices ? 'No times for your selected services on this date. Try a different service or date.' : '';
   dayStatus.hidden = !offersOtherServices;
-  time.replaceChildren(new Option(offersOtherServices ? 'No times for selected services' : selected ? 'Select a time' : 'Select a date first', ''));
+  time.replaceChildren(new Option(phoneOnly ? 'Call for same-day availability' : offersOtherServices ? 'No times for selected services' : selected ? 'Select a time' : 'Select a date first', ''));
   for (const slot of slots) {
     time.add(new Option(timeFormat.format(new Date(slot.starts_at)), slot.starts_at));
   }
@@ -115,17 +118,18 @@ function showMonth(month: string) {
     const date = new Date(Date.UTC(year, index, day));
     const value = date.toISOString().slice(0, 10);
     const hasTimes = slotsByDay.has(value);
+    const phoneOnly = value === phoneOnlyDate;
     const otherServices = otherServiceDays.has(value);
-    const selectable = hasTimes || otherServices;
+    const selectable = hasTimes || phoneOnly || otherServices;
     const label = document.createElement('label');
-    label.className = otherServices ? 'booking-day booking-day--other-services' : 'booking-day';
+    label.className = phoneOnly ? 'booking-day booking-day--phone-only' : otherServices ? 'booking-day booking-day--other-services' : 'booking-day';
     const input = document.createElement('input');
     input.type = 'radio';
     input.name = 'day';
     input.value = value;
     input.required = selectable;
     input.disabled = !selectable;
-    input.setAttribute('aria-label', dateFormat.format(date) + (hasTimes ? '' : otherServices ? ', other services available' : ', no appointments available'));
+    input.setAttribute('aria-label', dateFormat.format(date) + (hasTimes ? '' : phoneOnly ? ', call for same-day availability' : otherServices ? ', other services available' : ', no appointments available'));
     const number = document.createElement('span');
     number.textContent = String(day);
     label.append(input, number);
@@ -173,6 +177,8 @@ async function refresh(message = '') {
   retry.hidden = true;
   slotsByDay.clear();
   otherServiceDays.clear();
+  phoneOnlyDate = null;
+  phoneOnlyNotice.hidden = true;
   days.replaceChildren();
   monthLabel.textContent = '';
   previousMonth.disabled = true;
@@ -199,8 +205,13 @@ async function refresh(message = '') {
     const result = await response.json();
     if (controller.signal.aborted) return;
     if (!response.ok || !result.ok || !Array.isArray(result.slots)) throw new Error('Availability unavailable');
-    for (const date of result.other_service_days ?? []) otherServiceDays.add(date);
+    phoneOnlyDate = result.phone_only_date ?? null;
+    phoneOnlyNotice.hidden = !phoneOnlyDate;
+    for (const date of result.other_service_days ?? []) {
+      if (date !== phoneOnlyDate) otherServiceDays.add(date);
+    }
     const dates = new Set(otherServiceDays);
+    if (phoneOnlyDate) dates.add(phoneOnlyDate);
     for (const slot of result.slots as Slot[]) {
       const day = slot.local_date.slice(0, 10);
       const slots = slotsByDay.get(day);
@@ -221,8 +232,8 @@ async function refresh(message = '') {
     if (controller.signal.aborted) return;
     dateStep.disabled = false;
     calendarHelp.textContent = otherServiceDays.size
-      ? 'Choose a date to see available times. Dashed dates have times for other services.'
-      : 'Choose a highlighted date to see its available times.';
+      ? 'Choose a date to see available times. Check dashed dates for more information.'
+      : 'Choose a date to see its available times.';
   } catch {
     if (controller.signal.aborted) return;
     calendarHelp.textContent = 'Online booking is temporarily unavailable. Please try again or call the shop.';
@@ -310,6 +321,10 @@ form.addEventListener('submit', async event => {
     return;
   }
   if (dateStep.disabled || time.disabled) {
+    if (!phoneOnlyNotice.hidden && days.querySelector<HTMLInputElement>('input:checked')?.value === phoneOnlyDate) {
+      phoneOnlyNotice.querySelector('a')?.focus();
+      return;
+    }
     showStatus(dayStatus.textContent || calendarHelp.textContent || '', true);
     return;
   }

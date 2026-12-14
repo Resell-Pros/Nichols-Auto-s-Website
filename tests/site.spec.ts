@@ -265,3 +265,37 @@ test('home and contact show Resell Pros hours and holiday closures', async ({ pa
   await expect(hours.getByText('Closed', { exact: true })).toBeVisible();
  }
 });
+
+test('same-day limited services direct customers to call and a mixed request shows times', async ({ page }) => {
+ const today = '2027-01-29';
+ const tomorrow = { local_date: '2027-01-30', starts_at: '2027-01-30T15:30:00.000Z' };
+ await page.route('https://challenges.cloudflare.com/turnstile/v0/api.js?*', route => route.fulfill({
+  contentType: 'text/javascript',
+  body: "window.turnstile={render:()=> 'test-widget',getResponse:()=> 'test-token',reset:()=>{}}",
+ }));
+ await page.route(url => url.origin === 'https://resellpros.com' && url.pathname === '/api/appointments/online', route => {
+  const allowed = new URL(route.request().url()).searchParams.getAll('service').includes('Diagnosis');
+  return route.fulfill({ headers: { 'Access-Control-Allow-Origin': '*' }, json: {
+   ok: true, site_key: 'test', phone_only_date: allowed ? null : today, other_service_days: allowed ? [] : [today],
+   slots: allowed ? [{ local_date: today, starts_at: '2027-01-29T16:30:00.000Z' }, tomorrow] : [tomorrow],
+  } });
+ });
+ await page.goto('/appointments/');
+ await page.getByRole('checkbox', { name: 'Oil Change' }).check();
+ await page.getByRole('checkbox', { name: 'Alignment' }).check();
+ await page.getByRole('combobox', { name: 'Visit preference' }).selectOption('wait');
+ const restricted = page.getByRole('radio', { name: 'Friday, January 29, 2027, call for same-day availability' });
+ const phone = page.locator('#booking-phone-only').getByRole('link', { name: '303-421-1414' });
+ await expect(phone).toHaveAttribute('href', 'tel:+13034211414');
+ await restricted.check();
+ const time = page.getByRole('combobox', { name: 'Time', exact: true });
+ await expect(time).toBeDisabled();
+ await expect(time.locator('option')).toHaveText('Call for same-day availability');
+ await page.getByRole('radio', { name: 'Saturday, January 30, 2027', exact: true }).check();
+ await expect(time).toBeEnabled();
+ await page.getByRole('checkbox', { name: 'Diagnosis' }).check();
+ await expect(phone).toBeHidden();
+ await page.getByRole('radio', { name: 'Friday, January 29, 2027', exact: true }).check();
+ await expect(time).toBeEnabled();
+ await expect(time.locator('option')).toHaveText(['Select a time', '9:30 AM']);
+});

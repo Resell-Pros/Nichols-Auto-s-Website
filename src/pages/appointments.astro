@@ -71,6 +71,9 @@ const bookingApi = import.meta.env.PUBLIC_BOOKING_API || 'https://resellpros.com
               <fieldset class="booking-calendar" aria-describedby="booking-calendar-help">
                 <legend>Date</legend>
                 <p id="booking-calendar-help" class="small">Select your services and visit preference to see available dates.</p>
+                <p id="booking-phone-only" class="booking-phone-only" role="status" hidden>
+                  For same-day availability for your selected services, call <a href={shop.phoneHref}>{shop.phone}</a>.
+                </p>
                 <div class="booking-month-nav">
                   <button type="button" id="booking-previous-month" aria-label="Previous month" disabled><span aria-hidden="true">‹</span></button>
                   <span id="booking-month" aria-live="polite"></span>
@@ -130,6 +133,8 @@ const bookingApi = import.meta.env.PUBLIC_BOOKING_API || 'https://resellpros.com
   .booking-grid .booking-calendar { margin: 0 0 1rem; border: 1px solid var(--line); padding: .65rem .75rem .75rem; }
   .booking-calendar legend { padding-inline: .35rem; font-weight: 700; }
   .booking-calendar p { margin: 0 0 .5rem; }
+  .booking-calendar .booking-phone-only { margin: .5rem 0 .75rem; padding: .55rem .7rem; background: var(--cream); border-left: 3px solid var(--yellow); color: var(--ink); font-size: .875rem; }
+  .booking-phone-only a { color: inherit; font-weight: 700; text-decoration: underline; }
   .booking-month-nav { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .4rem; font-weight: 700; }
   .booking-month-nav button { min-width: 2.5rem; min-height: 2.5rem; border: 1px solid var(--line); background: var(--cream); color: var(--ink); font: inherit; font-size: 1.3rem; }
   .booking-month-nav button:disabled { opacity: .4; }
@@ -139,7 +144,7 @@ const bookingApi = import.meta.env.PUBLIC_BOOKING_API || 'https://resellpros.com
   .booking-calendar :global(.booking-day > input) { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
   .booking-calendar :global(.booking-day > span) { display: grid; place-items: center; min-height: 2.5rem; border: 1px solid var(--line); background: var(--cream); color: var(--ink); font-size: inherit; }
   .booking-calendar :global(.booking-day > input:disabled + span) { background: transparent; border-color: transparent; color: var(--muted); font-weight: 400; }
-  .booking-calendar :global(.booking-day--other-services > span) { border-style: dashed; background: transparent; }
+  .booking-calendar :global(.booking-day--other-services > span), .booking-calendar :global(.booking-day--phone-only > span) { border-style: dashed; background: transparent; }
   .booking-calendar :global(.booking-day > input:checked + span) { background: var(--yellow); border-color: var(--ink); font-weight: 700; }
   .booking-calendar :global(.booking-day > input:focus-visible + span) { outline: 2px solid #276ab1; outline-offset: -2px; }
   .booking-calendar :global(.booking-day > input:disabled) { cursor: default; }
