@@ -11,7 +11,10 @@ const form = document.querySelector<HTMLFormElement>('#booking-form')!;
 const fields = document.querySelector<HTMLFieldSetElement>('#booking-fields')!;
 const statusMessage = document.querySelector<HTMLParagraphElement>('#booking-status')!;
 const retry = document.querySelector<HTMLButtonElement>('#booking-retry')!;
-const date = form.elements.namedItem('day') as HTMLSelectElement;
+const days = document.querySelector<HTMLElement>('#booking-days')!;
+const monthLabel = document.querySelector<HTMLElement>('#booking-month')!;
+const previousMonth = document.querySelector<HTMLButtonElement>('#booking-previous-month')!;
+const nextMonth = document.querySelector<HTMLButtonElement>('#booking-next-month')!;
 const time = form.elements.namedItem('starts_at') as HTMLSelectElement;
 const service = form.elements.namedItem('service_type') as HTMLSelectElement;
 const phone = form.elements.namedItem('phone') as HTMLInputElement;
@@ -20,12 +23,16 @@ const addressGroup = document.querySelector<HTMLFieldSetElement>('#booking-addre
 const addressError = document.querySelector<HTMLParagraphElement>('#booking-address-error')!;
 const addressInput = (key: typeof addressKeys[number]) => form.elements.namedItem(key) as HTMLInputElement;
 const details = form.elements.namedItem('reason') as HTMLTextAreaElement;
-const other = document.querySelector<HTMLElement>('#booking-other')!;
+const notesOptional = document.querySelector<HTMLElement>('#booking-notes-optional')!;
 const zone = 'America/Denver';
-const dateFormat = new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'long', day: 'numeric', timeZone: zone });
+const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'full', timeZone: 'UTC' });
+const monthFormat = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const timeFormat = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: zone });
 const visitFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'full', timeStyle: 'short', timeZone: zone });
-let available: Slot[] = [];
+const slotsByDay = new Map<string, Slot[]>();
+let shownMonth = '';
+let firstMonth = '';
+let lastMonth = '';
 let turnstile: Turnstile | undefined;
 let widget: string | undefined;
 let pending: { payload: string; id: string } | undefined;
@@ -36,11 +43,57 @@ function showStatus(message: string, focus = false) {
 }
 
 function showTimes() {
-  time.replaceChildren(new Option('Select a time', ''));
-  for (const slot of available.filter(slot => slot.local_date.slice(0, 10) === date.value)) {
+  const selected = days.querySelector<HTMLInputElement>('input:checked')?.value;
+  const slots = selected ? slotsByDay.get(selected) ?? [] : [];
+  time.replaceChildren(new Option(selected ? 'Select a time' : 'Select a date first', ''));
+  for (const slot of slots) {
     time.add(new Option(timeFormat.format(new Date(slot.starts_at)), slot.starts_at));
   }
-  time.disabled = time.options.length === 1;
+  time.disabled = slots.length === 0;
+}
+
+function showMonth(month: string) {
+  shownMonth = month;
+  const start = new Date(month + '-01T00:00:00Z');
+  const year = start.getUTCFullYear();
+  const index = start.getUTCMonth();
+  const length = new Date(Date.UTC(year, index + 1, 0)).getUTCDate();
+  const cells = document.createDocumentFragment();
+  for (let padding = 0; padding < start.getUTCDay(); padding++) {
+    const cell = document.createElement('span');
+    cell.setAttribute('aria-hidden', 'true');
+    cells.append(cell);
+  }
+  for (let day = 1; day <= length; day++) {
+    const date = new Date(Date.UTC(year, index, day));
+    const value = date.toISOString().slice(0, 10);
+    const selectable = slotsByDay.has(value);
+    const label = document.createElement('label');
+    label.className = 'booking-day';
+    const input = document.createElement('input');
+    input.type = 'radio';
+    input.name = 'day';
+    input.value = value;
+    input.required = selectable;
+    input.disabled = !selectable;
+    input.setAttribute('aria-label', dateFormat.format(date) + (selectable ? '' : ', no appointments available'));
+    const number = document.createElement('span');
+    number.textContent = String(day);
+    label.append(input, number);
+    cells.append(label);
+  }
+  days.replaceChildren(cells);
+  monthLabel.textContent = monthFormat.format(start);
+  previousMonth.disabled = month <= firstMonth;
+  nextMonth.disabled = month >= lastMonth;
+  showTimes();
+}
+
+function moveMonth(offset: number) {
+  const month = new Date(shownMonth + '-01T00:00:00Z');
+  month.setUTCMonth(month.getUTCMonth() + offset);
+  const target = month.toISOString().slice(0, 7);
+  if (target >= firstMonth && target <= lastMonth) showMonth(target);
 }
 
 async function loadChallenge(siteKey: string) {
@@ -66,21 +119,25 @@ async function refresh(message = '') {
     const response = await fetch(form.dataset.endpoint!, { credentials: 'omit', signal: AbortSignal.timeout(12000) });
     const result = await response.json();
     if (!response.ok || !result.ok || !Array.isArray(result.slots)) throw new Error('Availability unavailable');
-    available = result.slots;
-    const days = new Set<string>();
-    date.replaceChildren(new Option('Select a date', ''));
-    for (const slot of available) {
+    slotsByDay.clear();
+    for (const slot of result.slots as Slot[]) {
       const day = slot.local_date.slice(0, 10);
-      if (days.has(day)) continue;
-      date.add(new Option(dateFormat.format(new Date(slot.starts_at)), day));
-      days.add(day);
+      const slots = slotsByDay.get(day);
+      if (slots) slots.push(slot);
+      else slotsByDay.set(day, [slot]);
     }
-    showTimes();
-    if (days.size === 0) {
+    const dates = [...slotsByDay.keys()].sort();
+    if (dates.length === 0) {
+      days.replaceChildren();
+      monthLabel.textContent = '';
+      showTimes();
       showStatus('There are no online appointments available right now. Call the shop for help finding a time.');
       retry.hidden = false;
       return;
     }
+    firstMonth = dates[0].slice(0, 7);
+    lastMonth = dates[dates.length - 1].slice(0, 7);
+    showMonth(shownMonth >= firstMonth && shownMonth <= lastMonth ? shownMonth : firstMonth);
     await loadChallenge(result.site_key);
     fields.disabled = false;
     showStatus(message);
@@ -112,13 +169,15 @@ function checkAddress(show = false) {
   return parts;
 }
 
-date.addEventListener('change', showTimes);
-service.addEventListener('change', () => {
-  const visible = service.value === 'Other';
-  other.hidden = !visible;
-  details.disabled = !visible;
-  details.required = visible;
-});
+days.addEventListener('change', showTimes);
+previousMonth.addEventListener('click', () => moveMonth(-1));
+nextMonth.addEventListener('click', () => moveMonth(1));
+function updateNotesRequirement() {
+  details.required = ['Other', 'Diagnosis', 'Repair'].includes(service.value);
+  notesOptional.hidden = details.required;
+}
+service.addEventListener('change', updateNotesRequirement);
+updateNotesRequirement();
 const phoneError = document.querySelector<HTMLElement>('#booking-phone-error')!;
 const emailError = document.querySelector<HTMLElement>('#booking-email-error')!;
 const checkPhone = () => showFieldError(phone, phoneError, formatBookingPhone(phone));
@@ -148,6 +207,7 @@ form.addEventListener('submit', async event => {
   const lastName = form.elements.namedItem('last_name') as HTMLInputElement;
   name.setCustomValidity(name.value && !name.value.trim() ? 'Enter a first name.' : '');
   lastName.setCustomValidity(lastName.value && !lastName.value.trim() ? 'Enter a last name.' : '');
+  updateNotesRequirement();
   details.setCustomValidity(details.required && details.value && !details.value.trim() ? 'Enter more information about the service.' : '');
 
   const controls = form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input, select, textarea');

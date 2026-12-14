@@ -53,15 +53,25 @@ const bookingApi = import.meta.env.PUBLIC_BOOKING_API || 'https://resellpros.com
           <fieldset class="booking-section">
             <legend><h2>Appointment details</h2></legend>
             <p>Available times are shown in Mountain time.</p>
-            <div class="form-row">
-              <label>Date<select name="day" required><option value="">Select a date</option></select></label>
-              <label>Time<select name="starts_at" required disabled><option value="">Select a time</option></select></label>
-            </div>
+            <fieldset class="booking-calendar" aria-describedby="booking-calendar-help">
+              <legend>Date</legend>
+              <p id="booking-calendar-help" class="small">Choose a highlighted date to see its available times.</p>
+              <div class="booking-month-nav">
+                <button type="button" id="booking-previous-month" aria-label="Previous month" disabled><span aria-hidden="true">‹</span></button>
+                <span id="booking-month" aria-live="polite"></span>
+                <button type="button" id="booking-next-month" aria-label="Next month" disabled><span aria-hidden="true">›</span></button>
+              </div>
+              <div class="booking-month-grid booking-weekdays" aria-hidden="true">
+                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+              </div>
+              <div class="booking-month-grid" id="booking-days"></div>
+            </fieldset>
+            <label>Time<select name="starts_at" required disabled><option value="">Select a date first</option></select></label>
             <label>Service<select name="service_type" required>
               <option value="">Select a service</option>
               <option>Alignment</option><option>Oil Change</option><option>Diagnosis</option><option>Repair</option><option>Other</option>
             </select></label>
-            <label id="booking-other" hidden>More information<textarea name="reason" rows="3" maxlength="2000" disabled></textarea></label>
+            <label>More information <span id="booking-notes-optional">(optional)</span><textarea name="reason" rows="3" maxlength="2000"></textarea></label>
             <label>Visit preference<select name="visit_type" required>
               <option value="">Select an option</option>
               <option value="drop_off">Drop off the vehicle</option>
@@ -103,6 +113,22 @@ const bookingApi = import.meta.env.PUBLIC_BOOKING_API || 'https://resellpros.com
     font: inherit;
   }
   .booking-grid select:focus-visible { outline: 3px solid #276ab1; outline-offset: 3px; }
+  .booking-grid .booking-calendar { margin: 0 0 1rem; border: 1px solid var(--line); padding: .65rem .75rem .75rem; }
+  .booking-calendar legend { padding-inline: .35rem; font-weight: 700; }
+  .booking-calendar p { margin: 0 0 .5rem; }
+  .booking-month-nav { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .4rem; font-weight: 700; }
+  .booking-month-nav button { min-width: 2.5rem; min-height: 2.5rem; border: 1px solid var(--line); background: var(--cream); color: var(--ink); font: inherit; font-size: 1.3rem; }
+  .booking-month-nav button:disabled { opacity: .4; }
+  .booking-month-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .25rem; text-align: center; }
+  .booking-weekdays { font-size: .75rem; font-weight: 700; color: var(--muted); margin: .2rem 0 .35rem; }
+  .booking-calendar :global(.booking-day) { display: grid; position: relative; margin: 0; color: var(--ink); font-size: .9rem; }
+  .booking-calendar :global(.booking-day > input) { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
+  .booking-calendar :global(.booking-day > span) { display: grid; place-items: center; min-height: 2.5rem; border: 1px solid var(--line); background: var(--cream); color: var(--ink); font-size: inherit; }
+  .booking-calendar :global(.booking-day > input:disabled + span) { background: transparent; border-color: transparent; color: var(--muted); font-weight: 400; }
+  .booking-calendar :global(.booking-day > input:checked + span) { background: var(--yellow); border-color: var(--ink); font-weight: 700; }
+  .booking-calendar :global(.booking-day > input:focus-visible + span) { outline: 2px solid #276ab1; outline-offset: -2px; }
+  .booking-calendar :global(.booking-day > input:disabled) { cursor: default; }
+
   .booking-grid [hidden] { display: none !important; }
   .booking-grid :disabled { cursor: default; }
   #booking-challenge { margin: .5rem 0 .85rem; }

@@ -86,10 +86,13 @@ test('desktop and small-screen layouts fit without horizontal scrolling',async({
  }
 });
 
-test('booking shows available Mountain times, asks for Other details, and handles a slot that was taken', async ({ page }) => {
+test('booking calendar shows available Mountain times, validates notes, and handles a slot that was taken', async ({ page }) => {
  const slots = [
-  { local_date: '2027-01-04', starts_at: '2027-01-04T15:30:00.000Z' },
-  { local_date: '2027-01-04', starts_at: '2027-01-04T16:30:00.000Z' },
+  { local_date: '2027-01-29', starts_at: '2027-01-29T15:30:00.000Z' },
+  { local_date: '2027-01-29', starts_at: '2027-01-29T16:30:00.000Z' },
+  { local_date: '2027-02-01', starts_at: '2027-02-01T17:30:00.000Z' },
+  { local_date: '2027-02-02', starts_at: '2027-02-02T16:30:00.000Z' },
+  { local_date: '2027-02-03', starts_at: '2027-02-03T15:30:00.000Z' },
  ];
  let submitted = 0;
  await page.route('https://challenges.cloudflare.com/turnstile/v0/api.js?*', route => route.fulfill({
@@ -114,15 +117,24 @@ test('booking shows available Mountain times, asks for Other details, and handle
  const contact = page.getByRole('group', { name: 'Contact information', exact: true });
  const details = page.getByRole('group', { name: 'Appointment details', exact: true });
  await expect(contact.getByRole('group', { name: 'Address (optional)', exact: true })).toBeVisible();
- await expect(details.getByRole('combobox', { name: 'Date', exact: true })).toBeVisible();
+ await expect(details.getByRole('group', { name: 'Date', exact: true })).toBeVisible();
  await expect(details.getByRole('combobox', { name: 'Time', exact: true })).toBeVisible();
  await expect(page.getByText('If you add an address, include the street, city, state, and ZIP.', { exact: true })).toHaveCount(0);
  const submit = page.getByRole('button', { name: 'Book appointment' });
- const date = details.getByRole('combobox', { name: 'Date', exact: true });
+ const date = details.getByRole('radio', { name: 'Friday, January 29, 2027', exact: true });
  const time = details.getByRole('combobox', { name: 'Time', exact: true });
  const service = details.getByRole('combobox', { name: 'Service', exact: true });
  const visit = details.getByRole('combobox', { name: 'Visit preference', exact: true });
  await expect(submit).toBeEnabled();
+ await expect(time).toBeDisabled();
+ await expect(details.getByRole('radio', { name: 'Saturday, January 30, 2027, no appointments available' })).toBeDisabled();
+ await details.getByRole('button', { name: 'Next month' }).click();
+ await expect(details.locator('#booking-month')).toHaveText('February 2027');
+ await expect(details.getByRole('radio', { name: 'Wednesday, February 3, 2027', exact: true })).toBeEnabled();
+ await details.getByRole('radio', { name: 'Monday, February 1, 2027', exact: true }).check();
+ await expect(time.locator('option')).toHaveText(['Select a time', '10:30 AM']);
+ await details.getByRole('button', { name: 'Previous month' }).click();
+ await expect(time).toBeDisabled();
  await page.getByLabel('Street address').fill('5030 Kipling Street');
  await submit.click();
  await expect(contact.getByLabel('First name')).toBeFocused();
@@ -147,7 +159,7 @@ test('booking shows available Mountain times, asks for Other details, and handle
  await contact.getByLabel('ZIP', { exact: true }).fill('80033');
  await submit.click();
  await expect(date).toBeFocused();
- await date.selectOption('2027-01-04');
+ await date.check();
  await submit.click();
  await expect(time).toBeFocused();
  await time.selectOption(slots[0].starts_at);
@@ -166,16 +178,20 @@ test('booking shows available Mountain times, asks for Other details, and handle
  }
 
 
- await page.getByRole('combobox', { name: 'Date', exact: true }).selectOption('2027-01-04');
+ await date.check();
  await expect(page.getByRole('option', { name: '8:30 AM', exact: true })).toHaveCount(1);
  await page.getByRole('combobox', { name: 'Time', exact: true }).selectOption(slots[0].starts_at);
- await expect(page.getByLabel('More information')).toBeHidden();
- await page.getByRole('combobox', { name: 'Service', exact: true }).selectOption('Other');
- await expect(details.getByLabel('More information')).toHaveAttribute('required', '');
- await page.getByRole('combobox', { name: 'Service', exact: true }).selectOption('Repair');
- await expect(details.getByLabel('More information')).toBeHidden();
- await expect(page.locator('#booking-other textarea')).not.toHaveAttribute('required', '');
- await page.getByRole('combobox', { name: 'Service', exact: true }).selectOption('Other');
+ const notes = details.getByLabel('More information');
+ await expect(notes).toBeVisible();
+ for (const selection of ['Alignment', 'Oil Change']) {
+  await service.selectOption(selection);
+  await expect(notes).not.toHaveAttribute('required', '');
+ }
+ for (const selection of ['Repair', 'Diagnosis', 'Other']) {
+  await service.selectOption(selection);
+  await expect(notes).toBeVisible();
+  await expect(notes).toHaveAttribute('required', '');
+ }
  await page.getByLabel('More information').fill('A rattle on startup');
  await page.getByRole('combobox', { name: 'Visit preference', exact: true }).selectOption('wait');
  await contact.getByLabel('First name').fill('Website test');
@@ -200,7 +216,7 @@ test('booking shows available Mountain times, asks for Other details, and handle
  await expect(page.getByLabel('State', { exact: true })).toHaveValue('CO');
  await page.getByRole('button', { name: 'Book appointment' }).click();
  await expect(page.getByRole('status')).toContainText('That time is no longer available.');
- await page.getByRole('combobox', { name: 'Date', exact: true }).selectOption('2027-01-04');
+ await date.check();
  await expect(page.getByRole('option', { name: '8:30 AM', exact: true })).toHaveCount(0);
  await page.getByRole('combobox', { name: 'Time', exact: true }).selectOption(slots[1].starts_at);
  await page.getByRole('button', { name: 'Book appointment' }).click();
