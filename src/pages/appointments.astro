@@ -47,10 +47,23 @@ const bookingApi = import.meta.env.PUBLIC_BOOKING_API || 'https://resellpros.com
           <h3>Your contact details</h3>
           <div class="form-row">
             <label>First name<input name="first_name" autocomplete="given-name" maxlength="100" required/></label>
-            <label>Phone number<input name="phone" type="tel" autocomplete="tel" maxlength="40" required/></label>
+            <div><label>Phone number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" placeholder="(303) 555-0123" aria-describedby="booking-phone-hint booking-phone-error" required/></label><p class="small" id="booking-phone-hint">10 digits, optionally preceded by 1.</p><p id="booking-phone-error" class="booking-field-error" aria-live="polite" hidden></p></div>
           </div>
-          <label>Email<input name="email" type="email" autocomplete="email" maxlength="150" required/></label>
-          <label>Address <span>(optional)</span><input name="address" autocomplete="street-address" maxlength="250"/></label>
+          <label>Email<input name="email" type="email" autocomplete="email" maxlength="150" placeholder="name@example.com" aria-describedby="booking-email-error" required/></label><p id="booking-email-error" class="booking-field-error" aria-live="polite" hidden></p>
+          <fieldset id="booking-address">
+            <legend>Address <span>(optional)</span></legend>
+            <p class="small" id="booking-address-hint">If you add an address, include the street, city, state, and ZIP.</p>
+            <div class="form-row">
+              <label>Street address<input name="street" autocomplete="address-line1" maxlength="100" aria-describedby="booking-address-hint booking-address-error"/></label>
+              <label>Unit #<input name="unit" autocomplete="address-line2" maxlength="30" aria-describedby="booking-address-error"/></label>
+            </div>
+            <div class="form-row booking-city-row">
+              <label>City<input name="city" autocomplete="address-level2" maxlength="80" aria-describedby="booking-address-error"/></label>
+              <label>State<input name="state" autocomplete="address-level1" placeholder="CO" maxlength="2" aria-describedby="booking-address-error"/></label>
+              <label>ZIP<input name="zip" autocomplete="postal-code" inputmode="numeric" placeholder="80033" maxlength="10" aria-describedby="booking-address-error"/></label>
+            </div>
+            <p id="booking-address-error" class="booking-field-error" aria-live="polite" hidden></p>
+          </fieldset>
           <div id="booking-challenge"></div>
           <button class="button" type="submit">Book appointment <Icon/></button>
         </fieldset>
@@ -66,6 +79,12 @@ const bookingApi = import.meta.env.PUBLIC_BOOKING_API || 'https://resellpros.com
   .booking-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
   .booking-grid fieldset { padding: 0; margin: 0; border: 0; min-width: 0; }
   .booking-grid legend { padding: 0; }
+  .booking-grid #booking-address { border-top: 1px solid var(--line); margin-top: .75rem; padding-top: .65rem; }
+  #booking-address legend { font-weight: 700; padding-right: .5rem; }
+  #booking-address legend span { font-weight: 400; color: var(--muted); }
+  .booking-grid .booking-city-row { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); }
+  .booking-grid .booking-field-error { display: block; color: #9b1c1c; font-weight: 600; }
+  .booking-grid input[aria-invalid="true"] { border-color: #9b1c1c; }
   .booking-grid h3 { margin: 1.15rem 0 .85rem; }
   .booking-grid select {
     width: 100%;
@@ -77,7 +96,7 @@ const bookingApi = import.meta.env.PUBLIC_BOOKING_API || 'https://resellpros.com
     font: inherit;
   }
   .booking-grid select:focus-visible { outline: 3px solid #276ab1; outline-offset: 3px; }
-  .booking-grid [hidden] { display: none; }
+  .booking-grid [hidden] { display: none !important; }
   .booking-grid :disabled { cursor: default; }
   #booking-challenge { margin: .5rem 0 .85rem; }
   .booking-retry { padding: .5rem 0; background: none; border: 0; color: var(--ink); }

@@ -1,3 +1,5 @@
+import { addressFeedback, addressKeys, emailFeedback, formatBookingPhone } from './booking-contact';
+
 type Slot = { starts_at: string; local_date: string };
 type Turnstile = {
   render: (target: string, options: { sitekey: string; action: string; size: string }) => string;
@@ -13,6 +15,10 @@ const date = form.elements.namedItem('day') as HTMLSelectElement;
 const time = form.elements.namedItem('starts_at') as HTMLSelectElement;
 const service = form.elements.namedItem('service_type') as HTMLSelectElement;
 const phone = form.elements.namedItem('phone') as HTMLInputElement;
+const email = form.elements.namedItem('email') as HTMLInputElement;
+const addressGroup = document.querySelector<HTMLFieldSetElement>('#booking-address')!;
+const addressError = document.querySelector<HTMLParagraphElement>('#booking-address-error')!;
+const addressInput = (key: typeof addressKeys[number]) => form.elements.namedItem(key) as HTMLInputElement;
 const details = form.elements.namedItem('reason') as HTMLTextAreaElement;
 const other = document.querySelector<HTMLElement>('#booking-other')!;
 const zone = 'America/Denver';
@@ -86,6 +92,26 @@ async function refresh(message = '') {
   }
 }
 
+function showFieldError(input: HTMLInputElement, hint: HTMLElement, message: string) {
+  input.setCustomValidity(message);
+  input.setAttribute('aria-invalid', String(Boolean(message)));
+  hint.textContent = message;
+  hint.hidden = !message;
+}
+function checkAddress(show = false) {
+  const raw = Object.fromEntries(addressKeys.map(key => [key, addressInput(key).value])) as Record<typeof addressKeys[number], string>;
+  const { parts, errors } = addressFeedback(raw);
+  for (const key of addressKeys) {
+    const input = addressInput(key);
+    input.setCustomValidity(errors[key] || '');
+    input.setAttribute('aria-invalid', String(show && Boolean(errors[key])));
+  }
+  const message = show ? Object.values(errors)[0] : '';
+  addressError.textContent = message || '';
+  addressError.hidden = !message;
+  return parts;
+}
+
 date.addEventListener('change', showTimes);
 service.addEventListener('change', () => {
   const visible = service.value === 'Other';
@@ -93,18 +119,33 @@ service.addEventListener('change', () => {
   details.disabled = !visible;
   details.required = visible;
 });
-phone.addEventListener('input', () => phone.setCustomValidity(''));
+const phoneError = document.querySelector<HTMLElement>('#booking-phone-error')!;
+const emailError = document.querySelector<HTMLElement>('#booking-email-error')!;
+const checkPhone = () => showFieldError(phone, phoneError, formatBookingPhone(phone));
+const checkEmail = () => showFieldError(email, emailError, emailFeedback(email.value));
+phone.addEventListener('input', checkPhone);
+phone.addEventListener('blur', checkPhone);
+email.addEventListener('input', checkEmail);
+email.addEventListener('blur', checkEmail);
+addressGroup.addEventListener('input', () => checkAddress(!addressError.hidden));
+for (const key of addressKeys) {
+  const input = addressInput(key);
+  input.addEventListener('blur', () => {
+    const address = checkAddress(!addressError.hidden);
+    if (input.validity.valid && (key === 'state' || key === 'zip')) input.value = address[key];
+    if (input.value && !input.validity.valid) checkAddress(true);
+  });
+  input.addEventListener('invalid', () => { checkAddress(true); });
+}
 retry.addEventListener('click', () => { void refresh(); });
 
 form.addEventListener('submit', async event => {
   event.preventDefault();
   if (fields.disabled) return;
-  const digits = phone.value.replace(/\D/g, '');
-  if (!/^1?\d{10}$/.test(digits)) {
-    phone.setCustomValidity('Enter a 10-digit phone number.');
-    phone.reportValidity();
-    return;
-  }
+  checkPhone();
+  checkEmail();
+  const address = checkAddress(true);
+  if (!form.reportValidity()) return;
   const token = widget === undefined ? undefined : turnstile?.getResponse(widget);
   if (!token) {
     showStatus('Complete the verification before booking.', true);
@@ -112,7 +153,8 @@ form.addEventListener('submit', async event => {
   }
   const data = new FormData(form);
   data.delete('day');
-  const booking = Object.fromEntries(data);
+  for (const key of addressKeys) data.delete(key);
+  const booking = { ...Object.fromEntries(data), address };
   const payload = JSON.stringify(booking);
   if (pending?.payload !== payload) pending = { payload, id: crypto.randomUUID() };
   const submittedAt = time.value;
