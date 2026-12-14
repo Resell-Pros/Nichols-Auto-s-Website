@@ -1,0 +1,37 @@
+---
+import { serviceAreaPath, serviceAreas } from '../data/service-areas';
+import { shopPagePath } from '../data/shop-pages';
+
+const path = Astro.url.pathname;
+const links = [
+  { href: shopPagePath('team'), label: 'Meet the team' },
+  { href: '/reviews/', label: 'Reviews' },
+  { href: shopPagePath('faq'), label: 'FAQs' },
+  { href: shopPagePath('specials'), label: 'Service specials' },
+  { href: shopPagePath('careers'), label: 'Careers' },
+  { href: '/site-map/', label: 'Site map' },
+];
+const areas = [...serviceAreas].sort((left, right) => left.name.localeCompare(right.name));
+const inServiceArea = path.startsWith('/service-areas/');
+const onAbout = path === '/about/';
+---
+<details class="nav-disclosure shop-menu" name="header-dropdown">
+  <summary class:list={{ 'nav-disclosure-active': onAbout || inServiceArea || links.some(link => path === link.href) }}>Our shop</summary>
+  <div class="nav-panel shop-menu-panel">
+    <a class="nav-panel-main" href="/about/" aria-current={onAbout ? 'page' : undefined}>About us</a>
+    <details class="nav-submenu" open={inServiceArea}>
+      <summary>Service areas</summary>
+      <ul>
+        {areas.map(area => {
+          const href = serviceAreaPath(area.slug);
+          return <li><a href={href} aria-current={path === href ? 'page' : undefined}>{area.name}, CO</a></li>;
+        })}
+      </ul>
+    </details>
+    <ul class="shop-menu-links">
+      {links.map(link => (
+        <li><a href={link.href} aria-current={path === link.href ? 'page' : undefined}>{link.label}</a></li>
+      ))}
+    </ul>
+  </div>
+</details>

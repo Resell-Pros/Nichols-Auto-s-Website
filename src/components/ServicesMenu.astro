@@ -1,0 +1,27 @@
+---
+import { serviceDetailPath, serviceDetails, serviceMenuGroups } from '../data/service-details';
+
+const path = Astro.url.pathname;
+---
+<details class="nav-disclosure services-menu" name="header-dropdown">
+  <summary class:list={{ 'nav-disclosure-active': path.startsWith('/services/') }}>Services</summary>
+  <div class="nav-panel services-menu-panel">
+    <a class="nav-panel-main" href="/services/" aria-current={path === '/services/' ? 'page' : undefined}>View all services</a>
+    {serviceMenuGroups.map(group => {
+      const services = serviceDetails.filter(service => service.menuGroup === group);
+      const active = services.some(service => path === serviceDetailPath(service.slug));
+
+      return (
+        <details class="nav-submenu" name="service-menu-group" open={active}>
+          <summary>{group}</summary>
+          <ul>
+            {services.map(service => {
+              const href = serviceDetailPath(service.slug);
+              return <li><a href={href} aria-current={path === href ? 'page' : undefined}>{service.title}</a></li>;
+            })}
+          </ul>
+        </details>
+      );
+    })}
+  </div>
+</details>

@@ -3,9 +3,9 @@ import {vehicleGroups, vehicleMakes, vehiclesPath, vehicleGroupPath, vehicleMake
 
 const path = Astro.url.pathname;
 ---
-<details class="vehicle-menu">
-  <summary class:list={{'vehicle-menu-active': path.startsWith(vehiclesPath)}}>Vehicles We Service</summary>
-  <div class="vehicle-menu-panel">
+<details class="nav-disclosure vehicle-menu" name="header-dropdown">
+  <summary class:list={{'nav-disclosure-active': path.startsWith(vehiclesPath)}}>Vehicles We Service</summary>
+  <div class="nav-panel vehicle-menu-panel">
     <a class="vehicle-menu-all" aria-current={path === vehiclesPath ? 'page' : undefined} href={vehiclesPath}>View all vehicles</a>
     <div class="vehicle-menu-groups">
       {vehicleGroups.map(group => (
