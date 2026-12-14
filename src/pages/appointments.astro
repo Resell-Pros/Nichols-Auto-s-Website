@@ -53,21 +53,6 @@ const bookingApi = import.meta.env.PUBLIC_BOOKING_API || 'https://resellpros.com
           </fieldset>
           <fieldset class="booking-section">
             <legend><h2>Appointment details</h2></legend>
-            <p>Available times are shown in Mountain time.</p>
-            <fieldset class="booking-calendar" aria-describedby="booking-calendar-help">
-              <legend>Date</legend>
-              <p id="booking-calendar-help" class="small">Choose a highlighted date to see its available times.</p>
-              <div class="booking-month-nav">
-                <button type="button" id="booking-previous-month" aria-label="Previous month" disabled><span aria-hidden="true">‹</span></button>
-                <span id="booking-month" aria-live="polite"></span>
-                <button type="button" id="booking-next-month" aria-label="Next month" disabled><span aria-hidden="true">›</span></button>
-              </div>
-              <div class="booking-month-grid booking-weekdays" aria-hidden="true">
-                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
-              </div>
-              <div class="booking-month-grid" id="booking-days"></div>
-            </fieldset>
-            <label>Time<select name="starts_at" required disabled><option value="">Select a date first</option></select></label>
             <fieldset class="booking-services" id="booking-services">
               <legend>Services (select all that apply)</legend>
               <div class="booking-service-options">
@@ -76,17 +61,34 @@ const bookingApi = import.meta.env.PUBLIC_BOOKING_API || 'https://resellpros.com
                 )}
               </div>
             </fieldset>
-            <label>More information <span id="booking-notes-optional">(optional)</span><textarea name="reason" rows="3" maxlength="2000"></textarea></label>
             <label>Visit preference<select name="visit_type" required>
               <option value="">Select an option</option>
               <option value="drop_off">Drop off the vehicle</option>
               <option value="wait">Wait with the vehicle</option>
             </select></label>
+            <fieldset id="booking-date-step" disabled>
+              <p>Available times are shown in Mountain time.</p>
+              <fieldset class="booking-calendar" aria-describedby="booking-calendar-help">
+                <legend>Date</legend>
+                <p id="booking-calendar-help" class="small">Select your services and visit preference to see available dates.</p>
+                <div class="booking-month-nav">
+                  <button type="button" id="booking-previous-month" aria-label="Previous month" disabled><span aria-hidden="true">‹</span></button>
+                  <span id="booking-month" aria-live="polite"></span>
+                  <button type="button" id="booking-next-month" aria-label="Next month" disabled><span aria-hidden="true">›</span></button>
+                </div>
+                <div class="booking-month-grid booking-weekdays" aria-hidden="true">
+                  <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                </div>
+                <div class="booking-month-grid" id="booking-days"></div>
+              </fieldset>
+              <label>Time<select name="starts_at" required disabled><option value="">Select a date first</option></select></label>
+            </fieldset>
+            <label>More information <span id="booking-notes-optional">(optional)</span><textarea name="reason" rows="3" maxlength="2000"></textarea></label>
           </fieldset>
           <div id="booking-challenge"></div>
-          <button class="button" type="submit">Book appointment <Icon/></button>
+          <button class="button" type="submit">Request appointment <Icon/></button>
         </fieldset>
-        <p id="booking-status" class="form-status" role="status" tabindex="-1">Checking appointment availability…</p>
+        <p id="booking-status" class="form-status" role="status" tabindex="-1"></p>
         <button id="booking-retry" class="text-link booking-retry" type="button" hidden>Refresh available times</button>
         <noscript><p>Call <a href={shop.phoneHref}>{shop.phone}</a> to book an appointment.</p></noscript>
       </form>

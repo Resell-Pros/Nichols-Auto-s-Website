@@ -16,6 +16,9 @@ const days = document.querySelector<HTMLElement>('#booking-days')!;
 const monthLabel = document.querySelector<HTMLElement>('#booking-month')!;
 const previousMonth = document.querySelector<HTMLButtonElement>('#booking-previous-month')!;
 const nextMonth = document.querySelector<HTMLButtonElement>('#booking-next-month')!;
+const dateStep = document.querySelector<HTMLFieldSetElement>('#booking-date-step')!;
+const calendarHelp = document.querySelector('#booking-calendar-help')!;
+const visit = form.elements.namedItem('visit_type') as HTMLSelectElement;
 const time = form.elements.namedItem('starts_at') as HTMLSelectElement;
 const serviceGroup = document.querySelector<HTMLFieldSetElement>('#booking-services')!;
 const serviceChoices = Array.from(serviceGroup.querySelectorAll<HTMLInputElement>('input'));
@@ -38,6 +41,7 @@ let firstMonth = '';
 let lastMonth = '';
 let turnstile: Turnstile | undefined;
 let widget: string | undefined;
+let availabilityRequest: AbortController | undefined;
 let pending: { payload: string; id: string } | undefined;
 
 function showStatus(message: string, focus = false) {
@@ -45,9 +49,9 @@ function showStatus(message: string, focus = false) {
   if (focus) statusMessage.focus();
 }
 
-function showConfirmation(startsAt: string, requestId: string) {
+function showConfirmation(startsAt: string, endsAt: string, requestId: string, awaitingConfirmation: boolean) {
   const start = new Date(startsAt);
-  const end = new Date(start.getTime() + 60 * 60 * 1000);
+  const end = new Date(endsAt);
   const calendarTime = (date: Date) => date.toISOString().replace(/[-:]|\.\d{3}/g, '');
   const calendarEvent = [
     'BEGIN:VCALENDAR',
@@ -58,6 +62,7 @@ function showConfirmation(startsAt: string, requestId: string) {
     `DTSTAMP:${calendarTime(new Date())}`,
     `DTSTART:${calendarTime(start)}`,
     `DTEND:${calendarTime(end)}`,
+    awaitingConfirmation ? 'STATUS:TENTATIVE' : 'STATUS:CONFIRMED',
     `SUMMARY:Appointment at ${shop.name}`,
     `LOCATION:${[shop.street, shop.city].join(', ').replaceAll(',', '\\,')}`,
     'END:VEVENT',
@@ -71,7 +76,12 @@ function showConfirmation(startsAt: string, requestId: string) {
     'data:text/calendar;charset=utf-8,' + encodeURIComponent(calendarEvent);
   document.querySelector<HTMLElement>('#booking-form-panel')!.hidden = true;
   document.querySelector<HTMLElement>('#booking-confirmation')!.hidden = false;
-  document.querySelector<HTMLElement>('#booking-confirmation-title')!.focus();
+  const heading = document.querySelector<HTMLElement>('#booking-confirmation-title')!;
+  if (!awaitingConfirmation) {
+    heading.textContent = 'Your appointment is confirmed.';
+    document.querySelector('.confirmation-intro')!.textContent = 'We look forward to seeing you in Wheat Ridge.';
+  }
+  heading.focus();
 }
 
 function showTimes() {
@@ -128,8 +138,16 @@ function moveMonth(offset: number) {
   if (target >= firstMonth && target <= lastMonth) showMonth(target);
 }
 
-async function loadChallenge(siteKey: string) {
-  if (widget !== undefined) return;
+let challengeLoading: Promise<void> | undefined;
+function loadChallenge(siteKey: string) {
+  challengeLoading ??= initChallenge(siteKey).catch(error => {
+    challengeLoading = undefined;
+    throw error;
+  });
+  return challengeLoading;
+}
+
+async function initChallenge(siteKey: string) {
   await new Promise<void>((resolve, reject) => {
     const script = document.createElement('script');
     script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
@@ -143,41 +161,61 @@ async function loadChallenge(siteKey: string) {
 }
 
 async function refresh(message = '') {
-  fields.disabled = true;
+  availabilityRequest?.abort();
+  dateStep.disabled = true;
   retry.hidden = true;
-  retry.disabled = true;
-  showStatus(message || 'Checking appointment availability…');
+  slotsByDay.clear();
+  days.replaceChildren();
+  monthLabel.textContent = '';
+  previousMonth.disabled = true;
+  nextMonth.disabled = true;
+  showTimes();
+  const services = selectedServices();
+  if (!services.length || !visit.value) {
+    calendarHelp.textContent = 'Select your services and visit preference to see available dates.';
+    showStatus('');
+    return;
+  }
+  const controller = new AbortController();
+  availabilityRequest = controller;
+  calendarHelp.textContent = 'Checking appointment availability…';
+  showStatus(message);
   try {
-    const response = await fetch(form.dataset.endpoint!, { credentials: 'omit', signal: AbortSignal.timeout(12000) });
+    const url = new URL(form.dataset.endpoint!, window.location.href);
+    services.forEach(service => url.searchParams.append('service', service));
+    url.searchParams.set('visit', visit.value);
+    const response = await fetch(url, {
+      credentials: 'omit',
+      signal: AbortSignal.any([controller.signal, AbortSignal.timeout(12000)]),
+    });
     const result = await response.json();
+    if (controller.signal.aborted) return;
     if (!response.ok || !result.ok || !Array.isArray(result.slots)) throw new Error('Availability unavailable');
-    slotsByDay.clear();
+    const dates = new Set<string>();
     for (const slot of result.slots as Slot[]) {
       const day = slot.local_date.slice(0, 10);
       const slots = slotsByDay.get(day);
       if (slots) slots.push(slot);
       else slotsByDay.set(day, [slot]);
+      dates.add(day);
     }
-    const dates = [...slotsByDay.keys()].sort();
-    if (dates.length === 0) {
-      days.replaceChildren();
-      monthLabel.textContent = '';
-      showTimes();
-      showStatus('There are no online appointments available right now. Call the shop for help finding a time.');
+    if (!dates.size) {
+      calendarHelp.textContent = 'No times are available for this selection. Try another service combination or call the shop.';
       retry.hidden = false;
       return;
     }
-    firstMonth = dates[0].slice(0, 7);
-    lastMonth = dates[dates.length - 1].slice(0, 7);
+    const sortedDates = [...dates].sort();
+    firstMonth = sortedDates[0].slice(0, 7);
+    lastMonth = sortedDates.at(-1)!.slice(0, 7);
     showMonth(shownMonth >= firstMonth && shownMonth <= lastMonth ? shownMonth : firstMonth);
     await loadChallenge(result.site_key);
-    fields.disabled = false;
-    showStatus(message);
+    if (controller.signal.aborted) return;
+    dateStep.disabled = false;
+    calendarHelp.textContent = 'Choose a highlighted date to see its available times.';
   } catch {
-    showStatus('Online booking is temporarily unavailable. Please try again or call the shop.');
+    if (controller.signal.aborted) return;
+    calendarHelp.textContent = 'Online booking is temporarily unavailable. Please try again or call the shop.';
     retry.hidden = false;
-  } finally {
-    retry.disabled = false;
   }
 }
 
@@ -210,7 +248,11 @@ function updateNotesRequirement() {
   details.required = services.some(service => ['Other', 'Diagnosis', 'Repair'].includes(service));
   notesOptional.hidden = details.required;
 }
-serviceGroup.addEventListener('change', updateNotesRequirement);
+serviceGroup.addEventListener('change', () => {
+  updateNotesRequirement();
+  void refresh();
+});
+visit.addEventListener('change', () => { void refresh(); });
 updateNotesRequirement();
 const phoneError = document.querySelector<HTMLElement>('#booking-phone-error')!;
 const emailError = document.querySelector<HTMLElement>('#booking-email-error')!;
@@ -253,6 +295,10 @@ form.addEventListener('submit', async event => {
     invalid.reportValidity();
     return;
   }
+  if (dateStep.disabled) {
+    showStatus(calendarHelp.textContent || '', true);
+    return;
+  }
   const token = widget === undefined ? undefined : turnstile?.getResponse(widget);
   if (!token) {
     showStatus('Complete the verification before booking.', true);
@@ -278,6 +324,7 @@ form.addEventListener('submit', async event => {
     if (response.status === 409 && result.error === 'slot_taken') {
       pending = undefined;
       if (widget !== undefined) turnstile?.reset(widget);
+      fields.disabled = false;
       await refresh('That time is no longer available. Choose another time.');
       statusMessage.focus();
       return;
@@ -288,11 +335,12 @@ form.addEventListener('submit', async event => {
         : 'We couldn’t confirm your booking. Try again or call the shop.';
       throw new Error(message);
     }
-    showConfirmation(submittedAt, pending.id);
+    showConfirmation(submittedAt, result.ends_at, pending.id, result.needs_confirmation);
   } catch (error) {
     fields.disabled = false;
     if (widget !== undefined) turnstile?.reset(widget);
     showStatus(error instanceof Error && error.name === 'Error' ? error.message : 'We couldn’t confirm your booking. Try again or call the shop.', true);
   }
 });
+fields.disabled = false;
 void refresh();
