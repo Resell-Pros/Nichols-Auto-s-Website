@@ -1,4 +1,5 @@
 import { addressFeedback, addressKeys, emailFeedback, formatBookingPhone } from './booking-contact';
+import { shop } from '../data/site';
 
 type Slot = { starts_at: string; local_date: string };
 type Turnstile = {
@@ -30,7 +31,7 @@ const zone = 'America/Denver';
 const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'full', timeZone: 'UTC' });
 const monthFormat = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const timeFormat = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: zone });
-const visitFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'full', timeStyle: 'short', timeZone: zone });
+const visitDateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'full', timeZone: zone });
 const slotsByDay = new Map<string, Slot[]>();
 let shownMonth = '';
 let firstMonth = '';
@@ -42,6 +43,35 @@ let pending: { payload: string; id: string } | undefined;
 function showStatus(message: string, focus = false) {
   statusMessage.textContent = message;
   if (focus) statusMessage.focus();
+}
+
+function showConfirmation(startsAt: string, requestId: string) {
+  const start = new Date(startsAt);
+  const end = new Date(start.getTime() + 60 * 60 * 1000);
+  const calendarTime = (date: Date) => date.toISOString().replace(/[-:]|\.\d{3}/g, '');
+  const calendarEvent = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Nichols Auto Repair//Appointments//EN',
+    'BEGIN:VEVENT',
+    `UID:${requestId}@nichols-auto-repair`,
+    `DTSTAMP:${calendarTime(new Date())}`,
+    `DTSTART:${calendarTime(start)}`,
+    `DTEND:${calendarTime(end)}`,
+    `SUMMARY:Appointment at ${shop.name}`,
+    `LOCATION:${[shop.street, shop.city].join(', ').replaceAll(',', '\\,')}`,
+    'END:VEVENT',
+    'END:VCALENDAR',
+    '',
+  ].join('\r\n');
+  document.querySelector<HTMLTimeElement>('#booking-confirmation-time')!.dateTime = startsAt;
+  document.querySelector('#booking-confirmation-date')!.textContent = visitDateFormat.format(start);
+  document.querySelector('#booking-confirmation-clock')!.textContent = timeFormat.format(start) + ' Mountain Time';
+  document.querySelector<HTMLAnchorElement>('#booking-calendar-download')!.href =
+    'data:text/calendar;charset=utf-8,' + encodeURIComponent(calendarEvent);
+  document.querySelector<HTMLElement>('#booking-form-panel')!.hidden = true;
+  document.querySelector<HTMLElement>('#booking-confirmation')!.hidden = false;
+  document.querySelector<HTMLElement>('#booking-confirmation-title')!.focus();
 }
 
 function showTimes() {
@@ -258,8 +288,7 @@ form.addEventListener('submit', async event => {
         : 'We couldn’t confirm your booking. Try again or call the shop.';
       throw new Error(message);
     }
-    fields.hidden = true;
-    showStatus(`Your appointment is booked for ${visitFormat.format(new Date(submittedAt))} Mountain time at Nichols Auto Repair in Wheat Ridge.`, true);
+    showConfirmation(submittedAt, pending.id);
   } catch (error) {
     fields.disabled = false;
     if (widget !== undefined) turnstile?.reset(widget);

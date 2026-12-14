@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { test, expect } from '@playwright/test';
 
 const routes=['/','/about/','/services/','/classic-cars/','/repair-stories/','/reviews/','/contact/','/privacy/','/services/brakes/','/services/diagnostics/','/services/maintenance/','/services/steering-suspension/','/services/heating-cooling/','/services/transmission/','/guides/understanding-brake-vibration/','/guides/shocks-and-struts/','/guides/check-engine-light/'];
@@ -223,7 +224,25 @@ test('booking calendar shows available Mountain times, validates notes, and hand
  await expect(page.getByRole('option', { name: '8:30 AM', exact: true })).toHaveCount(0);
  await page.getByRole('combobox', { name: 'Time', exact: true }).selectOption(slots[1].starts_at);
  await page.getByRole('button', { name: 'Book appointment' }).click();
- await expect(page.getByRole('status')).toContainText('Your appointment is booked');
+ const heading = page.getByRole('heading', { name: 'Your appointment is confirmed.' });
+ const confirmation = page.getByRole('region', { name: 'Your appointment is confirmed.' });
+ await expect(heading).toBeFocused();
+ await expect(confirmation.locator('time')).toHaveAttribute('datetime', slots[1].starts_at);
+ await expect(confirmation.getByText('Friday, January 29, 2027', { exact: true })).toBeVisible();
+ await expect(confirmation.getByText('9:30 AM Mountain Time', { exact: true })).toBeVisible();
+ await expect(confirmation.getByRole('link', { name: 'Need to make a change? Call 303-421-1414' })).toHaveAttribute('href', 'tel:+13034211414');
+ await expect(confirmation.getByRole('link', { name: 'Get directions' })).toHaveAttribute('href', /google.com\/maps/);
+ const downloadEvent = page.waitForEvent('download');
+ await confirmation.getByRole('link', { name: 'Add to calendar' }).click();
+ const download = await downloadEvent;
+ expect(download.suggestedFilename()).toBe('nichols-auto-appointment.ics');
+ const calendar = await readFile(await download.path(), 'utf8');
+ expect(calendar).toContain('DTSTART:20270129T163000Z');
+ expect(calendar).toContain('DTEND:20270129T173000Z');
+ expect(calendar).toContain('LOCATION:5030 Kipling Street');
+ await page.setViewportSize({ width: 390, height: 844 });
+ await expect(confirmation).toBeVisible();
+ expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
  expect(submitted).toBe(2);
 });
 

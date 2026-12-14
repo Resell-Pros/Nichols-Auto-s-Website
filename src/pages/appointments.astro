@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import BookingConfirmation from '../components/BookingConfirmation.astro';
 import { shop } from '../data/site';
 
 const bookingApi = import.meta.env.PUBLIC_BOOKING_API || 'https://resellpros.com/api/appointments/online';
@@ -23,7 +24,7 @@ const bookingApi = import.meta.env.PUBLIC_BOOKING_API || 'https://resellpros.com
         <a class="text-link" href={shop.phoneHref}>Call {shop.phone} <Icon name="phone"/></a>
       </div>
     </aside>
-    <div class="contact-form-panel">
+    <div id="booking-form-panel" class="contact-form-panel">
       <form id="booking-form" data-endpoint={bookingApi} novalidate>
         <fieldset id="booking-fields" disabled>
           <fieldset class="booking-section">
@@ -90,6 +91,7 @@ const bookingApi = import.meta.env.PUBLIC_BOOKING_API || 'https://resellpros.com
         <noscript><p>Call <a href={shop.phoneHref}>{shop.phone}</a> to book an appointment.</p></noscript>
       </form>
     </div>
+    <BookingConfirmation/>
   </section>
 </Base>
 
