@@ -1,0 +1,42 @@
+---
+interface Props {
+  title: string;
+  intro: string;
+  image: string;
+  parent?: { href: string; label: string };
+  eyebrow?: string;
+}
+
+const { title, intro, image, parent, eyebrow } = Astro.props;
+---
+<section class="page-intro wrap">
+  {parent && <a class="breadcrumb" href={parent.href}>← {parent.label}</a>}
+  <div class="vehicle-hero editorial-hero">
+    <div>
+      {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+      <h1>{title}</h1>
+      <p>{intro}</p>
+      <slot />
+    </div>
+    <figure>
+      <img src={image} alt="" width="512" height="384" fetchpriority="high" />
+      <figcaption>Illustrative image</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .editorial-hero img {
+    aspect-ratio: 4 / 3;
+    border-radius: clamp(45px, 7vw, 95px) 0 0 0;
+    filter: saturate(.78);
+  }
+
+  .editorial-hero h1 {
+    overflow-wrap: break-word;
+  }
+
+  .editorial-hero figcaption {
+    color: var(--muted);
+  }
+</style>

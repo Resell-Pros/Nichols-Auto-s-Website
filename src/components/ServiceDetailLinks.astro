@@ -1,0 +1,48 @@
+---
+import Icon from './Icon.astro';
+import { serviceDetailPath, serviceDetails } from '../data/service-details';
+
+interface Props { category: string; exclude?: string }
+const { category, exclude } = Astro.props;
+
+const links = serviceDetails.filter(service => service.category === category && service.slug !== exclude);
+---
+{links.length > 0 && (
+  <ul class="service-detail-links">
+    {links.map(service => (
+      <li><a href={serviceDetailPath(service.slug)}>{service.title} <Icon /></a></li>
+    ))}
+  </ul>
+)}
+
+<style>
+  .service-detail-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .service-detail-links li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  .service-detail-links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block: 11px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .service-detail-links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .service-detail-links a :global(svg) {
+    width: 15px;
+    height: 15px;
+  }
+</style>

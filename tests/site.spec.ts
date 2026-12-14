@@ -73,7 +73,19 @@ test('preview indexing controls and sitemap are valid',async({request})=>{
  expect(await robots.text()).toContain('Disallow: /');
  const sitemap=await request.get('/sitemap.xml');
  expect(sitemap.headers()['content-type']).toMatch(/(?:application|text)\/xml/);
- expect(await sitemap.text()).toContain('https://nicholsautorepair.net/services/brakes/');
+ const urls = [...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).pathname);
+ const canonicalPaths = new Set(urls);
+ expect(canonicalPaths.size).toBe(urls.length);
+ expect(canonicalPaths).toContain('/services/brakes/');
+ const redirectRules = (await readFile('dist/_redirects', 'utf8')).trim().split('\n');
+ const oldPaths = new Set<string>();
+ for (const rule of redirectRules) {
+  const [oldPath, destination, status] = rule.split(/\s+/);
+  expect(oldPaths.has(oldPath), rule).toBe(false);
+  oldPaths.add(oldPath);
+  expect(canonicalPaths.has(destination), rule).toBe(true);
+  expect(status, rule).toBe('301');
+ }
  expect((await request.get('/this-page-does-not-exist/')).status()).toBe(404);
 });
 

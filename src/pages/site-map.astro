@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import EditorialHero from '../components/EditorialHero.astro';
+import ServiceDetailLinks from '../components/ServiceDetailLinks.astro';
+import { services, guides } from '../data/site';
+import { vehicleGroups, vehicleGroupPath } from '../data/vehicles';
+import { serviceDetailPath } from '../data/service-details';
+import { serviceAreas, serviceAreaPath } from '../data/service-areas';
+import { shopPages, shopPagePath } from '../data/shop-pages';
+
+const mainLinks = [
+  ['Home', '/'], ['About us', '/about/'], ['Services', '/services/'], ['Vehicles we service', '/vehicles/'],
+  ['Classic cars', '/classic-cars/'], ['Customer reviews', '/reviews/'], ['Contact us', '/contact/'],
+  ['Book an appointment', '/appointments/'], ['Privacy', '/privacy/'],
+];
+---
+<Base title="Site map" description="Find service pages, vehicle makes, nearby communities and shop information for Nichols Auto Repair.">
+  <EditorialHero title="Site map" intro="Find a service, your vehicle make, or information about our Wheat Ridge shop." image="/images/shop/site-map.webp" />
+  <div class="wrap section-bottom sitemap-grid">
+    <section class="prose">
+      <h2>Shop information</h2>
+      <ul>
+        {mainLinks.map(([title, href]) => <li><a href={href}>{title}</a></li>)}
+        {shopPages.map(page => <li><a href={shopPagePath(page.slug)}>{page.title}</a></li>)}
+      </ul>
+    </section>
+    <section class="prose">
+      <h2>Communities we serve</h2>
+      <ul>
+        {serviceAreas.map(area => <li><a href={serviceAreaPath(area.slug)}>{area.name}</a></li>)}
+      </ul>
+    </section>
+    <section class="prose">
+      <h2>Vehicle makes</h2>
+      <ul>
+        {vehicleGroups.map(group => <li><a href={vehicleGroupPath(group.slug)}>{group.name}</a></li>)}
+      </ul>
+    </section>
+    <section class="prose">
+      <h2>Car care</h2>
+      <ul>
+        <li><a href="/repair-stories/">Repair stories and guides</a></li>
+        {guides.map(guide => <li><a href={`/guides/${guide.slug}/`}>{guide.title}</a></li>)}
+      </ul>
+    </section>
+    <section class="prose sitemap-services">
+      <h2>Auto repair services</h2>
+      <div class="sitemap-grid">
+        {services.map(service => (
+          <section>
+            <h3><a href={serviceDetailPath(service.slug)}>{service.title}</a></h3>
+            <ServiceDetailLinks category={service.slug} />
+          </section>
+        ))}
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .sitemap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    column-gap: 40px;
+    row-gap: 22px;
+  }
+
+  .sitemap-grid h2 {
+    font-size: clamp(30px, 4vw, 44px);
+  }
+
+  .sitemap-grid h3 {
+    margin-block: 10px;
+  }
+
+  .sitemap-grid a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .sitemap-services {
+    grid-column: 1 / -1;
+  }
+</style>
