@@ -111,13 +111,24 @@ test('booking shows available Mountain times, asks for Other details, and handle
  await page.goto('/');
  await page.getByRole('link', { name: 'Book Appointment' }).click();
  await expect(page).toHaveURL(/\/appointments\//);
+ const contact = page.getByRole('group', { name: 'Contact information', exact: true });
+ const details = page.getByRole('group', { name: 'Appointment details', exact: true });
+ await expect(contact.getByRole('group', { name: 'Address (optional)', exact: true })).toBeVisible();
+ await expect(details.getByRole('combobox', { name: 'Date', exact: true })).toBeVisible();
+ await expect(details.getByRole('combobox', { name: 'Time', exact: true })).toBeVisible();
+ await expect(page.getByText('If you add an address, include the street, city, state, and ZIP.', { exact: true })).toHaveCount(0);
+
  await page.getByRole('combobox', { name: 'Date', exact: true }).selectOption('2027-01-04');
  await expect(page.getByRole('option', { name: '8:30 AM', exact: true })).toHaveCount(1);
  await page.getByRole('combobox', { name: 'Time', exact: true }).selectOption(slots[0].starts_at);
- await expect(page.getByLabel('Tell us what you need')).toBeHidden();
+ await expect(page.getByLabel('More information')).toBeHidden();
  await page.getByRole('combobox', { name: 'Service', exact: true }).selectOption('Other');
- await expect(page.getByLabel('Tell us what you need')).toHaveAttribute('required', '');
- await page.getByLabel('Tell us what you need').fill('A rattle on startup');
+ await expect(details.getByLabel('More information')).toHaveAttribute('required', '');
+ await page.getByRole('combobox', { name: 'Service', exact: true }).selectOption('Repair');
+ await expect(details.getByLabel('More information')).toBeHidden();
+ await expect(page.locator('#booking-other textarea')).not.toHaveAttribute('required', '');
+ await page.getByRole('combobox', { name: 'Service', exact: true }).selectOption('Other');
+ await page.getByLabel('More information').fill('A rattle on startup');
  await page.getByRole('combobox', { name: 'Visit preference', exact: true }).selectOption('wait');
  await page.getByLabel('First name').fill('Website test');
  await expect(page.getByLabel('Phone number')).toHaveAttribute('required', '');
