@@ -18,6 +18,7 @@ const previousMonth = document.querySelector<HTMLButtonElement>('#booking-previo
 const nextMonth = document.querySelector<HTMLButtonElement>('#booking-next-month')!;
 const dateStep = document.querySelector<HTMLFieldSetElement>('#booking-date-step')!;
 const calendarHelp = document.querySelector('#booking-calendar-help')!;
+const dayStatus = document.querySelector<HTMLParagraphElement>('#booking-day-status')!;
 const visit = form.elements.namedItem('visit_type') as HTMLSelectElement;
 const time = form.elements.namedItem('starts_at') as HTMLSelectElement;
 const serviceGroup = document.querySelector<HTMLFieldSetElement>('#booking-services')!;
@@ -36,6 +37,7 @@ const monthFormat = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'num
 const timeFormat = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: zone });
 const visitDateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'full', timeZone: zone });
 const slotsByDay = new Map<string, Slot[]>();
+const otherServiceDays = new Set<string>();
 let shownMonth = '';
 let firstMonth = '';
 let lastMonth = '';
@@ -87,7 +89,10 @@ function showConfirmation(startsAt: string, endsAt: string, requestId: string, a
 function showTimes() {
   const selected = days.querySelector<HTMLInputElement>('input:checked')?.value;
   const slots = selected ? slotsByDay.get(selected) ?? [] : [];
-  time.replaceChildren(new Option(selected ? 'Select a time' : 'Select a date first', ''));
+  const offersOtherServices = Boolean(selected && otherServiceDays.has(selected));
+  dayStatus.textContent = offersOtherServices ? 'No times for your selected services on this date. Try a different service or date.' : '';
+  dayStatus.hidden = !offersOtherServices;
+  time.replaceChildren(new Option(offersOtherServices ? 'No times for selected services' : selected ? 'Select a time' : 'Select a date first', ''));
   for (const slot of slots) {
     time.add(new Option(timeFormat.format(new Date(slot.starts_at)), slot.starts_at));
   }
@@ -109,16 +114,18 @@ function showMonth(month: string) {
   for (let day = 1; day <= length; day++) {
     const date = new Date(Date.UTC(year, index, day));
     const value = date.toISOString().slice(0, 10);
-    const selectable = slotsByDay.has(value);
+    const hasTimes = slotsByDay.has(value);
+    const otherServices = otherServiceDays.has(value);
+    const selectable = hasTimes || otherServices;
     const label = document.createElement('label');
-    label.className = 'booking-day';
+    label.className = otherServices ? 'booking-day booking-day--other-services' : 'booking-day';
     const input = document.createElement('input');
     input.type = 'radio';
     input.name = 'day';
     input.value = value;
     input.required = selectable;
     input.disabled = !selectable;
-    input.setAttribute('aria-label', dateFormat.format(date) + (selectable ? '' : ', no appointments available'));
+    input.setAttribute('aria-label', dateFormat.format(date) + (hasTimes ? '' : otherServices ? ', other services available' : ', no appointments available'));
     const number = document.createElement('span');
     number.textContent = String(day);
     label.append(input, number);
@@ -165,6 +172,7 @@ async function refresh(message = '') {
   dateStep.disabled = true;
   retry.hidden = true;
   slotsByDay.clear();
+  otherServiceDays.clear();
   days.replaceChildren();
   monthLabel.textContent = '';
   previousMonth.disabled = true;
@@ -191,7 +199,8 @@ async function refresh(message = '') {
     const result = await response.json();
     if (controller.signal.aborted) return;
     if (!response.ok || !result.ok || !Array.isArray(result.slots)) throw new Error('Availability unavailable');
-    const dates = new Set<string>();
+    for (const date of result.other_service_days ?? []) otherServiceDays.add(date);
+    const dates = new Set(otherServiceDays);
     for (const slot of result.slots as Slot[]) {
       const day = slot.local_date.slice(0, 10);
       const slots = slotsByDay.get(day);
@@ -208,10 +217,12 @@ async function refresh(message = '') {
     firstMonth = sortedDates[0].slice(0, 7);
     lastMonth = sortedDates.at(-1)!.slice(0, 7);
     showMonth(shownMonth >= firstMonth && shownMonth <= lastMonth ? shownMonth : firstMonth);
-    await loadChallenge(result.site_key);
+    if (slotsByDay.size) await loadChallenge(result.site_key);
     if (controller.signal.aborted) return;
     dateStep.disabled = false;
-    calendarHelp.textContent = 'Choose a highlighted date to see its available times.';
+    calendarHelp.textContent = otherServiceDays.size
+      ? 'Choose a date to see available times. Dashed dates have times for other services.'
+      : 'Choose a highlighted date to see its available times.';
   } catch {
     if (controller.signal.aborted) return;
     calendarHelp.textContent = 'Online booking is temporarily unavailable. Please try again or call the shop.';
@@ -239,7 +250,10 @@ function checkAddress(show = false) {
   return parts;
 }
 
-days.addEventListener('change', showTimes);
+days.addEventListener('change', () => {
+  showTimes();
+  showStatus('');
+});
 previousMonth.addEventListener('click', () => moveMonth(-1));
 nextMonth.addEventListener('click', () => moveMonth(1));
 function updateNotesRequirement() {
@@ -295,8 +309,8 @@ form.addEventListener('submit', async event => {
     invalid.reportValidity();
     return;
   }
-  if (dateStep.disabled) {
-    showStatus(calendarHelp.textContent || '', true);
+  if (dateStep.disabled || time.disabled) {
+    showStatus(dayStatus.textContent || calendarHelp.textContent || '', true);
     return;
   }
   const token = widget === undefined ? undefined : turnstile?.getResponse(widget);

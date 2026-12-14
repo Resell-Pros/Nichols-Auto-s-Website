@@ -82,6 +82,7 @@ const bookingApi = import.meta.env.PUBLIC_BOOKING_API || 'https://resellpros.com
                 <div class="booking-month-grid" id="booking-days"></div>
               </fieldset>
               <label>Time<select name="starts_at" required disabled><option value="">Select a date first</option></select></label>
+              <p id="booking-day-status" class="small" role="status" hidden></p>
             </fieldset>
             <label>More information <span id="booking-notes-optional">(optional)</span><textarea name="reason" rows="3" maxlength="2000"></textarea></label>
           </fieldset>
@@ -138,6 +139,7 @@ const bookingApi = import.meta.env.PUBLIC_BOOKING_API || 'https://resellpros.com
   .booking-calendar :global(.booking-day > input) { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
   .booking-calendar :global(.booking-day > span) { display: grid; place-items: center; min-height: 2.5rem; border: 1px solid var(--line); background: var(--cream); color: var(--ink); font-size: inherit; }
   .booking-calendar :global(.booking-day > input:disabled + span) { background: transparent; border-color: transparent; color: var(--muted); font-weight: 400; }
+  .booking-calendar :global(.booking-day--other-services > span) { border-style: dashed; background: transparent; }
   .booking-calendar :global(.booking-day > input:checked + span) { background: var(--yellow); border-color: var(--ink); font-weight: 700; }
   .booking-calendar :global(.booking-day > input:focus-visible + span) { outline: 2px solid #276ab1; outline-offset: -2px; }
   .booking-calendar :global(.booking-day > input:disabled) { cursor: default; }

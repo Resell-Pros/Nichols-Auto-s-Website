@@ -109,7 +109,7 @@ test('booking calendar shows available Mountain times, validates notes, and hand
    if (params.get('view') === 'hours') return route.fulfill({ headers, json: { ok: true, hours: [] } });
    expect(params.getAll('service').length).toBeGreaterThan(0);
    expect(params.get('visit')).toBe('wait');
-   return route.fulfill({ headers, json: { ok: true, site_key: 'test', slots: slots.slice(submitted) } });
+   return route.fulfill({ headers, json: { ok: true, site_key: 'test', slots: slots.slice(submitted), other_service_days: ['2027-01-31'] } });
   }
   const payload = route.request().postDataJSON();
   expect(payload).toMatchObject({ starts_at: slots[submitted].starts_at, email: 'driver@example.com',
@@ -162,6 +162,12 @@ test('booking calendar shows available Mountain times, validates notes, and hand
  await submit.click();
  await expect(visit).toBeFocused();
  await visit.selectOption('wait');
+ const otherDay = details.getByRole('radio', { name: 'Sunday, January 31, 2027, other services available' });
+ await otherDay.check();
+ await expect(time).toBeDisabled();
+ await expect(page.locator('#booking-day-status')).toContainText('Try a different service or date.');
+ await submit.click();
+ expect(submitted).toBe(0);
  await expect(details.getByRole('radio', { name: 'Saturday, January 30, 2027, no appointments available' })).toBeDisabled();
  await details.getByRole('button', { name: 'Next month' }).click();
  await expect(details.locator('#booking-month')).toHaveText('February 2027');
