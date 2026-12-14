@@ -85,3 +85,51 @@ test('desktop and small-screen layouts fit without horizontal scrolling',async({
   }
  }
 });
+
+test('booking shows available Mountain times, asks for Other details, and handles a slot that was taken', async ({ page }) => {
+ const slots = [
+  { local_date: '2027-01-04', starts_at: '2027-01-04T15:30:00.000Z' },
+  { local_date: '2027-01-04', starts_at: '2027-01-04T16:30:00.000Z' },
+ ];
+ let submitted = 0;
+ await page.route('https://challenges.cloudflare.com/turnstile/v0/api.js?*', route => route.fulfill({
+  contentType: 'text/javascript',
+  body: "window.turnstile={render:()=> 'test-widget',getResponse:()=> 'test-token',reset:()=>{}}",
+ }));
+ await page.route('https://resellpros.com/api/appointments/online', async route => {
+  const headers = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Content-Type',
+   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS' };
+  if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
+  if (route.request().method() === 'GET') return route.fulfill({ headers, json: { ok: true, site_key: 'test', slots: slots.slice(submitted) } });
+  const payload = route.request().postDataJSON();
+  expect(payload).toMatchObject({ starts_at: slots[submitted].starts_at, email: 'driver@example.com',
+   phone: '3035550100', address: '', service_type: 'Other', reason: 'A rattle on startup', visit_type: 'wait' });
+  submitted++;
+  return route.fulfill({ headers, status: submitted === 1 ? 409 : 201, json: submitted === 1 ? { ok: false, error: 'slot_taken' } : { ok: true } });
+ });
+ await page.goto('/');
+ await page.getByRole('link', { name: 'Book Appointment' }).click();
+ await expect(page).toHaveURL(/\/appointments\//);
+ await page.getByRole('combobox', { name: 'Date', exact: true }).selectOption('2027-01-04');
+ await expect(page.getByRole('option', { name: '8:30 AM', exact: true })).toHaveCount(1);
+ await page.getByRole('combobox', { name: 'Time', exact: true }).selectOption(slots[0].starts_at);
+ await expect(page.getByLabel('Tell us what you need')).toBeHidden();
+ await page.getByRole('combobox', { name: 'Service', exact: true }).selectOption('Other');
+ await expect(page.getByLabel('Tell us what you need')).toHaveAttribute('required', '');
+ await page.getByLabel('Tell us what you need').fill('A rattle on startup');
+ await page.getByRole('combobox', { name: 'Visit preference', exact: true }).selectOption('wait');
+ await page.getByLabel('First name').fill('Website test');
+ await expect(page.getByLabel('Phone number')).toHaveAttribute('required', '');
+ await expect(page.getByLabel('Email', { exact: true })).toHaveAttribute('required', '');
+ await page.getByLabel('Phone number').fill('3035550100');
+ await page.getByLabel('Email', { exact: true }).fill('driver@example.com');
+ await expect(page.getByLabel('Address (optional)')).not.toHaveAttribute('required', '');
+ await page.getByRole('button', { name: 'Book appointment' }).click();
+ await expect(page.getByRole('status')).toContainText('That time is no longer available.');
+ await page.getByRole('combobox', { name: 'Date', exact: true }).selectOption('2027-01-04');
+ await expect(page.getByRole('option', { name: '8:30 AM', exact: true })).toHaveCount(0);
+ await page.getByRole('combobox', { name: 'Time', exact: true }).selectOption(slots[1].starts_at);
+ await page.getByRole('button', { name: 'Book appointment' }).click();
+ await expect(page.getByRole('status')).toContainText('Your appointment is booked');
+ expect(submitted).toBe(2);
+});
