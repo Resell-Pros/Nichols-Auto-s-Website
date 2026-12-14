@@ -1,0 +1,19 @@
+---
+import Base from '../../../layouts/Base.astro';
+import VehicleDirectory from '../../../components/VehicleDirectory.astro';
+import {vehicleGroups, vehiclesPath} from '../../../data/vehicles';
+
+export function getStaticPaths() {
+  return vehicleGroups.map(group => ({params: {group: group.slug}, props: {group}}));
+}
+
+const {group} = Astro.props;
+---
+<Base title={`${group.name} Auto Repair in Wheat Ridge`} description={`${group.description} Find your make at Nichols Auto Repair in Wheat Ridge, Colorado.`}>
+  <section class="page-intro wrap">
+    <a class="breadcrumb" href={vehiclesPath}>Vehicles we service</a>
+    <h1>{group.name} vehicles</h1>
+    <p>{group.description} Choose your make to explore service at our Wheat Ridge shop.</p>
+  </section>
+  <div class="wrap section-bottom"><VehicleDirectory group={group} /></div>
+</Base>

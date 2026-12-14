@@ -79,9 +79,69 @@ test('preview indexing controls and sitemap are valid',async({request})=>{
 test('desktop and small-screen layouts fit without horizontal scrolling',async({page})=>{
  for(const width of [1440,768,390,320]){
   await page.setViewportSize({width,height:900});
-  for(const route of ['/','/contact/','/classic-cars/','/services/','/services/steering-suspension/']){
+  for(const route of ['/','/contact/','/classic-cars/','/services/','/services/steering-suspension/','/vehicles/','/vehicles/european/mercedes-benz/']){
    await page.goto(route);
    expect(await page.evaluate(()=>document.documentElement.scrollWidth),`${route} at ${width}px`).toBeLessThanOrEqual(width);
   }
  }
+});
+
+const vehicleMenus = [
+ {name:'Domestic', slug:'domestic', makes:['Cadillac','Chevrolet','Chrysler','Dodge','Ford','GM','Jeep','Lincoln','Mercury','Oldsmobile','Plymouth','Pontiac']},
+ {name:'Asian', slug:'asian', makes:['Acura','Honda','Hyundai','Infiniti','Kia','Lexus','Mazda','Mitsubishi','Nissan','Subaru','Suzuki','Toyota']},
+ {name:'European', slug:'european', makes:['Audi','Bentley','BMW','Land Rover','Mercedes-Benz','MINI Cooper','Porsche','Range Rover','Saab','Volkswagen','Volvo']},
+];
+
+test('vehicle menu matches the live menu and every make has its own page and image', async ({page, request}) => {
+ await page.goto('/vehicles/');
+ const disclosure = page.locator('.vehicle-menu summary');
+ await disclosure.focus();
+ await page.keyboard.press('Enter');
+
+ const menu = page.locator('.vehicle-menu-panel');
+ await expect(menu).toBeVisible();
+ const sitemap = await (await request.get('/sitemap.xml')).text();
+ const images = new Set<string>();
+
+ for (const {name, slug, makes} of vehicleMenus) {
+  const groupLink = menu.getByRole('link', {name, exact:true});
+  await expect(groupLink).toHaveAttribute('href', `/vehicles/${slug}/`);
+  const group = await request.get(`/vehicles/${slug}/`);
+  expect(group.ok()).toBe(true);
+  expect(sitemap).toContain(`/vehicles/${slug}/</loc>`);
+  await expect(groupLink.locator('..').getByRole('listitem')).toHaveText(makes);
+
+  for (const make of makes) {
+   const href = await menu.getByRole('link', {name:make, exact:true}).getAttribute('href');
+   const response = await request.get(href!);
+   expect(response.ok(), href!).toBe(true);
+   const html = await response.text();
+   expect(html).toMatch(new RegExp(`<title>${make} Repair and Maintenance in Wheat Ridge`));
+   expect(sitemap).toContain(`${href}</loc>`);
+   const imageSrc = html.match(/src="(\/images\/vehicles\/[^"]+\.webp)"/)?.[1];
+   expect(imageSrc, href!).toBeTruthy();
+   expect(images.has(imageSrc!)).toBe(false);
+   expect((await request.get(imageSrc!)).headers()['content-type']).toBe('image/webp');
+   images.add(imageSrc!);
+  }
+ }
+ expect(images.size).toBe(35);
+ await page.keyboard.press('Escape');
+ await expect(disclosure).toBeFocused();
+ await expect(menu).toBeHidden();
+});
+
+test('vehicle submenu works on a small screen', async ({page}) => {
+ await page.setViewportSize({width:320,height:740});
+ await page.goto('/');
+ await page.getByRole('button',{name:'Menu'}).click();
+ await page.locator('.vehicle-menu summary').click();
+ expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+ await page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Range Rover',exact:true}).click();
+ await expect(page).toHaveURL(/\/vehicles\/european\/range-rover\//);
+ await expect(page.getByRole('heading',{level:1})).toHaveText('Range Rover repair & maintenance');
+ await expect.poll(() => page.locator('.vehicle-hero img').evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+ expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+ await page.getByRole('link',{name:'European',exact:true}).click();
+ await expect(page.getByRole('heading',{level:1})).toHaveText('European vehicles');
 });

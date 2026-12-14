@@ -13,3 +13,5 @@ The owner stated they own or have rights to all images on `https://jnmblock.wixs
 Media source: `https://static.wixstatic.com/media/` followed by the media ID. Wix’s image delivery endpoint supplied reduced-size versions for the website. Styling applies visual crops and saturation; original Wix media remains unchanged.
 
 The classic car outline is an original simple SVG illustration; it is not a photo of a customer vehicle. Typography uses device-local Arial and Georgia; no remote fonts are required.
+
+The 35 make images in `public/images/vehicles/` were generated for the new vehicle pages and exported as individual WebP files. Each represents the example vehicle identified in its caption. The images are illustrative and do not depict actual Nichols customer vehicles.
