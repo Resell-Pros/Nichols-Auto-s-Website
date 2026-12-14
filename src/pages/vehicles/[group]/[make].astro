@@ -1,0 +1,48 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import {shop, services} from '../../../data/site';
+import {vehicleGroups, vehicleMakes, vehicleGroupPath, vehiclesPath} from '../../../data/vehicles';
+
+export function getStaticPaths() {
+  return vehicleMakes.map(make => ({params: {group: make.group, make: make.slug}, props: {make}}));
+}
+
+const {make} = Astro.props;
+const groupHref = vehicleGroupPath(make.group);
+const groupName = vehicleGroups.find(group => group.slug === make.group)?.name;
+---
+<Base title={`${make.name} Repair and Maintenance in Wheat Ridge`} description={`Bring your ${make.name} to Nichols Auto Repair in Wheat Ridge, Colorado for maintenance, diagnostics and repairs. ${make.heading}.`}>
+  <section class="page-intro wrap vehicle-intro">
+    <div class="vehicle-breadcrumbs" aria-label="Breadcrumb" role="navigation">
+      <a href={vehiclesPath}>Vehicles we service</a>
+      <span aria-hidden="true">/</span>
+      <a href={groupHref}>{groupName}</a>
+    </div>
+    <div class="vehicle-hero">
+      <div>
+        <h1>{make.name} repair <br /><em>&amp; maintenance</em></h1>
+        <p>{make.intro}</p>
+        <a class="button" href="/contact/">Contact the shop <Icon /></a>
+      </div>
+      <figure>
+        <img src={`/images/vehicles/${make.slug}.webp`} alt={`Illustrative image of a ${make.featuredModel}`} width="512" height="512" />
+        <figcaption>{make.featuredModel} · Illustrative image</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="wrap detail-grid section-bottom">
+    <div class="prose vehicle-advice">
+      <h2>{make.heading}</h2>
+      <p>{make.advice}</p>
+      <p>Call with your vehicle’s year, model and mileage, plus any recent work or warning messages. We’ll confirm what we can help with and discuss the next step.</p>
+      <a class="text-link" href={shop.phoneHref}>{shop.phone} <Icon name="phone" /></a>
+    </div>
+    <aside class="service-aside vehicle-services">
+      <h2>Maintenance and repairs</h2>
+      <ul class="check-list">
+        {services.map(service => <li><Icon name="check" /><a href={`/services/${service.slug}/`}>{service.title}</a></li>)}
+      </ul>
+    </aside>
+  </section>
+</Base>

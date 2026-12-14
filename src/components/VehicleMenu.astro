@@ -1,0 +1,23 @@
+---
+import {vehicleGroups, vehicleMakes, vehiclesPath, vehicleGroupPath, vehicleMakePath} from '../data/vehicles';
+
+const path = Astro.url.pathname;
+---
+<details class="vehicle-menu">
+  <summary class:list={{'vehicle-menu-active': path.startsWith(vehiclesPath)}}>Vehicles We Service</summary>
+  <div class="vehicle-menu-panel">
+    <a class="vehicle-menu-all" aria-current={path === vehiclesPath ? 'page' : undefined} href={vehiclesPath}>View all vehicles</a>
+    <div class="vehicle-menu-groups">
+      {vehicleGroups.map(group => (
+        <div>
+          <a class="vehicle-menu-group" aria-current={path === vehicleGroupPath(group.slug) ? 'page' : undefined} href={vehicleGroupPath(group.slug)}>{group.name}</a>
+          <ul>
+            {vehicleMakes.filter(make => make.group === group.slug).map(make => (
+              <li><a aria-current={path === vehicleMakePath(make) ? 'page' : undefined} href={vehicleMakePath(make)}>{make.name}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</details>

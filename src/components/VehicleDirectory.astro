@@ -1,0 +1,22 @@
+---
+import {vehicleGroups, vehicleMakes, vehicleGroupPath, vehicleMakePath} from '../data/vehicles';
+
+interface Props {
+  group?: typeof vehicleGroups[number];
+}
+
+const {group} = Astro.props;
+const groups = group ? [group] : vehicleGroups;
+---
+<div class:list={['vehicle-directory', {'vehicle-directory-single': group}]}>
+  {groups.map(category => (
+    <section class="vehicle-category" aria-label={category.name}>
+      {!group && <h2><a href={vehicleGroupPath(category.slug)}>{category.name}</a></h2>}
+      <ul class="vehicle-make-list">
+        {vehicleMakes.filter(make => make.group === category.slug).map(make => (
+          <li><a href={vehicleMakePath(make)}>{make.name}</a></li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>
