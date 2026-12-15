@@ -1,11 +1,12 @@
-import { shop, publishedHours } from '../site';
+import { loadShopSchedule } from '../hours';
+import { shop } from '../site';
 import type { ServiceArticle } from './types';
 
-const hours = `${publishedHours.weekdayLabel} ${publishedHours.saturdayLabel}`;
+const hours = (await loadShopSchedule()).prose;
 
 /**
  * Original Brake Repair copy for /services/brake-repair/.
- * Facts match this website (phone, weekday hours, Saturday confirmed by phone).
+ * Hours in the FAQ come from the Resell Pros appointment feed. The phone number is the site number.
  * Do not paste sentences from the retired vendor page.
  */
 const brakeRepair: ServiceArticle = {
@@ -37,7 +38,7 @@ const brakeRepair: ServiceArticle = {
       heading: 'What a brake visit includes',
       paragraphs: [
         ['We look at the parts that create friction and the parts that apply them. You leave with a plain account of what is worn, what still has life in it, and what we recommend before you put many more miles on the car.'],
-        ['The quote comes after that inspection. Parts differ by vehicle, so we do not price the job from a noise alone. Ask about financing when you call. We will explain the options and terms that are available. Rates are not listed on this page.'],
+        ['The quote comes after that inspection. Parts differ by vehicle, so we do not price the job from a noise alone. Financing is available through Snap Finance. ', { label: 'Apply for financing', href: shop.financingHref }, '. This page does not list rates or promise approval.'],
       ],
       items: [
         ['Pad or shoe thickness, and whether the wear is even'],
@@ -142,13 +143,13 @@ const brakeRepair: ServiceArticle = {
     },
     {
       question: 'How much does brake repair cost, and is financing available?',
-      answer: ['The price depends on which parts are worn and what the vehicle specifies. We quote after the inspection. For financing, call and ask. We will explain the current options and terms. This page does not list rates or lenders.'],
+      answer: ['The price depends on which parts are worn and what the vehicle specifies. We quote after the inspection. Financing is available through Snap Finance. Apply from the header link. This page does not list rates or promise approval.'],
     },
   ],
   related: ['brake-fluid', 'abs-wheel-sensor', 'wheel-alignment', 'shocks-struts'],
   areaHeading: 'Towns we serve from this shop',
   areas: ['wheat-ridge', 'arvada', 'edgewater', 'golden', 'lakewood'],
-  closing: `Walk-ins are welcome. ${hours} Describe the noise, the pedal, or the warning light when you call or book, and ask about financing if you need to. We will explain the options and terms. Rates are not listed here.`,
+  closing: `Walk-ins are welcome. ${hours} Describe the noise, the pedal, or the warning light when you call or book. Financing is available through Snap Finance. This page does not list rates or promise approval.`,
 };
 
 export default brakeRepair;

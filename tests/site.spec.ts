@@ -129,7 +129,7 @@ test('vehicle menu matches the live menu and every make has its own page and ima
    const response = await request.get(href!);
    expect(response.ok(), href!).toBe(true);
    const html = await response.text();
-   expect(html).toMatch(new RegExp(`<title>${make} Repair and Maintenance in Wheat Ridge`));
+   expect(html).toMatch(new RegExp(`<title>${make} repair in Wheat Ridge, CO`));
    expect(sitemap).toContain(`${href}</loc>`);
    const imageSrc = html.match(/src="(\/images\/vehicles\/[^"]+\.webp)"/)?.[1];
    expect(imageSrc, href!).toBeTruthy();
@@ -150,9 +150,11 @@ test('vehicle submenu works on a small screen', async ({page}) => {
  await page.getByRole('button',{name:'Menu'}).click();
  await page.locator('.vehicle-menu summary').click();
  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+ await expect(page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Apply for financing'})).toHaveAttribute('href', 'https://apply.snapfinance.com?paramId=itTlPR8G48ZW%2BVlvsQTudWWnzGvZoPaMUjG%2FkQRDOROvs%2BvgA9DlM3YSf7%2F3L0d6');
+ await expect(page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Apply for financing'})).toHaveAttribute('target', '_blank');
  await page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Range Rover',exact:true}).click();
  await expect(page).toHaveURL(/\/vehicles\/european\/range-rover\//);
- await expect(page.getByRole('heading',{level:1})).toHaveText('Range Rover repair & maintenance');
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Range Rover repair in Wheat Ridge');
  await expect.poll(() => page.locator('.vehicle-hero img').evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
  await page.getByRole('link',{name:'European',exact:true}).click();
@@ -191,7 +193,7 @@ test('service dropdown exposes all migrated service pages in the live menu categ
  await maintenance.click();
  await oilChange.click();
  await expect(page).toHaveURL(/\/services\/oil-change\//);
- await expect(page.getByRole('heading', {level:1})).toHaveText('Oil change service');
+  await expect(page.getByRole('heading', {level:1})).toHaveText('Oil change service in Wheat Ridge');
 });
 
 test('mobile header reaches city and shop pages without using the footer', async ({page}) => {
@@ -398,6 +400,18 @@ test('home and contact show Resell Pros hours and holiday closures', async ({ pa
  }
 });
 
+test('expanded service pages keep contact details in the visit card', async ({ page }) => {
+  for (const path of ['/services/oil-change/', '/services/wheel-alignment/', '/services/check-engine/']) {
+    await page.goto(path);
+    await expect(page.locator('main h1')).toHaveCount(1);
+    await expect(page.getByRole('heading', { name: 'Brake repair at a glance' })).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: 'What to watch for' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Visit the shop' })).toBeVisible();
+    await expect(page.locator('.visit-aside')).toContainText('5030 Kipling Street');
+    await expect(page.locator('.editorial-hero p').first()).not.toContainText('8:30 a.m.');
+  }
+});
+
 test('brake repair page is written for local search and answer engines', async ({ page, request }) => {
   await page.goto('/services/brake-repair/');
   await expect(page).toHaveTitle('Brake repair in Wheat Ridge, CO | Nichols Auto Repair');
@@ -418,8 +432,9 @@ test('brake repair page is written for local search and answer engines', async (
   await expect.poll(() => hero.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
 
   const main = await page.locator('#main').innerText();
-  expect(main).toContain('Monday through Friday, 8:30 a.m. to 5:30 p.m.');
-  expect(main).toContain('Call for Saturday availability.');
+  expect(main).toContain('Monday–Friday, 8:30 AM–5:30 PM');
+  expect(main).toContain('Saturday, 9:00 AM–3:00 PM');
+  expect(main).not.toContain('Call for Saturday');
   expect(main).toContain('Walk-ins are welcome');
   expect(main).not.toMatch(/12,000|461 happy|Smooth Stops|cutting-edge|Reliable technicians/i);
 
@@ -441,7 +456,10 @@ test('brake repair page is written for local search and answer engines', async (
   expect(business.telephone).toBe('303-421-1414');
   expect(business.address.streetAddress).toBe('5030 Kipling Street');
   expect(business.address.postalCode).toBe('80033');
-  expect(business.openingHoursSpecification[0]).toMatchObject({ opens: '08:30', closes: '17:30' });
+  expect(business.openingHoursSpecification).toEqual(expect.arrayContaining([
+    expect.objectContaining({ opens: '08:30', closes: '17:30' }),
+    expect.objectContaining({ dayOfWeek: 'Saturday', opens: '09:00', closes: '15:00' }),
+  ]));
   expect(business.geo).toBeUndefined();
   const faq = typed.find(node => node['@type'] === 'FAQPage');
   expect(faq.mainEntity.length).toBeGreaterThanOrEqual(8);

@@ -6,7 +6,8 @@ import ServiceDetailLinks from './ServiceDetailLinks.astro';
 import { serviceAreaPath, serviceAreas } from '../data/service-areas';
 import type { ServiceArticle } from '../data/service-articles';
 import { serviceDetailPath, type ServiceDetail } from '../data/service-details';
-import { publishedHours, shop } from '../data/site';
+import { loadShopSchedule } from '../data/hours';
+import { shop } from '../data/site';
 
 interface Props {
   article: ServiceArticle;
@@ -14,7 +15,7 @@ interface Props {
 }
 
 const { article, detail } = Astro.props;
-const hours = `${publishedHours.weekdayLabel} ${publishedHours.saturdayLabel}`;
+const hours = (await loadShopSchedule()).prose;
 const crumbs = [
   { href: '/', label: 'Home' },
   { href: '/services/', label: 'Services' },
