@@ -30,6 +30,8 @@ export type ShopSchedule = {
   days: ShopDay[];
   weekly: WeeklyDay[];
   prose: string;
+  /** Short bar label, for example Mon–Fri 8:30–5:30 · Sat 9–3. Closed days are omitted. */
+  compact: string;
   openingHoursSpecification: {
     '@type': 'OpeningHoursSpecification';
     dayOfWeek: string | string[];
@@ -102,17 +104,48 @@ function groupWeekly(weekly: WeeklyDay[]) {
 
 const rangeLabel = (days: string[]) => days.length === 1 ? days[0] : `${days[0]}–${days[days.length - 1]}`;
 
+const SHORT_DAYS: Record<string, string> = {
+  Sunday: 'Sun',
+  Monday: 'Mon',
+  Tuesday: 'Tue',
+  Wednesday: 'Wed',
+  Thursday: 'Thu',
+  Friday: 'Fri',
+  Saturday: 'Sat',
+};
+
+const compactDayRange = (days: string[]) => {
+  const labels = days.map(day => SHORT_DAYS[day] ?? day.slice(0, 3));
+  return labels.length === 1 ? labels[0] : `${labels[0]}–${labels[labels.length - 1]}`;
+};
+
+/** 08:30 -> 8:30, 17:30 -> 5:30, 09:00 -> 9. No AM/PM; the shop day makes the range clear. */
+const compactClock = (value: string) => {
+  const [hourText, minuteText] = value.split(':');
+  const hour = Number(hourText) % 12 || 12;
+  const minute = Number(minuteText);
+  return minute === 0 ? String(hour) : `${hour}:${String(minute).padStart(2, '0')}`;
+};
+
+export function compactHoursFromWeekly(weekly: WeeklyDay[]) {
+  return groupWeekly(weekly)
+    .filter(group => !group.closed && group.opens && group.closes)
+    .map(group => `${compactDayRange(group.days)} ${compactClock(group.opens!)}–${compactClock(group.closes!)}`)
+    .join(' · ');
+}
+
 export function scheduleFromDays(days: ShopDay[], source: ShopSchedule['source']): ShopSchedule {
   const weekly = weeklyFromDays(days);
   const groups = groupWeekly(weekly);
   const prose = groups.map(group => `${rangeLabel(group.days)}, ${group.value}`).join('. ') + '.';
+  const compact = compactHoursFromWeekly(weekly);
   const openingHoursSpecification = groups.filter(group => !group.closed && group.opens && group.closes).map(group => ({
     '@type': 'OpeningHoursSpecification' as const,
     dayOfWeek: group.days.length === 1 ? group.days[0] : group.days,
     opens: hhmm(group.opens!),
     closes: hhmm(group.closes!),
   }));
-  return { source, days, weekly, prose, openingHoursSpecification };
+  return { source, days, weekly, prose, compact, openingHoursSpecification };
 }
 
 export function isShopDayList(value: unknown): value is ShopDay[] {

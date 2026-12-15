@@ -4,6 +4,8 @@ export const shop = {
   maps: 'https://www.google.com/maps/search/?api=1&query=Nichols+Auto+Repair+5030+Kipling+Street+Wheat+Ridge+CO',
   url: 'https://nicholsautorepair.net',
   financingHref: 'https://apply.snapfinance.com?paramId=itTlPR8G48ZW%2BVlvsQTudWWnzGvZoPaMUjG%2FkQRDOROvs%2BvgA9DlM3YSf7%2F3L0d6',
+  /** Confirmed Google review count. Change this number when the owner updates it. */
+  googleReviewCount: 471,
 };
 
 export const services = [
