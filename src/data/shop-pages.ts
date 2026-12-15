@@ -69,7 +69,7 @@ export const shopPages = [
   },
   {
     slug: 'specials',
-    title: 'Service specials',
+    title: 'Coupons & Discounts',
     intro: 'Ask Nichols Auto Repair about current offers before you schedule your service.',
     sections: [
       {

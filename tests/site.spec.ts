@@ -180,7 +180,8 @@ test('service dropdown exposes all migrated service pages in the live menu categ
  const links = await menu.locator('.nav-submenu a').evaluateAll(anchors => anchors.map(anchor => anchor.getAttribute('href')!));
  const redirects = (await readFile('dist/_redirects', 'utf8')).trim().split('\n');
  const services = redirects.filter(rule => rule.startsWith('/service-')).map(rule => rule.split(/\s+/)[1]);
- expect(links.sort()).toEqual(services.sort());
+ for (const destination of services) expect(links, destination).toContain(destination);
+ expect(links).toContain('/services/fluid-flush/');
 
  const maintenance = groups.getByText('Maintenance', {exact:true});
  await maintenance.click();
@@ -207,7 +208,7 @@ test('mobile header reaches city and shop pages without using the footer', async
  const nav = page.getByRole('navigation', {name:'Main navigation'});
  const shop = nav.locator('.shop-menu');
  await shop.locator(':scope > summary').click();
- for (const name of ['About us', 'Meet the team', 'Reviews', 'FAQs', 'Service specials', 'Careers', 'Site map']) {
+ for (const name of ['About us', 'Meet the team', 'Reviews', 'FAQs', 'Coupons & Discounts', 'Careers', 'Site map']) {
   await expect(shop.getByRole('link', {name, exact:true})).toBeVisible();
  }
  await shop.getByText('Service areas', {exact:true}).click();

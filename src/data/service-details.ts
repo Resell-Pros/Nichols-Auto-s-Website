@@ -326,6 +326,16 @@ export const serviceDetails: ServiceDetail[] = [
     items: ["Muffler condition and fit", "Pipe and hanger inspection", "Fit and leak check after installation"],
   },
   {
+    slug: "fluid-flush",
+    category: "maintenance",
+    menuGroup: "Maintenance",
+    title: "Fluid flush services",
+    intro: "Coolant, brake fluid, power-steering fluid, differential fluid, transfer-case fluid, and transmission fluid each have a job and a schedule. We follow the schedule for your vehicle.",
+    body: "We identify which fluids the vehicle uses, inspect level and condition, and exchange what is due with the fluid the manufacturer specifies.",
+    signs: "A hot gauge, a soft pedal, a whine while turning, or a harsh shift are reasons to have the related fluid checked. The owner's manual is the schedule we use.",
+    items: ["Coolant and brake fluid", "Power steering, where hydraulic", "Differential, transfer case, and transmission"],
+  },
+  {
     slug: "oil-change",
     category: "maintenance",
     menuGroup: "Maintenance",

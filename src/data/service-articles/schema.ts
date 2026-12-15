@@ -38,17 +38,17 @@ export function servicePageSchemas(article: ServiceArticle, page: ArticlePage) {
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      {
+      ...(article.serviceEntries?.length ? article.serviceEntries : [{ id: 'service', name: page.title, description: article.metaDescription }]).map(entry => ({
         '@type': 'Service',
-        '@id': `${url}#service`,
-        name: page.title,
-        serviceType: page.title,
-        description: article.metaDescription,
+        '@id': `${url}#${entry.id}`,
+        name: entry.name,
+        serviceType: entry.name,
+        description: entry.description,
         url,
         image: new URL(`/images/services/${page.slug}.webp`, origin).href,
         provider: { '@id': `${origin}/#shop` },
         areaServed: cities.map(city),
-      },
+      })),
       {
         '@type': 'FAQPage',
         '@id': `${url}#faq`,

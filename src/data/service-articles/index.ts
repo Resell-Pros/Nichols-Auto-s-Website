@@ -1,5 +1,6 @@
 import { serviceDetails } from '../service-details';
 import brakeRepair from './brake-repair';
+import fluidFlush from './fluid-flush';
 import { chassisArticles } from './chassis';
 import { coolingArticles } from './cooling';
 import { maintenanceArticles } from './maintenance';
@@ -13,6 +14,7 @@ export { servicePageSchemas } from './schema';
 /** Full articles. A service detail without an entry here keeps the short layout. */
 export const serviceArticles: ServiceArticle[] = [
   brakeRepair,
+  fluidFlush,
   ...maintenanceArticles,
   ...chassisArticles,
   ...coolingArticles,
