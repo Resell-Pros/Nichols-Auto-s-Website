@@ -72,3 +72,55 @@ export function servicePageSchemas(article: ServiceArticle, page: ArticlePage) {
     ],
   };
 }
+
+export function vehiclePageSchemas(
+  make: { slug: string; name: string; group: string },
+  groupName: string,
+  meta: string,
+  faqs: { question: string; answer: string }[],
+) {
+  const path = `/vehicles/${make.group}/${make.slug}/`;
+  const url = new URL(path, origin).href;
+  const crumbs = [
+    { name: 'Home', path: '/' },
+    { name: 'Vehicles we service', path: '/vehicles/' },
+    { name: groupName, path: `/vehicles/${make.group}/` },
+    { name: make.name, path },
+  ];
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Service',
+        '@id': `${url}#service`,
+        name: `${make.name} repair`,
+        serviceType: `${make.name} repair and maintenance`,
+        description: meta,
+        url,
+        image: new URL(`/images/vehicles/${make.slug}.webp`, origin).href,
+        provider: { '@id': `${origin}/#shop` },
+        areaServed: serviceAreas.map(area => city(area.name)),
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${url}#faq`,
+        url,
+        mainEntity: faqs.map(faq => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+        })),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${url}#breadcrumb`,
+        itemListElement: crumbs.map((crumb, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: crumb.name,
+          item: new URL(crumb.path, origin).href,
+        })),
+      },
+    ],
+  };
+}

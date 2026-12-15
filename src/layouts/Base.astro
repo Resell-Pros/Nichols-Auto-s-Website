@@ -63,6 +63,7 @@ const schema={
    <ServicesMenu/>
    {nav.map(([label,href]) => <a class:list={{active:path.startsWith(href)}} aria-current={path === href ? 'page' : undefined} href={href}>{label}</a>)}
    <VehicleMenu/>
+   <a href={shop.financingHref} target="_blank" rel="noopener noreferrer">Apply for financing</a>
    <a href="/contact/" class="button button-small">Contact Us <Icon/></a>
    <a href="/appointments/" class="button button-small" aria-current={path === '/appointments/' ? 'page' : undefined}>Book Appointment <Icon/></a>
   </nav>

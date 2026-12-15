@@ -129,7 +129,7 @@ test('vehicle menu matches the live menu and every make has its own page and ima
    const response = await request.get(href!);
    expect(response.ok(), href!).toBe(true);
    const html = await response.text();
-   expect(html).toMatch(new RegExp(`<title>${make} Repair and Maintenance in Wheat Ridge`));
+   expect(html).toMatch(new RegExp(`<title>${make} repair in Wheat Ridge, CO`));
    expect(sitemap).toContain(`${href}</loc>`);
    const imageSrc = html.match(/src="(\/images\/vehicles\/[^"]+\.webp)"/)?.[1];
    expect(imageSrc, href!).toBeTruthy();
@@ -150,9 +150,11 @@ test('vehicle submenu works on a small screen', async ({page}) => {
  await page.getByRole('button',{name:'Menu'}).click();
  await page.locator('.vehicle-menu summary').click();
  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+ await expect(page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Apply for financing'})).toHaveAttribute('href', 'https://apply.snapfinance.com?paramId=itTlPR8G48ZW%2BVlvsQTudWWnzGvZoPaMUjG%2FkQRDOROvs%2BvgA9DlM3YSf7%2F3L0d6');
+ await expect(page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Apply for financing'})).toHaveAttribute('target', '_blank');
  await page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Range Rover',exact:true}).click();
  await expect(page).toHaveURL(/\/vehicles\/european\/range-rover\//);
- await expect(page.getByRole('heading',{level:1})).toHaveText('Range Rover repair & maintenance');
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Range Rover repair in Wheat Ridge');
  await expect.poll(() => page.locator('.vehicle-hero img').evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
  await page.getByRole('link',{name:'European',exact:true}).click();
