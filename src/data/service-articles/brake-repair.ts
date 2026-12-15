@@ -80,7 +80,7 @@ const brakeRepair: ServiceArticle = {
         {
           heading: 'Brake fluid and hydraulics',
           paragraphs: [
-            ['Fluid moves pedal force out to the wheels. It absorbs moisture over time, which can lower its boiling point and can lead to corrosion in lines and calipers. A soft or sinking pedal can also mean a leak. When the fluid itself should be exchanged, that work is described on the ', { label: 'brake fluid service', href: '/services/brake-fluid/' }, ' page and can be planned during the same visit.'],
+            ['Fluid moves pedal force out to the wheels. It absorbs moisture over time, which can lower its boiling point and can lead to corrosion in lines and calipers. A soft or sinking pedal can mean a leak, air in the lines, or a master cylinder that is no longer holding pressure. When the fluid itself should be exchanged, that work is described on the ', { label: 'brake fluid service', href: '/services/brake-fluid/' }, ' page and can be planned during the same visit. A flush and a look along the lines are part of that conversation, not a separate sales pitch.'],
           ],
         },
         {
@@ -92,7 +92,7 @@ const brakeRepair: ServiceArticle = {
         {
           heading: 'Parking brake',
           paragraphs: [
-            ['A cable or an electric actuator holds the rear brakes when the vehicle is parked. Mention it if the car creeps on a grade or if the brake will not let go. That check is part of the visit.'],
+            ['Some parking brakes are still a cable. Others are an electric actuator. Either one holds the rear brakes when the vehicle is parked, and either one can be adjusted or repaired when it will not hold a grade or will not release. Mention which behavior you get. That check is part of the visit.'],
           ],
         },
       ],
@@ -127,7 +127,7 @@ const brakeRepair: ServiceArticle = {
     },
     {
       question: 'How often should brakes be inspected?',
-      answer: ['Follow the interval in the owner\'s manual for your vehicle. Towing, mountain grades, and repeated stop-and-go driving can wear brakes sooner than that schedule. Come in when something changes, even if a routine service is not due yet.'],
+      answer: ['A practical rhythm is about once a year or around every 12,000 miles, then sooner if you tow, drive mountain grades, or sit in stop-and-go traffic. The owner\'s manual can call for a different interval. Come in when the pedal, the noise, or a warning changes, even if that mileage has not arrived.'],
     },
     {
       question: 'Do you replace pads, rotors, and brake fluid?',
