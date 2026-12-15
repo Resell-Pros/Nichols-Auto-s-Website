@@ -92,7 +92,7 @@ test('preview indexing controls and sitemap are valid',async({request})=>{
 test('desktop and small-screen layouts fit without horizontal scrolling',async({page})=>{
  for(const width of [1440,901,851,768,390,320]){
   await page.setViewportSize({width,height:900});
-  for(const route of ['/','/contact/','/classic-cars/','/services/','/services/steering-suspension/','/vehicles/','/vehicles/european/mercedes-benz/']){
+  for(const route of ['/','/contact/','/classic-cars/','/services/','/services/steering-suspension/','/services/brake-repair/','/vehicles/','/vehicles/european/mercedes-benz/']){
    await page.goto(route);
    expect(await page.evaluate(()=>document.documentElement.scrollWidth),`${route} at ${width}px`).toBeLessThanOrEqual(width);
   }
@@ -396,6 +396,71 @@ test('home and contact show Resell Pros hours and holiday closures', async ({ pa
   await expect(hours.getByText('Tue, Jan 5 · Special hours')).toBeVisible();
   await expect(hours.getByText('Closed', { exact: true })).toBeVisible();
  }
+});
+
+test('brake repair page is written for local search and answer engines', async ({ page, request }) => {
+  await page.goto('/services/brake-repair/');
+  await expect(page).toHaveTitle('Brake repair in Wheat Ridge, CO | Nichols Auto Repair');
+  await expect(page.locator('main h1')).toHaveCount(1);
+  await expect(page.locator('main h1')).toHaveText('Brake repair in Wheat Ridge');
+  const description = await page.locator('meta[name="description"]').getAttribute('content');
+  expect(description).toContain('5030 Kipling Street');
+  expect(description).toContain('303-421-1414');
+  expect(description!.length).toBeLessThanOrEqual(170);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://nicholsautorepair.net/services/brake-repair/');
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'Brake repair in Wheat Ridge, CO | Nichols Auto Repair');
+  await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', description!);
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', 'https://nicholsautorepair.net/services/brake-repair/');
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://nicholsautorepair.net/images/services/brake-repair.webp');
+  await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute('content', /brake rotor and caliper/i);
+  const hero = page.locator('.editorial-hero img');
+  await expect(hero).toHaveAttribute('alt', /brake rotor and caliper/i);
+  await expect.poll(() => hero.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+
+  const main = await page.locator('#main').innerText();
+  expect(main).toContain('Monday through Friday, 8:30 a.m. to 5:30 p.m.');
+  expect(main).toContain('Call for Saturday availability.');
+  expect(main).toContain('Walk-ins are welcome');
+  expect(main).not.toMatch(/12,000|461 happy|Smooth Stops|cutting-edge|Reliable technicians/i);
+
+  for (const href of [
+    '/services/brake-fluid/', '/services/abs-wheel-sensor/', '/services/wheel-alignment/',
+    '/appointments/', '/contact/', '/service-areas/arvada/', '/service-areas/lakewood/', '/service-areas/golden/',
+  ]) {
+    await expect(page.locator(`#main a[href="${href}"]`).first()).toBeVisible();
+  }
+  await expect(page.getByRole('heading', { level: 3, name: 'Where do I go for brake repair in Wheat Ridge?' })).toBeVisible();
+
+  const blocks = await page.locator('script[type="application/ld+json"]').evaluateAll(nodes =>
+    nodes.map(node => JSON.parse(node.textContent || '{}')),
+  );
+  const typed = blocks.flatMap(block => block['@graph'] ?? [block]);
+  const types = typed.map(node => node['@type']);
+  expect(types).toEqual(expect.arrayContaining(['AutoRepair', 'Service', 'FAQPage', 'BreadcrumbList']));
+  const business = typed.find(node => node['@type'] === 'AutoRepair');
+  expect(business.telephone).toBe('303-421-1414');
+  expect(business.address.streetAddress).toBe('5030 Kipling Street');
+  expect(business.address.postalCode).toBe('80033');
+  expect(business.openingHoursSpecification[0]).toMatchObject({ opens: '08:30', closes: '17:30' });
+  expect(business.geo).toBeUndefined();
+  const faq = typed.find(node => node['@type'] === 'FAQPage');
+  expect(faq.mainEntity.length).toBeGreaterThanOrEqual(8);
+  const visibleAnswer = await page.locator('#where-do-i-go-for-brake-repair-in-wheat-ridge + p').innerText();
+  expect(faq.mainEntity[0].acceptedAnswer.text).toBe(visibleAnswer);
+  const crumbs = typed.find(node => node['@type'] === 'BreadcrumbList');
+  expect(crumbs.itemListElement.map((item: { name: string }) => item.name)).toEqual(['Home', 'Services', 'Brakes', 'Brake repair']);
+
+  const llms = await request.get('/llms.txt');
+  expect(llms.ok()).toBeTruthy();
+  const guide = await llms.text();
+  expect(guide).toContain('https://nicholsautorepair.net/services/brake-repair/');
+  expect(guide).toContain('303-421-1414');
+  expect(guide).toContain('5030 Kipling Street, Wheat Ridge, CO 80033');
+
+  await page.setViewportSize({ width: 390, height: 900 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await page.locator('#main').getByRole('link', { name: 'Book an appointment' }).first().click();
+  await expect(page).toHaveURL(/\/appointments\//);
 });
 
 test('same-day limited services direct customers to call and a mixed request shows times', async ({ page }) => {

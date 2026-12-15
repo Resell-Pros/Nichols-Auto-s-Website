@@ -2,6 +2,16 @@ export const shop = {
   name: 'Nichols Auto Repair', phone: '303-421-1414', phoneHref: 'tel:+13034211414',
   email: 'nicholsauto2@gmail.com', street: '5030 Kipling Street', city: 'Wheat Ridge, CO 80033',
   maps: 'https://www.google.com/maps/search/?api=1&query=Nichols+Auto+Repair+5030+Kipling+Street+Wheat+Ridge+CO',
+  url: 'https://nicholsautorepair.net',
+};
+
+/** Hours stated on this website. Saturday is confirmed by phone until one schedule is settled. */
+export const publishedHours = {
+  weekdayLabel: 'Monday through Friday, 8:30 a.m. to 5:30 p.m.',
+  saturdayLabel: 'Call for Saturday availability.',
+  dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+  opens: '08:30',
+  closes: '17:30',
 };
 export const services = [
   {slug:'brakes', number:'01', title:'Brakes & stopping power', short:'Brake inspections, pads, rotors, and the confidence to stop.', icon:'brakes', intro:'A reassuring drive starts with brakes you can count on.', body:'Squealing, shaking, a soft pedal, or a change in stopping distance all deserve attention. We can inspect your braking system, explain what we find, and help you understand the next step.', items:['Brake system inspections','Disc and drum brakes','Pads and rotors','Brake fluid service'], signs:'Grinding, a brake warning light, or a pedal that suddenly feels different are reasons to stop driving and arrange help.'},

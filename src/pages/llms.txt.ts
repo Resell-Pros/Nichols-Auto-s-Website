@@ -1,0 +1,64 @@
+import type { APIRoute } from 'astro';
+import { serviceArticles } from '../data/service-articles';
+import { serviceAreas, serviceAreaPath } from '../data/service-areas';
+import { serviceDetailPath, serviceDetails, serviceMenuGroups } from '../data/service-details';
+import { publishedHours, shop } from '../data/site';
+import { vehicleGroupPath, vehicleGroups, vehiclesPath } from '../data/vehicles';
+
+const abs = (path: string) => new URL(path, shop.url).href;
+
+export const GET: APIRoute = () => {
+  const detailed = new Set(serviceArticles.map(article => article.slug));
+  const lines = [
+    `# ${shop.name}`,
+    '',
+    `> Independent auto repair shop at ${shop.street}, ${shop.city}. Serving Wheat Ridge since 1974. Phone ${shop.phone}. ${publishedHours.weekdayLabel} ${publishedHours.saturdayLabel}`,
+    '',
+    'Nichols Auto Repair inspects and repairs passenger cars and light trucks. Walk-ins are welcome. Appointments can be requested online. Financing questions are answered by phone. This file lists pages a person or an assistant can cite. Service pages without a longer article are short summaries.',
+    '',
+    `- Phone: ${shop.phone}`,
+    `- Email: ${shop.email}`,
+    `- Address: ${shop.street}, ${shop.city}`,
+    `- Hours: ${publishedHours.weekdayLabel} ${publishedHours.saturdayLabel}`,
+    `- Map: ${shop.maps}`,
+    `- Appointments: ${abs('/appointments/')}`,
+    `- Contact: ${abs('/contact/')}`,
+    '',
+    '## Services',
+    '',
+  ];
+
+  for (const group of serviceMenuGroups) {
+    const pages = serviceDetails.filter(service => service.menuGroup === group);
+    if (!pages.length) continue;
+    lines.push(`### ${group}`, '');
+    for (const service of pages) {
+      const article = serviceArticles.find(item => item.slug === service.slug);
+      const blurb = article ? article.summary : service.intro;
+      lines.push(`- [${service.title}](${abs(serviceDetailPath(service.slug))}): ${blurb}`);
+    }
+    lines.push('');
+  }
+
+  lines.push('## Service areas', '');
+  for (const area of serviceAreas) {
+    lines.push(`- [${area.name}](${abs(serviceAreaPath(area.slug))}): ${area.intro}`);
+  }
+
+  lines.push('', '## Vehicles we service', '');
+  lines.push(`- [All makes](${abs(vehiclesPath)})`);
+  for (const group of vehicleGroups) {
+    lines.push(`- [${group.name}](${abs(vehicleGroupPath(group.slug))})`);
+  }
+
+  lines.push('', '## Shop', '');
+  lines.push(`- [About](${abs('/about/')})`);
+  lines.push(`- [Reviews](${abs('/reviews/')})`);
+  lines.push(`- [FAQs](${abs('/shop/faq/')})`);
+  lines.push(`- [Site map](${abs('/site-map/')})`);
+  lines.push('');
+  lines.push(`${detailed.size} service ${detailed.size === 1 ? 'page has' : 'pages have'} a full article. The rest are shorter summaries until they are expanded.`);
+  lines.push('');
+
+  return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+};

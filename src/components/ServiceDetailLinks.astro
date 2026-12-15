@@ -2,10 +2,16 @@
 import Icon from './Icon.astro';
 import { serviceDetailPath, serviceDetails } from '../data/service-details';
 
-interface Props { category: string; exclude?: string }
-const { category, exclude } = Astro.props;
+interface Props { category?: string; exclude?: string; slugs?: string[] }
+const { category, exclude, slugs } = Astro.props;
 
-const links = serviceDetails.filter(service => service.category === category && service.slug !== exclude);
+const links = slugs
+  ? slugs.map(slug => {
+      const service = serviceDetails.find(item => item.slug === slug);
+      if (!service) throw new Error(`Unknown service link "${slug}"`);
+      return service;
+    })
+  : serviceDetails.filter(service => service.category === category && service.slug !== exclude);
 ---
 {links.length > 0 && (
   <ul class="service-detail-links">

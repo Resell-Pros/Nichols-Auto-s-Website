@@ -2,7 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import EditorialHero from '../../components/EditorialHero.astro';
 import Icon from '../../components/Icon.astro';
+import ServiceArticle from '../../components/ServiceArticle.astro';
 import ServiceDetailLinks from '../../components/ServiceDetailLinks.astro';
+import { serviceArticleFor, servicePageSchemas } from '../../data/service-articles';
 import { services, shop } from '../../data/site';
 import { serviceDetails, serviceDetailPath } from '../../data/service-details';
 
@@ -17,11 +19,22 @@ export function getStaticPaths() {
 }
 
 const { service, detail } = Astro.props;
+const article = detail ? serviceArticleFor(detail.slug) : undefined;
 const title = detail?.title ?? service.title;
 const intro = detail?.intro ?? service.intro;
+const pageTitle = article?.seoTitle ?? `${title} in Wheat Ridge`;
+const pageDescription = article?.metaDescription ?? intro;
 ---
-<Base title={`${title} in Wheat Ridge`} description={intro}>
-  {detail ? (
+<Base
+  title={pageTitle}
+  description={pageDescription}
+  image={article ? `/images/services/${article.slug}.webp` : undefined}
+  imageAlt={article?.imageAlt}
+  schemas={article && detail ? [servicePageSchemas(article, detail)] : undefined}
+>
+  {article && detail ? (
+    <ServiceArticle article={article} detail={detail} />
+  ) : detail ? (
     <EditorialHero
       title={title}
       intro={intro}
@@ -39,32 +52,34 @@ const intro = detail?.intro ?? service.intro;
       <p>{intro}</p>
     </section>
   )}
-  <section class="wrap detail-grid section-bottom">
-    <div class="prose">
-      <h2>{detail ? 'What we check' : 'Let’s get to the bottom of it.'}</h2>
-      <p>{detail?.body ?? service.body}</p>
-      <h3>When to bring it in</h3>
-      <p>{detail?.signs ?? service.signs}</p>
-      {detail ? (
-        <a class="text-link" href="/contact/">Ask the shop a question <Icon /></a>
-      ) : (
-        <a class="button" href="/contact/">Talk about your vehicle <Icon /></a>
-      )}
-    </div>
-    <aside class="service-aside">
-      <Icon name={service.icon} />
-      <h3>Here to help with</h3>
-      <ul class="check-list">
-        {(detail?.items ?? service.items).map(item => <li><Icon name="check" />{item}</li>)}
-      </ul>
-      <hr />
-      <a class="text-link" href={shop.phoneHref}>{shop.phone} <Icon name="phone" /></a>
-    </aside>
-    <div class="service-related">
-      <h2>{detail ? 'Related services' : 'Explore these services'}</h2>
-      <ServiceDetailLinks category={service.slug} exclude={detail?.slug} />
-    </div>
-  </section>
+  {!article && (
+    <section class="wrap detail-grid section-bottom">
+      <div class="prose">
+        <h2>{detail ? 'What we check' : 'Let’s get to the bottom of it.'}</h2>
+        <p>{detail?.body ?? service.body}</p>
+        <h3>When to bring it in</h3>
+        <p>{detail?.signs ?? service.signs}</p>
+        {detail ? (
+          <a class="text-link" href="/contact/">Ask the shop a question <Icon /></a>
+        ) : (
+          <a class="button" href="/contact/">Talk about your vehicle <Icon /></a>
+        )}
+      </div>
+      <aside class="service-aside">
+        <Icon name={service.icon} />
+        <h3>Here to help with</h3>
+        <ul class="check-list">
+          {(detail?.items ?? service.items).map(item => <li><Icon name="check" />{item}</li>)}
+        </ul>
+        <hr />
+        <a class="text-link" href={shop.phoneHref}>{shop.phone} <Icon name="phone" /></a>
+      </aside>
+      <div class="service-related">
+        <h2>{detail ? 'Related services' : 'Explore these services'}</h2>
+        <ServiceDetailLinks category={service.slug} exclude={detail?.slug} />
+      </div>
+    </section>
+  )}
 </Base>
 
 <style>

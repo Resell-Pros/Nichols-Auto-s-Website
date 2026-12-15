@@ -13,7 +13,7 @@ export const serviceMenuGroups = [
   'Underhood',
 ] as const;
 
-type ServiceDetail = {
+export type ServiceDetail = {
   slug: string;
   category: (typeof services)[number]['slug'];
   menuGroup: (typeof serviceMenuGroups)[number];
