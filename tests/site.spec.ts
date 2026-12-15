@@ -11,7 +11,7 @@ test('every page loads with working local links and image assets',async({page,re
   const response=await page.goto(route);
   expect(response?.status(),route).toBe(200);
   await expect(page.locator('main h1'),route).toHaveCount(1);
-  await expect(page.locator('meta[name="robots"]'),route).toHaveAttribute('content','noindex, nofollow');
+  await expect(page.locator('meta[name="robots"]'),route).toHaveAttribute('content','index, follow');
   for(const image of await page.locator('img').all()){
    await image.scrollIntoViewIfNeeded();
    await expect.poll(()=>image.evaluate((img:HTMLImageElement)=>img.complete&&img.naturalWidth>0),{message:route}).toBe(true);
@@ -70,7 +70,11 @@ test('contact requires details and prepares an encoded email without a website s
 
 test('preview indexing controls and sitemap are valid',async({request})=>{
  const robots=await request.get('/robots.txt');
- expect(await robots.text()).toContain('Disallow: /');
+ const robotsText=await robots.text();
+ expect(robotsText).toContain('Allow: /');
+ expect(robotsText).not.toContain('Disallow: /');
+ expect(robotsText).toContain('Sitemap: https://nicholsautorepair.net/sitemap.xml');
+ expect(await (await request.get('/')).text()).not.toContain('DESIGN PREVIEW');
  const sitemap=await request.get('/sitemap.xml');
  expect(sitemap.headers()['content-type']).toMatch(/(?:application|text)\/xml/);
  const urls = [...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).pathname);
@@ -179,8 +183,8 @@ test('service dropdown exposes all migrated service pages in the live menu categ
  ]);
  const links = await menu.locator('.nav-submenu a').evaluateAll(anchors => anchors.map(anchor => anchor.getAttribute('href')!));
  const redirects = (await readFile('dist/_redirects', 'utf8')).trim().split('\n');
- const services = redirects.filter(rule => rule.startsWith('/service-')).map(rule => rule.split(/\s+/)[1]);
- for (const destination of services) expect(links, destination).toContain(destination);
+ const services = redirects.filter(rule => rule.startsWith('/service-') && !rule.includes('video')).map(rule => rule.split(/\s+/)[1]);
+ expect(links.filter(link => link !== '/services/fluid-flush/').sort()).toEqual([...services].sort());
  expect(links).toContain('/services/fluid-flush/');
 
  const maintenance = groups.getByText('Maintenance', {exact:true});
@@ -408,7 +412,8 @@ test('home page answers local repair questions', async ({ page }) => {
   const business = blocks.find(block => block['@type'] === 'AutoRepair');
   expect(business.hasOfferCatalog.itemListElement.length).toBeGreaterThan(40);
   expect(business.areaServed.map((area: { name: string }) => area.name)).toEqual(expect.arrayContaining(['Wheat Ridge', 'Arvada', 'Lakewood', 'Golden', 'Edgewater']));
-  expect(JSON.stringify(blocks)).not.toContain('sameAs');
+  expect(business.sameAs).toEqual(['https://www.google.com/maps/place/?q=place_id:ChIJj8qvfx-Ga4cRj5fn6UNyGXI']);
+  expect(JSON.stringify(blocks)).not.toContain('aggregateRating');
 });
 
 test('home and contact show Resell Pros hours and holiday closures', async ({ page }) => {
@@ -487,7 +492,9 @@ test('brake repair page is written for local search and answer engines', async (
     expect.objectContaining({ opens: '08:30', closes: '17:30' }),
     expect.objectContaining({ dayOfWeek: 'Saturday', opens: '09:00', closes: '15:00' }),
   ]));
-  expect(business.geo).toBeUndefined();
+  expect(business.geo).toEqual({ '@type': 'GeoCoordinates', latitude: 39.788060349638, longitude: -105.109465832693 });
+  expect(business.sameAs).toEqual(['https://www.google.com/maps/place/?q=place_id:ChIJj8qvfx-Ga4cRj5fn6UNyGXI']);
+  expect(JSON.stringify(typed)).not.toContain('aggregateRating');
   const faq = typed.find(node => node['@type'] === 'FAQPage');
   expect(faq.mainEntity.length).toBeGreaterThanOrEqual(8);
   const visibleAnswer = await page.locator('#where-do-i-go-for-brake-repair-in-wheat-ridge + p').innerText();

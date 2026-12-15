@@ -2,6 +2,11 @@ export const shop = {
   name: 'Nichols Auto Repair', phone: '303-421-1414', phoneHref: 'tel:+13034211414',
   email: 'nicholsauto2@gmail.com', street: '5030 Kipling Street', city: 'Wheat Ridge, CO 80033',
   maps: 'https://www.google.com/maps/search/?api=1&query=Nichols+Auto+Repair+5030+Kipling+Street+Wheat+Ridge+CO',
+  /** Google place for 5030 Kipling St, from the business listing that matches this name, address, and phone. */
+  googlePlace: 'https://www.google.com/maps/place/?q=place_id:ChIJj8qvfx-Ga4cRj5fn6UNyGXI',
+  /** US Census geocoder match for 5030 Kipling St, Wheat Ridge, CO 80033. */
+  latitude: 39.788060349638,
+  longitude: -105.109465832693,
   url: 'https://nicholsautorepair.net',
   financingHref: 'https://apply.snapfinance.com?paramId=itTlPR8G48ZW%2BVlvsQTudWWnzGvZoPaMUjG%2FkQRDOROvs%2BvgA9DlM3YSf7%2F3L0d6',
   /** Confirmed Google review count. Change this number when the owner updates it. */

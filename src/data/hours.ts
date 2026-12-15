@@ -45,7 +45,7 @@ const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Frida
 export const bookingApi = import.meta.env.PUBLIC_BOOKING_API || 'https://resellpros.com/api/appointments/online';
 
 /** Origin Resell Pros allows for this shop. Override with PUBLIC_BOOKING_ORIGIN. */
-const bookingOrigin = import.meta.env.PUBLIC_BOOKING_ORIGIN || 'https://nichols-auto-s-website.madradretrotoys.workers.dev';
+const bookingOrigin = import.meta.env.PUBLIC_BOOKING_ORIGIN || 'https://nicholsautorepair.net';
 
 export const hoursUrl = () => {
   const url = new URL(bookingApi);

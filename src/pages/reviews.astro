@@ -1,112 +1,29 @@
 ---
 import Base from '../layouts/Base.astro';
-import Icon from '../components/Icon.astro';
-
-const isDesignPreview = import.meta.env.SITE_LIVE !== 'true' && import.meta.env.PUBLIC_SITE_PRODUCTION !== 'true';
+import { shop } from '../data/site';
 ---
-<Base title="Customer reviews" description="Customer reviews for Nichols Auto Repair in Wheat Ridge, Colorado.">
+<Base title="Customer reviews" description="Read Google reviews for Nichols Auto Repair in Wheat Ridge, Colorado. The shop does not publish star ratings on this site.">
   <section class="wrap reviews-page">
-    <div class="reviews-heading">
-      <div class="review-ornament" aria-hidden="true">
-        <span class="review-ornament-stars">
-          {Array.from({ length: 5 }, () => <Icon name="star" />)}
-        </span>
-      </div>
-      <span class="eyebrow">KIND WORDS FROM WHEAT RIDGE DRIVERS</span>
-      <h1>Hear it from our customers.</h1>
-      {isDesignPreview && <p>Good work means more when our customers say it.</p>}
-    </div>
-
-    {isDesignPreview ? (
-      <div class="reviews-grid">
-        <blockquote>“Friendly service, clear communication, and a team that takes the time to explain the work.”</blockquote>
-        <blockquote>“They made the repair process simple and kept me informed from start to finish.”</blockquote>
-      </div>
-    ) : (
-      <p class="reviews-status">Customer reviews are coming soon.</p>
-    )}
+    <span class="eyebrow">NICHOLS AUTO REPAIR · WHEAT RIDGE</span>
+    <h1>Customer reviews</h1>
+    <p>Drivers write about Nichols Auto Repair on Google. This page does not reprint those reviews or turn them into a rating.</p>
+    <p><a class="button" href={shop.googlePlace} target="_blank" rel="noopener noreferrer">Read the Google reviews</a></p>
+    <p class="reviews-note">The count in the header is plain text. It is not a link and it is not a star rating.</p>
   </section>
 </Base>
 
 <style>
   .reviews-page {
-    margin-block: clamp(25px, 5vw, 70px);
-    padding: clamp(20px, 4vw, 52px);
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 14px;
+    margin-block: clamp(28px, 5vw, 72px);
+    max-width: 720px;
   }
 
-  .reviews-heading {
-    text-align: center;
-    margin-bottom: clamp(22px, 4vw, 40px);
+  .reviews-page h1 {
+    font-size: clamp(40px, 6vw, 68px);
+    margin-bottom: 16px;
   }
 
-  .review-ornament {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    color: #8b6922;
-    margin-bottom: 10px;
-  }
-
-  .review-ornament-stars {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
-
-  .review-ornament-stars :global(svg) {
-    width: clamp(19px, 4vw, 28px);
-    height: auto;
-    fill: var(--yellow);
-  }
-
-  .review-ornament::before,
-  .review-ornament::after {
-    content: '';
-    width: min(10vw, 105px);
-    height: 1px;
-    background: currentColor;
-  }
-
-  .reviews-heading .eyebrow {
-    margin-bottom: 10px;
-  }
-
-  .reviews-heading h1 {
-    font-size: clamp(36px, 6vw, 66px);
-    margin-bottom: 12px;
-  }
-
-  .reviews-heading p,
-  .reviews-status {
-    margin: 0 auto;
-    max-width: 38rem;
-    text-align: center;
-  }
-
-  .reviews-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(14px, 2vw, 24px);
-    max-width: 940px;
-    margin-inline: auto;
-  }
-
-  .reviews-grid blockquote {
-    margin: 0;
-    padding: clamp(18px, 3vw, 32px);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--cream);
-    font: italic clamp(19px, 2vw, 25px)/1.5 Georgia, serif;
-  }
-
-  @media (max-width: 620px) {
-    .reviews-grid {
-      grid-template-columns: 1fr;
-    }
+  .reviews-note {
+    font-size: 14px;
   }
 </style>
