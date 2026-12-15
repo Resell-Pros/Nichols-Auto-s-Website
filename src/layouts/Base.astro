@@ -18,6 +18,8 @@ const live=import.meta.env.SITE_LIVE==='true';
 const published=live||import.meta.env.PUBLIC_SITE_PRODUCTION==='true';
 const nav=[['Classic Cars','/classic-cars/'],['Repair Stories','/repair-stories/']];
 const schedule=await loadShopSchedule();
+const shareImage=image ?? '/images/logo.png';
+const shareAlt=image ? imageAlt : 'Nichols Auto Repair';
 const schema={
   '@context':'https://schema.org',
   '@type':'AutoRepair',
@@ -27,6 +29,7 @@ const schema={
   telephone:shop.phone,
   email:shop.email,
   image:`${origin}/images/logo.png`,
+  logo:`${origin}/images/logo.png`,
   hasMap:shop.maps,
   address:{'@type':'PostalAddress',streetAddress:shop.street,addressLocality:'Wheat Ridge',addressRegion:'CO',postalCode:'80033',addressCountry:'US'},
   foundingDate:'1974',
@@ -60,8 +63,8 @@ const schema={
  <meta property="og:url" content={canonical}/>
  <meta property="og:site_name" content={shop.name}/>
  <meta property="og:locale" content="en_US"/>
- {image && <meta property="og:image" content={new URL(image, origin)}/>}
- {image && imageAlt && <meta property="og:image:alt" content={imageAlt}/>}
+ <meta property="og:image" content={new URL(shareImage, origin)}/>
+ {shareAlt && <meta property="og:image:alt" content={shareAlt}/>}
  <script type="application/ld+json" set:html={JSON.stringify(schema)}/>
  {schemas?.map(item => <script type="application/ld+json" set:html={JSON.stringify(item)}/>)}
 </head>
@@ -87,7 +90,7 @@ const schema={
   </div>
   <div class="wrap masthead">
    <div class="masthead-brandline">
-    <a href="/" class="header-logo" aria-label="Nichols Auto Repair home"><img src="/images/logo.png" alt="" width="467" height="253"/></a>
+    <a href="/" class="header-logo" aria-label="Nichols Auto Repair home"><img src="/images/logo.webp" alt="Nichols Auto Repair" width="600" height="306"/></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Menu">
      <svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 1h20M1 8h20M1 15h20"/></svg>
     </button>
@@ -112,7 +115,7 @@ const schema={
  </header>
  <main id="main"><slot/></main>
  <section class="closing"><div class="wrap closing-inner"><div><span class="eyebrow">YOUR NEXT MILE STARTS HERE</span><h2>Got a car question?<br/><em>You’ve got a neighbor.</em></h2></div><div><a class="button" href={shop.phoneHref}><Icon name="phone"/> {shop.phone}</a><a class="text-link" href="/contact/">Plan your visit <Icon/></a></div></div></section>
- <footer><div class="wrap footer-grid"><div><a href="/" class="brand footer-brand"><span class="brand-name">NICHOLS<span class="brand-dot">★</span></span><span class="brand-sub">AUTO REPAIR <span>EST. 1974</span></span></a><p>Keeping Wheat Ridge moving.<br/>One car. One conversation. One neighbor at a time.</p></div><div><h3>COME ON BY</h3><a href={shop.maps} target="_blank" rel="noopener noreferrer">{shop.street}<br/>{shop.city}</a><a href={shop.phoneHref}>{shop.phone}</a><p>{schedule.prose}</p></div><div><h3>TAKE A LOOK AROUND</h3><a href="/services/">Our services</a><a href="/vehicles/">Vehicles we service</a><a href="/classic-cars/">Classic car care</a><a href="/repair-stories/">Repair stories & car care</a><a href="/reviews/">Customer reviews</a><a href="/contact/">Contact the shop</a><a href={shopPagePath('faq')}>FAQs</a><a href={shopPagePath('specials')}>Service specials</a><a href={shopPagePath('careers')}>Careers</a></div><div><h3>COMMUNITIES WE SERVE</h3>{serviceAreas.map(area => <a href={serviceAreaPath(area.slug)}>{area.name}</a>)}</div></div><div class="wrap footer-bottom"><span>© {new Date().getFullYear()} Nichols Auto Repair. Built around our community.</span><a href="/privacy/">Privacy</a><a href="/site-map/">Site map</a>{!published && <span class="preview-label">DESIGN PREVIEW</span>}</div></footer>
+ <footer><div class="wrap footer-grid"><div><a href="/" class="brand footer-brand"><img src="/images/logo.webp" alt="Nichols Auto Repair" width="600" height="306"/></a><p>Keeping Wheat Ridge moving.<br/>One car. One conversation. One neighbor at a time.</p></div><div><h3>COME ON BY</h3><a href={shop.maps} target="_blank" rel="noopener noreferrer">{shop.street}<br/>{shop.city}</a><a href={shop.phoneHref}>{shop.phone}</a><p>{schedule.prose}</p></div><div><h3>TAKE A LOOK AROUND</h3><a href="/services/">Our services</a><a href="/vehicles/">Vehicles we service</a><a href="/classic-cars/">Classic car care</a><a href="/repair-stories/">Repair stories & car care</a><a href="/reviews/">Customer reviews</a><a href="/contact/">Contact the shop</a><a href={shopPagePath('faq')}>FAQs</a><a href={shopPagePath('specials')}>Service specials</a><a href={shopPagePath('careers')}>Careers</a></div><div><h3>COMMUNITIES WE SERVE</h3>{serviceAreas.map(area => <a href={serviceAreaPath(area.slug)}>{area.name}</a>)}</div></div><div class="wrap footer-bottom"><span>© {new Date().getFullYear()} Nichols Auto Repair. Built around our community.</span><a href="/privacy/">Privacy</a><a href="/site-map/">Site map</a>{!published && <span class="preview-label">DESIGN PREVIEW</span>}</div></footer>
  <script>
   const button=document.querySelector<HTMLButtonElement>('.menu-toggle');
   const nav=document.querySelector<HTMLElement>('#navigation');
