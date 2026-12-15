@@ -7,6 +7,7 @@ import ShopMenu from '../components/ShopMenu.astro';
 import {loadShopSchedule} from '../data/hours';
 import {shop} from '../data/site';
 import {serviceAreas, serviceAreaPath} from '../data/service-areas';
+import {serviceDetailPath, serviceDetails} from '../data/service-details';
 import {shopPagePath} from '../data/shop-pages';
 interface Props {title:string; description:string; image?:string; imageAlt?:string; schemas?:unknown[];}
 const {title,description,image,imageAlt,schemas}=Astro.props;
@@ -31,6 +32,18 @@ const schema={
   foundingDate:'1974',
   openingHoursSpecification:schedule.openingHoursSpecification,
   areaServed:serviceAreas.map(area => ({'@type':'City', name:area.name})),
+  hasOfferCatalog:{
+    '@type':'OfferCatalog',
+    name:'Repair and maintenance services',
+    itemListElement:serviceDetails.map(service => ({
+      '@type':'Offer',
+      itemOffered:{
+        '@type':'Service',
+        name:service.title,
+        url:new URL(serviceDetailPath(service.slug), origin).href,
+      },
+    })),
+  },
 };
 ---
 <!doctype html>
