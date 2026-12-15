@@ -91,9 +91,8 @@ const fluidFlush: ServiceArticle = {
       ],
     },
     {
-      heading: 'Warranty and financing',
+      heading: 'Financing',
       paragraphs: [
-        ['Most repairs include a 3-year / 36,000-mile warranty. We will tell you when a job sits outside that warranty.'],
         ['Financing is available through Snap Finance. Snap describes the program as “No credit needed.” We do not list rates or promise approval. ', { label: 'Apply for financing', href: shop.financingHref }, '.'],
       ],
     },
