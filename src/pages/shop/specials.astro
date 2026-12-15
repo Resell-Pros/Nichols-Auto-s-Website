@@ -9,8 +9,8 @@ const imageAlt = 'Hands working on a brake rotor and caliper during a brake repa
 const pageUrl = new URL('/shop/specials/', shop.url).href;
 const imageUrl = new URL(image, shop.url).href;
 const shopId = `${shop.url}/#shop`;
-const title = 'Auto Repair Coupons & Specials in Wheat Ridge, CO';
-const description = 'Coupons at Nichols Auto Repair in Wheat Ridge: 10% off repairs over $300 (max $100), a free visual health check, buy 2 get 1 free fluid services, and 15% off brake packages.';
+const title = 'Auto Repair Coupons, Discounts & Specials in Wheat Ridge, CO';
+const description = 'Coupons and discounts at Nichols Auto Repair in Wheat Ridge: 10% off repairs over $300 (max $100), a free visual health check, buy 2 get 1 free fluid services, and 15% off brake packages.';
 const finePrint = 'Mention code at check-in. No cash value. Cannot be combined with any other offer.';
 
 const coupons = [
@@ -45,8 +45,8 @@ const coupons = [
     rest: 'free',
     detail: 'Eligible fluid services',
     name: 'Buy 2, get 1 free on eligible fluid services',
-    href: '/services/brake-fluid/',
-    link: 'Fluid services',
+    href: '/services/fluid-flush/',
+    link: 'See eligible fluid services',
   },
   {
     code: 'Brakes123',
@@ -72,11 +72,15 @@ const faqs = [
   },
   {
     question: 'What counts as a qualifying repair or brake package?',
-    answer: 'The 10% coupon applies to a repair over $300, and the discount stops at $100. The brake coupon applies to a qualifying brake package. Buy 2, get 1 free applies to eligible fluid services. Ask at check-in if you are not sure a job qualifies.',
+    answer: 'The 10% discount applies to a repair over $300, and it stops at $100. The brake discount applies to a qualifying brake package. Buy 2, get 1 free applies to eligible fluid services. Ask at check-in if you are not sure a job qualifies.',
   },
   {
     question: 'Do coupons expire?',
     answer: 'Ask the shop for current details.',
+  },
+  {
+    question: 'How do I get a discount on auto repair at Nichols?',
+    answer: 'Use one of the coupons on this page. Mention the code at check-in before work begins. Each discount has no cash value and cannot be combined with another offer.',
   },
 ];
 
@@ -84,7 +88,7 @@ const offerNodes = coupons.map(coupon => ({
   '@type': 'Offer',
   '@id': `${pageUrl}#${coupon.code}`,
   name: coupon.name,
-  description: `${coupon.detail}. Coupon code ${coupon.code}. ${finePrint}`,
+        description: `${coupon.detail}. This discount uses coupon code ${coupon.code}. ${finePrint}`,
   url: pageUrl,
   seller: { '@id': shopId },
 }));
@@ -110,7 +114,7 @@ const schemas = [{
       '@id': `${pageUrl}#breadcrumb`,
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${shop.url}/` },
-        { '@type': 'ListItem', position: 2, name: 'Service specials', item: pageUrl },
+        { '@type': 'ListItem', position: 2, name: 'Coupons and discounts', item: pageUrl },
       ],
     },
     {
@@ -129,9 +133,9 @@ const schemas = [{
   <section class="specials-hero">
     <div class="specials-copy">
       <p class="eyebrow">Nichols Auto Repair · Wheat Ridge, CO</p>
-      <h1>Auto Repair Coupons &amp; Service Specials</h1>
+      <h1>Auto Repair Coupons, Discounts &amp; Service Specials</h1>
       <p class="specials-sub">Save on qualifying auto repair and maintenance at our Wheat Ridge shop.</p>
-      <p>Nichols Auto Repair has four coupons you can use at check-in: 10% off a qualifying repair over $300 (code 10%off, maximum discount $100), a free visual vehicle health check with any service (Health123), buy 2 get 1 free on eligible fluid services (Fluids123), and 15% off a qualifying brake package (Brakes123). Mention one code before work begins. Offers cannot be combined and have no cash value.</p>
+      <p>These are the coupons and discounts Nichols Auto Repair is offering at check-in: 10% off a qualifying repair over $300 (code 10%off, maximum discount $100), a free visual vehicle health check with any service (Health123), buy 2 get 1 free on eligible fluid services (Fluids123), and 15% off a qualifying brake package (Brakes123). Mention one code before work begins. Offers cannot be combined and have no cash value.</p>
       <p class="specials-address"><Icon name="pin" /> <span>{shop.street} · {shop.city}</span></p>
     </div>
     <div class="specials-photo">
@@ -252,9 +256,9 @@ const schemas = [{
   }
 
   .specials-hero h1 {
-    max-width: 14ch;
+    max-width: 18ch;
     margin-bottom: 12px;
-    font-size: clamp(42px, 4.6vw, 64px);
+    font-size: clamp(40px, 4.2vw, 60px);
   }
 
   .specials-sub {

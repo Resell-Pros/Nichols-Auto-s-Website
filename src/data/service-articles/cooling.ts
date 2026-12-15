@@ -207,7 +207,7 @@ export const coolingArticles: ServiceArticle[] = [
         answer: ['Pull over immediately. Leave the coolant cap closed until the engine has cooled, then arrange to have the cooling system checked. The shop is in Wheat Ridge, 80033.'],
       },
     ],
-    related: ['radiator-repair', 'water-pump', 'radiator-hose', 'engine-repair'],
+    related: ['radiator-repair', 'water-pump', 'radiator-hose', 'engine-repair', 'fluid-flush'],
   },
   {
     slug: 'radiator-hose',

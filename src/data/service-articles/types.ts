@@ -35,6 +35,10 @@ export type ServiceArticle = {
   faqs: { question: string; answer: Inline[] }[];
   /** Other serviceDetail slugs to link. */
   related: string[];
+  /** When set, JSON-LD lists one Service per entry instead of a single page service. */
+  serviceEntries?: { id: string; name: string; description: string }[];
+  /** The visit card still shows the phone. Set this when the hero should not repeat it. */
+  hideHeroPhone?: boolean;
   /** serviceAreas slugs. Renders a link list after the sections. */
   areas?: string[];
   areaHeading?: string;

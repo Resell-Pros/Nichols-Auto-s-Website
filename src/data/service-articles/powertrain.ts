@@ -997,6 +997,6 @@ export const powertrainArticles: ServiceArticle[] = [
         answer: ['We treat red fluid under the car as a transmission leak until we find where it is leaking. We fix the leak before we discuss an internal repair. A rebuild or a replacement is the step when the unit itself is finished.'],
       },
     ],
-    related: ['drivability', 'check-engine', 'engine-repair'],
+    related: ['drivability', 'check-engine', 'engine-repair', 'fluid-flush'],
   },
 ];
