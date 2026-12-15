@@ -383,6 +383,29 @@ test('booking calendar shows available Mountain times, validates notes, and hand
  expect(submitted).toBe(2);
 });
 
+test('home page answers local repair questions', async ({ page }) => {
+  await page.goto('/');
+  await expect(page).toHaveTitle('Auto repair in Wheat Ridge, CO | Nichols Auto Repair');
+  await expect(page.locator('main h1')).toHaveText('Auto repair in Wheat Ridge, CO');
+  const main = page.locator('#main');
+  await expect(main).toContainText('ASE certified');
+  await expect(main).toContainText('3-year / 36,000-mile warranty');
+  await expect(main).toContainText('most repairs');
+  await expect(main.getByRole('link', { name: 'Apply for financing' })).toHaveAttribute('href', /apply\.snapfinance\.com/);
+  await expect(main.getByRole('link', { name: 'Oil change service' })).toHaveAttribute('href', '/services/oil-change/');
+  await expect(main.getByRole('link', { name: 'Toyota' })).toHaveAttribute('href', '/vehicles/asian/toyota/');
+  await expect(main.getByRole('link', { name: 'Arvada, CO' })).toHaveAttribute('href', '/service-areas/arvada/');
+  await expect(main.locator('.home-visit')).toContainText('5030 Kipling Street');
+  await expect(main.locator('.home-visit')).toContainText('303-421-1414');
+  const blocks = await page.locator('script[type="application/ld+json"]').evaluateAll(nodes => nodes.map(node => JSON.parse(node.textContent || '{}')));
+  const types = blocks.map(block => block['@type']);
+  expect(types).toEqual(expect.arrayContaining(['AutoRepair', 'FAQPage', 'WebSite']));
+  const business = blocks.find(block => block['@type'] === 'AutoRepair');
+  expect(business.hasOfferCatalog.itemListElement.length).toBeGreaterThan(40);
+  expect(business.areaServed.map((area: { name: string }) => area.name)).toEqual(expect.arrayContaining(['Wheat Ridge', 'Arvada', 'Lakewood', 'Golden', 'Edgewater']));
+  expect(JSON.stringify(blocks)).not.toContain('sameAs');
+});
+
 test('home and contact show Resell Pros hours and holiday closures', async ({ page }) => {
  const hours = [
   { local_date: '2027-01-04', opens: '09:30:00', closes: '17:30:00', special: false, closed: false },
