@@ -1,364 +1,705 @@
-import { servicePage } from './page';
+import type { ServiceArticle } from './types';
 
-export const maintenanceArticles = [
-  servicePage({
+export const maintenanceArticles: ServiceArticle[] = [
+  {
     slug: '30k',
-    name: '30,000-mile service',
-    summary: 'A 30,000-mile visit is a review of what your owner’s manual calls for and what the car is actually showing, not a fixed list that fits every model.',
-    meta: '30,000-mile service in Wheat Ridge, CO at Nichols Auto Repair. We compare your records with the manufacturer schedule before recommending work.',
-    signsLead: 'Mileage is only the starting point. Bring the service history and tell us how the car is used.',
-    signs: [
-      'You are near 30,000 miles and do not have a record of what was done at the last visit',
-      'The oil-life monitor or a maintenance message is on',
-      'You tow, take many short trips, or drive dusty roads',
-      'Brakes, tires, or the battery have not been looked at in a long time',
+    seoTitle: '30,000-mile service in Wheat Ridge, CO',
+    headline: '30,000-mile service in Wheat Ridge',
+    metaDescription: '30,000-mile service in Wheat Ridge at Nichols Auto Repair. Air and fuel filters, oil and filter, tire rotation, wipers, and a power steering inspection.',
+    imageAlt: 'Engine air filter and oil filter laid out for a 30,000-mile service',
+    imageCaption: 'Filters and oil service at 30,000 miles',
+    summary: `A 30,000-mile service in Wheat Ridge is the first deeper factory checkpoint. Shorter oil changes often sit in a 5,000–10,000 mile band, and the owner's manual still sets that band. This visit adds filters, tires, wipers, and steering.`,
+    sections: [
+      {
+        heading: 'Why 30,000 miles is more than an oil change',
+        paragraphs: [
+          ['Many cars reach this odometer around two years old. The mileage is still early, and it is enough for a real inspection plus the items the factory lists for that make and model.'],
+          ['Doing the work on time heads off larger mechanical problems, keeps the engine performing, supports fuel efficiency, and leaves the car safer to drive. Toyota, Dodge, Chevrolet, and GM each publish their own 30,000-mile plan, and other makes do too. We follow the plan for the vehicle in the bay, then adjust it for how you drive. The shop ZIP is 80033, and cars often come in from Arvada, Edgewater, Lakewood, and Golden.'],
+        ],
+      },
+      {
+        heading: 'Air filter, fuel filter, oil, and tires',
+        paragraphs: [
+          [`These four jobs are the core of the 30,000-mile list. Each one is done when that vehicle's factory plan calls for it. A receipt for recent work takes that item off the list.`],
+        ],
+        items: [
+          ['Air filter replacement, so grit stays out of the intake and the engine still gets the air it needs to burn fuel cleanly'],
+          ['Fuel filter replacement, keeping grit from traveling with the fuel and showing up later as weak delivery or a flat spot in power'],
+          ['Oil and a new oil filter, so the film on moving parts stays clean instead of carrying the debris the old oil picked up'],
+          ['Tire rotation, moving each tire to a new corner so one edge does not wear out ahead of the others and the car still tracks straight'],
+        ],
+      },
+      {
+        heading: 'Wipers and the steering system',
+        paragraphs: [
+          ['Visibility and steering belong on this milestone along with the filters and the oil.'],
+          ['Wipers are inspected and replaced so you can still see through rain, snow, and road spray. Steering gets its own look: the fluid level, then the assist the car actually has, whether that is hydraulic hardware or an electronic system, so the wheel stays quick to answer.'],
+        ],
+      },
+      {
+        heading: 'Driving habits and the service record',
+        paragraphs: [
+          ['The factory 30,000-mile plan is the starting list. Towing, short trips, and the dust and grades around Jefferson County can move a filter or a fluid earlier. Tell us how the car is used and we will say what that changes.'],
+          ['We keep a record of what was done and can send a reminder when the next milestone is coming due. Bring any receipts you already have so a fresh oil change is not repeated.'],
+        ],
+      },
     ],
-    includedLead: 'We start from the manufacturer schedule and skip work that was done recently.',
-    items: [
-      'Oil and filter if that service is due',
-      'Engine and cabin filters when the schedule or the inspection calls for them',
-      'A look at brakes, tires, battery, belts, and hoses',
-      'Fluid levels and the condition of the fluid we can see',
-    ],
-    explainTitle: 'Why the checklist is not the same for every car',
-    explain: [
-      'The owner’s manual splits maintenance by miles and by months, and some makers publish a separate schedule for severe use. Towing, mountain grades, and repeated short trips can move a filter or a fluid earlier than the normal table.',
-      'We read what you already had done before we add anything. A brake check at this visit is an inspection. It becomes brake repair only if the measurement says a part is worn.',
-    ],
-    steps: [
-      ['Bring the records', 'Mileage, the last oil change, and any recent repairs tell us what not to repeat.'],
-      ['Match the schedule', 'We line the manual up with the inspection instead of selling a package that ignores the car.'],
-      ['Explain the order', 'You hear what is due now and what can wait until the next interval.'],
-    ],
+    faqHeading: 'Questions about 30,000-mile service',
     faqs: [
-      ['Is 30,000 miles the same service on every vehicle?', 'No. The list comes from your owner’s manual and from how the car has been driven. Two cars with the same mileage can be due for different work.'],
-      ['Do you change the oil automatically?', 'Only when it is due. If you just had it done, bring that record and we will not repeat it.'],
-      ['Should I bring the owner’s manual?', 'Yes, if you have it. Service records help even more.'],
+      {
+        question: 'Is the 30,000-mile service only an oil change?',
+        answer: [`No. Oil and the oil filter are on the list. So are the engine air filter, the fuel filter, a tire rotation, the wipers, and a power steering inspection. The 5,000–10,000 mile oil rhythm is the shorter service. The owner's manual still sets that oil interval for the engine.`],
+      },
+      {
+        question: 'Will you replace the fuel filter on every car?',
+        answer: [`We replace it when the factory 30,000-mile plan for that make and model includes it. The filter's job is to keep dirt out of the fuel system so delivery and power stay consistent.`],
+      },
+      {
+        question: 'What do you check on the steering?',
+        answer: ['Fluid level, plus the hydraulic or electronic components that car uses. The inspection is meant to keep steering response where it should be.'],
+      },
+      {
+        question: 'Do you remember the next visit?',
+        answer: ['Yes. The shop keeps the service history from this visit and can remind you when the following mileage milestone is due.'],
+      },
     ],
-    related: ['oil-change', 'brake-repair', 'routine-maintenance'],
-  }),
-  servicePage({
+    related: ['oil-change', 'factory-maintenance', 'routine-maintenance', 'scheduled-maintenance'],
+  },
+  {
     slug: '60k',
-    name: '60,000-mile service',
-    summary: 'Around 60,000 miles, some vehicles are due for more than an oil change. We check the manufacturer schedule and the service history before choosing the work.',
-    meta: '60,000-mile service in Wheat Ridge, CO at Nichols Auto Repair. Spark plugs, fluids, brakes, and cooling checks follow your vehicle’s schedule.',
-    signsLead: 'The right list depends on the engine, the transmission, and how the vehicle has been used.',
-    signs: [
-      'A maintenance message mentions plugs, fluids, or a major service',
-      'The car tows, idles in traffic, or sees a lot of short trips',
-      'You do not know when the transmission fluid or coolant was last serviced',
-      'The ride, the brakes, or the charging system has started to feel different',
+    seoTitle: '60,000-mile service in Wheat Ridge, CO',
+    headline: '60,000-mile service in Wheat Ridge',
+    metaDescription: '60,000-mile service in Wheat Ridge at Nichols Auto Repair. Oil, tires, brakes, transmission, coolant, brake fluid, power steering, and a road test.',
+    imageAlt: 'Technician checking brake pads and fluid reservoirs during a 60,000-mile service',
+    imageCaption: 'Brakes and fluids at 60,000 miles',
+    summary: 'The 60,000-mile service in Wheat Ridge is a detailed check after years of commuting, errands, and longer trips. Oil, tires, brakes, four named fluids, and a road test are the usual work.',
+    sections: [
+      {
+        heading: 'Catching wear before it becomes a repair',
+        paragraphs: [
+          ['By 60,000 miles a car, truck, or SUV has usually handled daily commutes, weekend trips, road trips, and ordinary errands. It can still feel fine. The service is how wear gets found before it turns into a larger repair.'],
+          [`Done on schedule, the visit is there to add years of use, keep fuel use in check, and hold onto performance and safety. The owner's manual for that make is the plan. Toyota, Dodge, Chevrolet, and GM are all common in the bay, and each one brings its own sheet. The shop has followed those sheets for Wheat Ridge drivers since 1974.`],
+        ],
+      },
+      {
+        heading: 'Oil, rotation, brakes, and the road test',
+        paragraphs: [
+          ['The mechanical checks at this stop are the 60,000-mile items: oil, the tires, the brakes, and a drive when the work is done.'],
+        ],
+        items: [
+          ['Oil and filter change, refreshing the lubricant the engine has been circulating'],
+          ['Tire rotation plus an inspection of the set, looking for a tire that is wearing faster than its partners'],
+          ['A brake inspection that measures pad wear and looks over the other brake parts that have to work together for a stop'],
+          ['A road test after the work, to feel how the car turns, how it stops, and how it pulls away'],
+        ],
+      },
+      {
+        heading: 'The four fluids named for this visit',
+        paragraphs: [
+          ['Fluid work at 60,000 miles means level checks and replacement where the schedule or the condition calls for it. The fluids named for this visit are transmission fluid, coolant, brake fluid, and power steering fluid. Each one matters to how that system lasts.'],
+          ['This stop sits in the broader 30,000 / 60,000 / 90,000 maintenance routine. If you already had one of these fluids exchanged, bring the date so that item stays off the new list.'],
+        ],
+      },
+      {
+        heading: 'Hydraulic power steering',
+        paragraphs: [
+          ['When the car uses hydraulic assist, we check the power steering fluid, look for leaks, and see how the steering performs.'],
+          ['The engine air filter is replaced at this visit so incoming air is clean and fuel use stays in line.'],
+        ],
+      },
     ],
-    includedLead: 'We inspect the systems that usually show wear by this mileage, then service only what the schedule and the inspection support.',
-    items: [
-      'Spark plugs where the schedule says they are due',
-      'Brake, tire, and suspension inspection',
-      'Cooling and charging checks',
-      'Fluid condition, including transmission fluid when the schedule calls for it',
-    ],
-    explainTitle: 'What often changes after 60,000 miles',
-    explain: [
-      'Spark-plug intervals vary widely. Some engines specify plugs near this mileage. Others go much longer. We do not replace plugs just because the odometer rolled past 60,000.',
-      'Transmission fluid is the same story. Some automatics and CVTs have a service interval. Others are described as filled for life, which still deserves a look at the schedule and at any shifting complaint you have noticed.',
-    ],
-    steps: [
-      ['Tell us how you drive', 'Towing and short trips can move a severe-service schedule into play.'],
-      ['Review what is already done', 'Recent brake or fluid work comes off the list.'],
-      ['Separate due items from worn items', 'A scheduled plug change is different from a part the inspection found failing.'],
-    ],
+    faqHeading: 'Questions about 60,000-mile service',
     faqs: [
-      ['Are spark plugs always due at 60,000 miles?', 'No. We follow the interval for your engine. Some are due near this mileage and some are not.'],
-      ['Will you service the transmission?', 'Only when the manufacturer schedule, the fluid condition, or a shifting complaint supports it.'],
-      ['What should I bring?', 'Mileage, the last few service dates, and any warning messages on the dash.'],
+      {
+        question: 'Which fluids are on the 60,000-mile visit?',
+        answer: ['Transmission fluid, coolant, brake fluid, and power steering fluid. We check levels and replace fluid when the schedule or the condition of the fluid supports it.'],
+      },
+      {
+        question: 'Do you drive the car after the inspection?',
+        answer: ['Yes. After the inspection we drive the car and note handling, braking, and acceleration.'],
+      },
+      {
+        question: 'Is every power steering system opened up?',
+        answer: ['The fluid and leak check applies when the car uses hydraulic power steering. We confirm that before any fluid service.'],
+      },
+      {
+        question: 'How does this fit with the other mileage services?',
+        answer: [`It is the middle step of the 30,000, 60,000, and 90,000 mile routine. The owner's manual for your make still names the exact items.`],
+      },
     ],
-    related: ['30k', 'tune-up', 'brake-repair'],
-  }),
-  servicePage({
+    related: ['30k', '90k', 'brake-repair', 'cooling-system'],
+  },
+  {
     slug: '90k',
-    name: '90,000-mile service',
-    summary: 'At 90,000 miles we look at what the manufacturer still expects and what an older vehicle is starting to show, including the timing-belt interval on engines that use a belt.',
-    meta: '90,000-mile service in Wheat Ridge, CO at Nichols Auto Repair. We review timing belts, plugs, brakes, steering, and cooling against your schedule.',
-    signsLead: 'Age matters as much as miles. A belt or a hose can be due by years even if you drive less.',
-    signs: [
-      'You are unsure whether the engine uses a timing belt and when it was last replaced',
-      'The car has original coolant, plugs, or transmission fluid as far as you know',
-      'Steering, brakes, or tires have started to feel or wear differently',
-      'The vehicle is more than eight or ten years old, even with lower miles',
+    seoTitle: '90,000-mile service in Wheat Ridge, CO',
+    headline: '90,000-mile service in Wheat Ridge',
+    metaDescription: '90,000-mile service in Wheat Ridge at Nichols Auto Repair. Timing belt, hoses, battery, brakes, spark plugs, air filter, and coolant, transmission, steering, and brake fluids.',
+    imageAlt: 'Timing belt and coolant hoses on an engine during a 90,000-mile service',
+    imageCaption: 'Belt, hoses, and fluids at 90,000 miles',
+    summary: 'At 90,000 miles in Wheat Ridge, parts are reaching the end of the life they were designed for. The visit inspects major systems and services the belt, hoses, battery, plugs, brakes, and fluids the factory names.',
+    sections: [
+      {
+        heading: 'When designed service life starts to run out',
+        paragraphs: [
+          ['Ninety thousand miles is a long record of the car doing its job. It is also when some components are at the end of the span they were built for. Leaving them alone can show up as weaker performance and fuel use, as a safety problem from a worn part, or as a repair that costs more than the service would have.'],
+          ['The visit follows factory guidance and includes a detailed look at major systems so a problem can be found before it grows. Toyota, Dodge, Chevrolet, GM, and other makes each have their own standard, and the list is fitted to the one in front of us.'],
+        ],
+      },
+      {
+        heading: 'Timing belt inspection or replacement',
+        paragraphs: [
+          ['On many engines this mileage is when the timing belt is inspected or changed. Doing that while the belt is still intact is what keeps a snap from taking the engine with it.'],
+          ['We identify whether that engine is belt-driven before anyone talks about a replacement. The ', { label: 'timing belt', href: '/services/timing-belt/' }, ' page has the longer account of that job.'],
+        ],
+      },
+      {
+        heading: 'Hoses under heat and pressure',
+        paragraphs: [
+          ['Coolant and vacuum hoses live in heat, and the rubber eventually gives up. Any hose that has gone soft, swollen, or split comes off and a new one goes on.'],
+          [`The battery is load-checked, the cables and posts are looked at, and we report the charge and the battery's overall health. A tire rotation moves the remaining tread around so one corner does not finish first. The shop has done this higher-mileage work in Wheat Ridge since 1974.`],
+        ],
+      },
+      {
+        heading: 'Plugs, air filter, brakes, and fluid condition',
+        paragraphs: [
+          ['Plugs that have eroded make the engine lazier and thirstier. We put a new set in when the mileage, or the way it runs, says the old ones are finished.'],
+          ['The air filter is replaced so debris stays out of the intake and the engine does not have to pull air through a mat of dirt. Brakes are checked at the pads, the rotors, and the fluid. Level and condition are read for coolant, transmission fluid, power steering fluid, and brake fluid, and we top off or exchange what has gone bad. Fresh oil and a new filter go in so the engine leaves on new lubricant.'],
+        ],
+      },
     ],
-    includedLead: 'We prioritize by the manual, the records, and what the inspection finds.',
-    items: [
-      'Timing-belt interval check on engines that use a belt',
-      'Ignition and fluid items that are actually due',
-      'Steering, brake, and tire inspection',
-      'A look at cooling and drive components that age with the miles',
-    ],
-    explainTitle: 'The timing belt question',
-    explain: [
-      'Some engines use a chain and have no belt to replace on a schedule. Others use a belt that must be changed by miles or by age, because a broken belt can damage the engine. We confirm which design you have before talking about replacement.',
-      'The rest of the visit is the same idea: plugs, coolant, and transmission service only if the schedule or the condition says so. We would rather show you the interval than guess from the odometer.',
-    ],
-    steps: [
-      ['Identify the engine', 'Belt or chain, and the published interval, come first.'],
-      ['Inspect what has aged', 'Brakes, steering, tires, and cooling parts get a look even when they are not on a replacement schedule.'],
-      ['Plan the next interval', 'You leave knowing what was done and what the following visit is likely to include.'],
-    ],
+    faqHeading: 'Questions about 90,000-mile service',
     faqs: [
-      ['Does every car need a timing belt at 90,000 miles?', 'No. Only engines that use a belt, and only when that engine’s miles or age say it is due.'],
-      ['What if I drive fewer miles but the car is old?', 'Some belts and hoses are due by age. Tell us the year as well as the mileage.'],
-      ['Can this visit include an oil change?', 'Yes, when the oil service is due. It is not added automatically.'],
+      {
+        question: 'Does every engine get a timing belt at 90,000 miles?',
+        answer: ['No. For many vehicles this is the mileage to inspect or replace the belt, because a sudden failure can damage the engine. We confirm the engine uses a belt before that work is planned.'],
+      },
+      {
+        question: 'What does the battery test cover?',
+        answer: [`Charge, the condition of the connections, and the battery's overall health.`],
+      },
+      {
+        question: 'Which fluids are looked at?',
+        answer: ['Coolant, transmission fluid, power steering fluid, and brake fluid. We check level and condition, then top off or replace what needs it. Oil and the oil filter are changed as well.'],
+      },
+      {
+        question: 'Are spark plugs and hoses part of this visit?',
+        answer: ['Yes. Worn plugs can hurt performance and fuel economy, and they are replaced as needed. Hoses are inspected because heat and pressure age the rubber, and a bad hose is replaced.'],
+      },
     ],
-    related: ['60k', 'timing-belt', 'brake-repair'],
-  }),
-  servicePage({
+    related: ['timing-belt', 'tune-up', 'brake-repair', 'cooling-system'],
+  },
+  {
     slug: 'tune-up',
-    name: 'Auto tune-up service',
-    summary: 'A modern tune-up follows the parts and the schedule for your engine. Plugs and filters are the usual items. A rough idle or a hesitation is a diagnosis, not a package.',
-    meta: 'Auto tune-up service in Wheat Ridge, CO at Nichols Auto Repair. Spark plugs, filters, and ignition checks follow the schedule and the way the engine runs.',
-    signsLead: 'Tell us whether you are here for scheduled parts or because the engine started acting differently.',
-    signs: [
-      'Hard starting, a rough idle, or a loss of power',
-      'Worse fuel mileage without a change in how you drive',
-      'The maintenance schedule lists plugs or an air filter',
-      'A misfire or a check-engine light has come on',
+    seoTitle: 'Auto tune-up service in Wheat Ridge, CO',
+    headline: 'Auto tune-up service in Wheat Ridge',
+    metaDescription: 'Auto tune-up service in Wheat Ridge at Nichols Auto Repair. Plugs, ignition, air and fuel filters, injector cleaning, charging, oxygen sensors, and a vacuum test.',
+    imageAlt: 'Spark plugs and an ignition coil on a workbench for an engine tune-up',
+    imageCaption: 'Plugs and ignition parts for a tune-up',
+    summary: 'An auto tune-up in Wheat Ridge replaces worn engine parts that affect starting, power, fuel use, emissions, and how smooth the engine feels.',
+    sections: [
+      {
+        heading: 'Engine performance, separate from routine service',
+        paragraphs: [
+          ['Routine care is the repeating work: scheduled maintenance, engine service, oil changes, fluid checks, and tire rotations, so the car keeps operating as it should. A tune-up goes after engine performance. Worn parts come off so an older car, or one that has fallen off, can run the way it used to.'],
+          ['The usual reasons to book it are a hesitation or a hard start, lost power or a slow response, fuel economy that is no longer where it should be, a failed emissions test, or a rough feel on the road. Toyota, Dodge, Chevrolet, GM, and other vehicles are diagnosed from the symptom and from the engine.'],
+        ],
+      },
+      {
+        heading: 'Plugs, ignition, filters, and injector cleaning',
+        paragraphs: [
+          ['Which of these parts actually get replaced depends on the engine in the car, how many miles are on it, and what the maker lists for that combination. A tune-up can include any of the following when they apply.'],
+        ],
+        items: [
+          ['Spark plug replacement'],
+          ['Ignition system inspection'],
+          ['Air filter and fuel filter replacement'],
+          ['Fuel injector cleaning'],
+          ['Hoses, belts, and fluid level checks'],
+        ],
+      },
+      {
+        heading: 'Charging, oxygen sensors, and a vacuum test',
+        paragraphs: [
+          ['Battery voltage and the charging system are checked so a weak electrical supply is not mistaken for a fuel or ignition fault.'],
+          ['The oxygen sensor and the rest of the emissions system are inspected. An engine vacuum test looks for leaks or restrictions. If the vehicle fails a federal or local emissions standard, we inspect and, when the test points there, replace the oxygen sensor, the fuel cap, or another part that is causing the failure.'],
+        ],
+      },
+      {
+        heading: 'Mileage bands from 30,000 to 100,000',
+        paragraphs: [
+          ['Printed tune-up spacing is wide. One engine is listed near 30,000 miles and another is listed out toward 100,000, and the engine design is what sets that spread. A high-mileage engine can start hesitating or running rough before the book mileage arrives.'],
+          ['If you are unsure which side of that range you are on, an initial assessment can sort a scheduled parts replacement from a drivability problem. Nichols Auto Repair has done that diagnostic and tune-up work in Wheat Ridge since 1974.'],
+        ],
+      },
     ],
-    includedLead: 'We separate scheduled parts from symptoms that need testing.',
-    items: [
-      'Spark plugs and ignition checks when they are due or when the engine misfires',
-      'Engine air filter inspection',
-      'A look at fuel delivery if the car hesitates',
-      'A clear split between a tune-up and a diagnostic visit',
-    ],
-    explainTitle: 'A tune-up is not a guess at parts',
-    explain: [
-      'Older cars had points and a carburetor. Most engines now set their own mixture. The parts people still call a tune-up are usually spark plugs, an air filter, and whatever the manual lists for that mileage.',
-      'If the engine stumbles, we test ignition, air, and fuel before replacing a list of parts. A stored misfire code is a place to start, not proof that the plugs are the cause.',
-    ],
-    steps: [
-      ['Say when it changed', 'A scheduled visit and a new stumble are different jobs.'],
-      ['Check the interval', 'Plugs and filters follow the engine, not a single mileage for every car.'],
-      ['Test before a parts list', 'Hesitation gets a look at fuel and ignition before anything is sold.'],
-    ],
+    faqHeading: 'Questions about an auto tune-up',
     faqs: [
-      ['Does a tune-up include an oil change?', 'Not unless the oil is due. Ask and we can do both in one visit.'],
-      ['Will new plugs fix a check-engine light?', 'Only if the tests show the plugs are the cause. We read the code and check the misfire before replacing them.'],
-      ['How do I know the plug interval?', 'It is in the owner’s manual. We can look it up from the year, make, and engine.'],
+      {
+        question: 'How is a tune-up different from an oil change or a tire rotation?',
+        answer: ['Those are routine maintenance. A tune-up is aimed at engine performance: plugs, ignition, air and fuel filters, injector cleaning, and the checks that explain a hesitation, a loss of power, or a rough feel.'],
+      },
+      {
+        question: 'What if the car failed an emissions test?',
+        answer: ['We inspect the oxygen sensor and the emissions system. When the failure traces to the oxygen sensor, the fuel cap, or another contributing part, that part is replaced.'],
+      },
+      {
+        question: 'Do you clean the injectors and test vacuum?',
+        answer: ['Fuel injector cleaning is part of the tune-up when the engine needs it. An engine vacuum test looks for leaks or restrictions.'],
+      },
+      {
+        question: 'How many miles between tune-ups?',
+        answer: [`The printed spacing runs from about 30,000 miles on some engines to about 100,000 on others. A tired high-mileage engine can need the work before that printed mile. We start from the interval in the owner's manual for that engine.`],
+      },
     ],
-    related: ['oil-change', 'fuel-ignition', 'check-engine'],
-  }),
-  servicePage({
+    related: ['check-engine', 'fuel-ignition', 'oil-change', 'emissions'],
+  },
+  {
     slug: 'bulb',
-    name: 'Automotive bulb replacement',
-    summary: 'Headlights, brake lights, and turn signals are how you see and how others see you. We fit the correct bulb or lamp and check the circuit if a new bulb does not fix it.',
-    meta: 'Bulb replacement in Wheat Ridge, CO at Nichols Auto Repair. Headlights, brake lights, and turn signals, plus a circuit check when a new bulb is not the fix.',
-    signsLead: 'A lamp that is out, dim, or flashing too fast is worth a look before you are driving at night or without a brake light.',
-    signs: [
-      'A headlight, fog lamp, or daytime running light is out or dim',
-      'A turn signal flashes faster than usual',
-      'A brake light or tail light stays dark',
-      'A warning on the dash mentions a lamp, or the failure comes and goes',
+    seoTitle: 'Automotive bulb replacement in Wheat Ridge, CO',
+    headline: 'Automotive bulb replacement in Wheat Ridge',
+    metaDescription: 'Bulb replacement in Wheat Ridge at Nichols Auto Repair. Halogen, LED, and HID headlights, plus brake lights, turn signals, fog lights, and interior bulbs.',
+    imageAlt: 'Headlight bulb and socket removed from a vehicle lamp housing',
+    imageCaption: 'Headlight bulb and socket',
+    summary: 'Bulb replacement in Wheat Ridge puts working light back on the car: headlights, brake lights, turn signals, fog lights, and interior bulbs, including LED lamps on newer vehicles.',
+    sections: [
+      {
+        heading: 'Seeing the road and being seen',
+        paragraphs: [
+          ['Each lamp has a job, day or night. Headlights show you the road. Brake lamps are how the car behind you learns that you are slowing down. Turn signals show a lane change or a turn. A burned-out or dim bulb makes that harder and can lead to a crash or a traffic stop.'],
+          ['Bulbs burn out or fade with time. Checking them and replacing the one that has failed keeps the lighting where it should be. We replace ordinary headlights and brake lights, and the more specialized lamps, including LED lights used on modern vehicles. Toyota, Dodge, Chevrolet, and GM are all in that mix.'],
+        ],
+      },
+      {
+        heading: 'Headlight choices: halogen, LED, and HID',
+        paragraphs: [
+          ['Headlights matter at night and in low light. Replacement follows the lamp the vehicle was built with. The headlights we install include halogen bulbs, LED units, and HID lamps, matched to the housing.'],
+          ['A high-efficiency lamp is available when it suits that make and model and you want more light on the road. We match the part to the housing rather than guessing from the outside of the lens.'],
+        ],
+      },
+      {
+        heading: 'Brake lights, signals, fog lamps, and the cabin',
+        items: [
+          ['Brake lights, so the driver behind has a clear signal that you are stopping, which lowers the chance of a rear-end crash'],
+          ['Turn signals, so a lane change or a turn is announced before you make it'],
+          ['Fog lamps, which throw light low in fog or rain so the lane and nearby traffic stay visible'],
+          ['Interior lights, so switches and the cabin stay visible after dark'],
+        ],
+      },
+      {
+        heading: 'Flicker, a crooked beam, and a bulb warning',
+        paragraphs: [
+          ['Replace a bulb when the light itself changes. Waiting does not improve a lamp that is already failing.'],
+        ],
+        items: [
+          ['A lamp that has gone dim or started to flicker, often a bulb at the end of its life or a connection that has loosened'],
+          ['A beam that points into the ditch or into oncoming traffic, which can be corrected by aiming the lamp, sometimes when a new bulb goes in'],
+          ['A dashboard lamp the vehicle uses to report a bulb that has failed'],
+        ],
+      },
     ],
-    includedLead: 'We match the lamp the vehicle uses and confirm the light works before you leave.',
-    items: [
-      'Headlights and fog lamps, including HID where that is the original equipment',
-      'Brake, tail, and turn lights',
-      'Interior bulbs when you want them replaced',
-      'A socket and wiring check if the new bulb does not solve it',
-    ],
-    explainTitle: 'Bulbs, HID lamps, and LED assemblies',
-    explain: [
-      'Some lights are a replaceable bulb. Others are an HID lamp or an LED assembly that is replaced as a unit. We identify which one you have so the part matches the car.',
-      'If the new bulb still does not light, the socket, the connector, or the circuit is the next place to look. A fast-flashing turn signal is often a failed bulb, and sometimes it is the wiring.',
-    ],
-    steps: [
-      ['Tell us which light', 'One side, both sides, or only when you brake.'],
-      ['Fit the correct part', 'We confirm the lamp type before ordering or installing.'],
-      ['Prove it works', 'The light is checked on the car, not just on the bench.'],
-    ],
+    faqHeading: 'Questions about bulb replacement',
     faqs: [
-      ['Can you replace an LED headlight?', 'If the vehicle uses a sealed LED assembly, that unit is what gets replaced. We confirm the design before quoting a part.'],
-      ['Why does the turn signal flash faster?', 'A bulb that has failed is a common cause. We check the lamp and the circuit.'],
-      ['Do you do interior lights too?', 'Yes. Tell us which one is out.'],
+      {
+        question: 'Can you replace halogen, LED, and HID headlights?',
+        answer: ['Yes. We identify which of those the vehicle uses and fit that type. LED lamps on newer vehicles are included, whether the part is a bulb or a lamp assembly the car was built with.'],
+      },
+      {
+        question: 'What does a dim or flickering light usually mean?',
+        answer: ['A worn-out bulb or a loose connection. We check both before calling the job done.'],
+      },
+      {
+        question: 'Will you aim a headlight that points the wrong way?',
+        answer: ['A misaligned beam reduces visibility. The visit can include an aim adjustment together with replacement when the beam is the problem.'],
+      },
+      {
+        question: 'Do you replace fog lights and interior bulbs?',
+        answer: ['Yes. Fog lights, brake lights, turn signals, and interior bulbs are all part of the same service. Tell us which one is out.'],
+      },
     ],
-    related: ['electrical', 'check-engine'],
-  }),
-  servicePage({
+    related: ['electrical', 'check-engine', 'routine-maintenance'],
+  },
+  {
     slug: 'cabin-filter',
-    name: 'Cabin air filter replacement',
-    summary: 'The cabin filter catches dust and pollen before air reaches the vents. We check its condition and replace it when it is due or when it is restricting airflow.',
-    meta: 'Cabin air filter replacement in Wheat Ridge, CO at Nichols Auto Repair. We check airflow and fit the filter your vehicle uses.',
-    signsLead: 'Weak vents, a musty smell, or more dust on the dash are reasons to look at the filter. They can also come from somewhere else in the HVAC system.',
-    signs: [
-      'Air from the vents is weaker than it used to be',
-      'A musty smell when the fan or the A/C runs',
-      'Dust builds up inside the car quickly',
-      'You drive on gravel, dirt, or through heavy pollen',
+    seoTitle: 'Cabin air filter replacement in Wheat Ridge, CO',
+    headline: 'Cabin air filter replacement in Wheat Ridge',
+    metaDescription: 'Cabin air filter replacement in Wheat Ridge at Nichols Auto Repair. Dust, pollen, and mold spores, usually behind the glovebox, about every 15,000 to 30,000 miles.',
+    imageAlt: 'Cabin air filter pulled from the housing behind a glovebox',
+    imageCaption: 'Cabin filter behind the glovebox',
+    summary: 'Cabin air filter replacement in Wheat Ridge changes the filter that strips dust, dirt, pollen, mold spores, and other airborne debris out of the air you breathe in the car.',
+    sections: [
+      {
+        heading: 'What the filter is there to catch',
+        paragraphs: [
+          ['The cabin filter stands between outside air and the people in a car, truck, or SUV. Dust, dirt, pollen, mold spores, and other pollutants are what it pulls out before that air is what you breathe, around Wheat Ridge or on a longer trip.'],
+          ['On most cars the housing sits behind the glovebox. Toyota, Dodge, Chevrolet, GM, and other makes use the same idea even when the housing differs. Nichols Auto Repair has been swapping these filters since 1974.'],
+        ],
+      },
+      {
+        heading: 'Airflow, the blower motor, and the glovebox',
+        paragraphs: [
+          ['While the filter can still pass air, it keeps debris out of the blower motor, holds airflow up through both heat and air conditioning, strips contaminants out of the HVAC stream, and makes the cabin easier to sit in.'],
+          ['The housing has to seal again after the new filter is in. Air that sneaks around the filter never gets cleaned, and the blower still has to push past whatever was left in the box.'],
+        ],
+      },
+      {
+        heading: 'A 15,000 to 30,000 mile replacement window',
+        paragraphs: [
+          ['The interval printed by most makers lands between 15,000 and 30,000 miles. Driving conditions move that number. Dusty roads and heavy traffic are the cases that usually need a shorter gap.'],
+          [`That range is the common published guidance, and the schedule in your owner's manual is the one we follow for the vehicle. If you spend your miles in dust or in traffic, say so when you book.`],
+        ],
+      },
+      {
+        heading: 'Smells, whistling, and a noisy HVAC system',
+        paragraphs: [
+          ['These are the signs the filter is ready to come out.'],
+        ],
+        items: [
+          ['A smell in the cabin that was not there before'],
+          ['Vent air that stays weak even with the fan on its highest setting'],
+          ['A whistle at the air intake ducts'],
+          ['An HVAC fan that has gotten louder than it used to be'],
+        ],
+      },
+      {
+        heading: 'What a filter left in place does to the HVAC',
+        paragraphs: [
+          ['Leave a loaded filter in place and the blower works harder, heat and air conditioning fall off, the air in the cabin stays dirty, and mold or mildew can take hold in the ducts.'],
+          ['The replacement we install is a quality filter specified for that vehicle, so the air stays cleaner and the system does not have to work against a mat of debris. The same visit can include a look at the HVAC system if the smell or the airflow does not change with the new filter.'],
+        ],
+      },
     ],
-    includedLead: 'We find the filter, judge whether it is due, and fit the correct replacement.',
-    items: [
-      'Inspection of the installed filter',
-      'The correct replacement when it is due',
-      'A note if airflow is still weak after the filter is clean',
-      'A review of the interval for how and where you drive',
-    ],
-    explainTitle: 'Where the filter sits',
-    explain: [
-      'On many cars the filter is behind the glove box. On others it is under the cowl at the base of the windshield. The housing has to go back together so unfiltered air does not sneak past the new filter.',
-      'A dirty filter can cut airflow. A smell that remains after a new filter, or water in the housing, points at the A/C evaporator or the drain rather than the filter alone.',
-    ],
-    steps: [
-      ['Find the housing', 'Location depends on the vehicle.'],
-      ['Compare the old filter', 'A packed filter is due. A clean one may not be the cause of the smell.'],
-      ['Refit and check the fan', 'We make sure air is moving through the new filter.'],
-    ],
+    faqHeading: 'Questions about cabin air filter replacement',
     faqs: [
-      ['How often should it be replaced?', 'Follow the owner’s manual. Dusty roads and heavy pollen can shorten that interval.'],
-      ['Will a new filter fix a musty smell?', 'Sometimes. If the smell stays, the A/C housing or drain needs a separate look.'],
-      ['Is this the same as the engine air filter?', 'No. The cabin filter cleans the air you breathe. The engine filter cleans the air the engine uses.'],
+      {
+        question: 'How often should the cabin filter be replaced?',
+        answer: [`The common published window is 15,000 to 30,000 miles. Dust and heavy traffic can pull that forward. The schedule in your owner's manual is the one we use for the car.`],
+      },
+      {
+        question: 'Where is the cabin filter?',
+        answer: ['Typically behind the glovebox. We open that housing, change the filter, and close it so air still has to pass through the new one.'],
+      },
+      {
+        question: 'What symptoms mean it is clogged?',
+        answer: ['A new smell in the cabin, vent air that stays weak on the highest fan setting, a whistle at the intake ducts, or an HVAC fan that has grown loud.'],
+      },
+      {
+        question: 'What happens if it is never changed?',
+        answer: ['Air quality in the cabin drops, the HVAC system works harder, mold or mildew can grow in the ducts, and heating and cooling performance falls off. Debris can also build up in the blower motor.'],
+      },
     ],
-    related: ['air-conditioning', 'oil-change'],
-  }),
-  servicePage({
+    related: ['air-conditioning', 'oil-change', 'routine-maintenance'],
+  },
+  {
     slug: 'factory-maintenance',
-    name: 'Factory-recommended maintenance',
-    summary: 'Factory maintenance is the schedule the manufacturer published for your vehicle, by miles and by time. We compare that list with your records before we recommend anything.',
-    meta: 'Factory-recommended maintenance in Wheat Ridge, CO at Nichols Auto Repair. We follow your manufacturer schedule, including severe-service use.',
-    signsLead: 'The schedule changes with the way you drive. Tell us about towing, dust, and short trips.',
-    signs: [
-      'A maintenance reminder is on and you are not sure what it is asking for',
-      'You have the manual but not a record of what was already done',
-      'You tow, idle in traffic, or drive mostly short trips',
-      'You want the work that keeps a lease or a warranty conversation straightforward',
+    seoTitle: 'Factory-recommended maintenance in Wheat Ridge, CO',
+    headline: 'Factory-recommended maintenance in Wheat Ridge',
+    metaDescription: 'Factory-recommended maintenance in Wheat Ridge at Nichols Auto Repair. OEM intervals at 30,000, 60,000, and 90,000 miles, from filters and fuel deposits to coolant and the timing belt.',
+    imageAlt: `Owner's manual open beside filters and fluid bottles for factory maintenance`,
+    imageCaption: 'Factory schedule and service parts',
+    summary: `Factory-recommended maintenance in Wheat Ridge is the OEM schedule from the owner's manual. The milestones most makers share are 30,000, 60,000, and 90,000 miles, with the line items changing at each one.`,
+    sections: [
+      {
+        heading: 'Original equipment intervals',
+        paragraphs: [
+          [`The maker of the car writes a maintenance schedule so it stays safe and dependable. You will find those mile markers in the owner's manual. OEM means original equipment manufacturer. A Toyota, a Dodge, a Chevrolet, a GM product, and other makes all use mileage milestones. The line items change with the make.`],
+          ['The milestones people actually book are 30,000, 60,000, and 90,000 miles. Keeping them is how breakdowns get headed off and the car stays in the condition the factory described. James Block leads the Wheat Ridge shop, which has followed these factory schedules since 1974. The list below is what those three stops contain.'],
+        ],
+      },
+      {
+        heading: '30,000 miles: filter, fuel deposits, and a multi-point',
+        paragraphs: [
+          ['This is the first factory checkpoint, when wear on certain parts can already affect how the car runs.'],
+        ],
+        items: [
+          ['Engine air filter. Once it is packed with dust it chokes the intake, and both power and fuel use suffer. Plan on a new one every 15,000 to 30,000 miles, and sooner if the car lives on dusty roads'],
+          ['Fuel-system cleaning. Deposits settle on the injectors and on the intake valves. Clearing that buildup brings back throttle response and the fuel economy that went with it'],
+          ['An oil change, a tire rotation, and a multi-point inspection, the jobs that return at each visit while the larger items wait for their mile'],
+        ],
+      },
+      {
+        heading: '60,000 miles: battery, brakes, coolant, and transmission',
+        paragraphs: [
+          ['By 60,000 miles the parts are under more strain. These are the factory items that prevent a surprise at this stop.'],
+        ],
+        items: [
+          ['Battery and charging test. The battery can be nearly spent and still start the car on a warm day. We measure voltage and trace how the charging system is feeding it'],
+          ['Brake fluid flush. Moisture works into the fluid with age and the pedal loses authority. Exchanging the fluid puts a drier fill back in the lines'],
+          ['Pads and rotors. The friction material thins, and a rotor can go out of true. Worn pieces are replaced after they are measured'],
+          ['Coolant service. This fluid carries heat out of the engine. We hunt leaks, test what is in the system, and flush the whole circuit when the coolant has broken down'],
+          ['Transmission fluid change for a manual or an automatic, chosen from the vehicle and from how it is driven. Level and cleanliness matter most on automatics'],
+        ],
+      },
+      {
+        heading: '90,000 miles: hoses, steering fluid, plugs, and the belt',
+        paragraphs: [
+          ['Preventive work at this mileage is what keeps the car dependable. The factory list shifts from fluids toward parts that fail with age.'],
+        ],
+        items: [
+          ['Hoses. A bulge, a crack, or a seep is enough to take that hose off now, while it is still holding pressure'],
+          ['A power steering fluid flush when the wheel feels stiff or noisy'],
+          ['Spark plugs and the ignition parts around them. A plug that misfires wastes fuel and upsets the engine. We change them on the mile the maker published for that engine'],
+          ['Timing belt replacement on engines that were built with a belt. If that belt lets go, the engine can be ruined, which is why the belt belongs on this list for those engines'],
+        ],
+      },
     ],
-    includedLead: 'We use the factory list as the plan and the inspection as the check on what is actually worn.',
-    items: [
-      'A review of the manufacturer schedule for your miles and months',
-      '30,000, 60,000, and 90,000-mile items when you are at those points',
-      'Oil, filters, tires, fluids, and ignition parts that are due',
-      'A note about severe-service intervals when they apply',
-    ],
-    explainTitle: 'Normal use and severe use',
-    explain: [
-      'Many manuals publish two schedules. The shorter one is for towing, mountain driving, dusty roads, or lots of cold short trips. Using the longer schedule when you tow is how a fluid or a filter gets skipped.',
-      'We will not invent a dealer-only list. The work is the published interval plus anything the inspection shows is worn. Ask us what is due today and what the next mileage is likely to include.',
-    ],
-    steps: [
-      ['Identify the vehicle and the use', 'Year, engine, and whether you tow or take short trips.'],
-      ['Line up the records', 'Recent oil changes and fluid services come off the list.'],
-      ['Do what is due', 'You approve the list before the work starts.'],
-    ],
+    faqHeading: 'Questions about factory-recommended maintenance',
     faqs: [
-      ['Do I have to go to the dealer for factory maintenance?', 'The schedule is the manufacturer’s. An independent shop can perform that listed service and note what was done.'],
-      ['What is severe service?', 'It is the shorter schedule in the manual, often for towing, dust, or repeated short trips. We can show you which one fits.'],
-      ['Will you follow the reminder light?', 'The light is a prompt. We still check the manual and your records so the work matches the car.'],
+      {
+        question: 'What is an OEM maintenance schedule?',
+        answer: [`OEM means original equipment manufacturer. It is the mileage schedule printed in the owner's manual. The common stops are 30,000, 60,000, and 90,000 miles, and the items differ by make.`],
+      },
+      {
+        question: 'What is on the 30,000-mile factory list?',
+        answer: ['A new engine air filter, commonly every 15,000 to 30,000 miles and sooner on dusty roads, a fuel-system cleaning for deposits on injectors and intake valves, plus an oil change, a tire rotation, and a multi-point inspection.'],
+      },
+      {
+        question: 'What is added at 60,000 miles?',
+        answer: ['Voltage and a charging-system check, because a battery can be nearly done and still start on a warm morning. A brake fluid exchange once moisture has gotten in. Pads and rotors measured, including a rotor that has gone out of true. Coolant tested for leaks and flushed when it has broken down. Transmission fluid for a manual or an automatic, with cleanliness mattering most on automatics.'],
+      },
+      {
+        question: 'What does the 90,000-mile factory list cover?',
+        answer: ['Hoses with a bulge, a crack, or a seep. A power steering flush if the wheel is stiff or noisy. Spark plugs and ignition parts when they misfire. A timing belt on engines built with one, because a belt that lets go can ruin the engine.'],
+      },
     ],
-    related: ['scheduled-maintenance', '30k', 'oil-change'],
-  }),
-  servicePage({
+    related: ['30k', '60k', '90k', 'scheduled-maintenance'],
+  },
+  {
     slug: 'routine-maintenance',
-    name: 'Routine vehicle maintenance',
-    summary: 'Routine maintenance is the repeating care that keeps small wear from becoming a breakdown: oil, filters, tires, brakes, fluids, belts, hoses, and lights.',
-    meta: 'Routine maintenance in Wheat Ridge, CO at Nichols Auto Repair. Oil, filters, tires, brakes, fluids, and lights, planned around how you drive.',
-    signsLead: 'If you have lost track of the last visit, that is a good reason to come in and sort the list.',
-    signs: [
-      'You are not sure when the oil, filters, or tires were last done',
-      'A light, a wiper, or a belt has been put off',
-      'The car is used every day and you want a simple plan',
-      'You would rather hear about the next item before it fails',
+    seoTitle: 'Routine vehicle maintenance in Wheat Ridge, CO',
+    headline: 'Routine vehicle maintenance in Wheat Ridge',
+    metaDescription: 'Routine maintenance in Wheat Ridge at Nichols Auto Repair. Oil, coolant, brake, washer, power steering, clutch, and transmission fluids, plus tires, filters, brakes, belts, and lights.',
+    imageAlt: 'Under-hood fluid reservoirs and a tire tread gauge used for routine maintenance',
+    imageCaption: 'Fluids, tires, and filters',
+    summary: `Routine vehicle maintenance in Wheat Ridge is the repeating care in the owner's manual, usually tied to 5,000, 15,000, or 30,000 miles. Fluids, tires, filters, brakes, and a list of wear items are all on it.`,
+    sections: [
+      {
+        heading: 'Intervals written as 5,000, 15,000, or 30,000 miles',
+        paragraphs: [
+          [`Routine maintenance is broader than oil changes. The owner's manual lays out a schedule, usually at mileage marks such as every 5,000, 15,000, or 30,000 miles. We read that plan for the specific car and help you follow it.`],
+          ['Staying on it heads off breakdowns and expensive repairs, holds gas mileage and engine performance up, stretches the years the vehicle is useful, makes resale easier to explain, and confirms the safety systems still work. A daily commute, a road trip, or a wish to avoid a later repair are all reasons to keep the cadence. Drivers come from Wheat Ridge, Arvada, Edgewater, Lakewood, and Golden. The shop has worked from this kind of checklist since 1974.'],
+        ],
+      },
+      {
+        heading: 'The fluid list, including clutch fluid',
+        paragraphs: [
+          ['Different systems use different fluids, and they are all checked on a routine visit. Clutch fluid is on the list only when the car has a hydraulic clutch.'],
+        ],
+        items: [
+          ['Engine oil'],
+          ['Coolant and antifreeze'],
+          ['Brake fluid'],
+          ['Washer fluid'],
+          ['Power steering fluid'],
+          ['Clutch fluid, if the vehicle uses it'],
+          ['Transmission fluid'],
+        ],
+      },
+      {
+        heading: 'Tire pressure, tread, and rotation',
+        paragraphs: [
+          ['Tires get a measured inspection. We check pressure and adjust it, inspect tread depth and the wear pattern, and rotate the tires on a regular cadence so they wear evenly.'],
+        ],
+      },
+      {
+        heading: 'Three filters',
+        items: [
+          ['Replace the engine air filter'],
+          ['Replace the cabin air filter'],
+          ['Replace the oil filter whenever the oil is changed'],
+        ],
+      },
+      {
+        heading: 'Pads, rotors, and the other wear items',
+        paragraphs: [
+          ['Brakes are inspected for pad thickness and for rotors that are worn or warped. The rest of the checklist covers parts that fail quietly if nobody looks.'],
+        ],
+        items: [
+          ['Windshield wiper blades'],
+          ['Exterior and interior lights'],
+          ['Battery health and voltage'],
+          ['Drive belts and hoses'],
+          ['Spark plugs'],
+          ['Shock absorbers and struts'],
+        ],
+      },
     ],
-    includedLead: 'We look at the items that wear with time and miles, then tell you what is due and what can wait.',
-    items: [
-      'Oil, filters, and other fluids that are due',
-      'Tire pressure, tread, and a brake inspection',
-      'Belts, hoses, and lights',
-      'A short list of what to plan for next',
-    ],
-    explainTitle: 'A plan instead of a surprise',
-    explain: [
-      'Routine care is how we notice a tire wearing on one edge or a hose that is softening before it leaves you on the roadside. The visit is built around the way you use the car, not a coupon list.',
-      'Bring whatever records you have. If you do not have them, we can still inspect the car and help you start a record from this visit.',
-    ],
-    steps: [
-      ['Start from the last visit', 'Dates and mileage, even if they are approximate.'],
-      ['Inspect the wear items', 'Tires, brakes, fluids, belts, and lights.'],
-      ['Leave with the next date', 'You should know what was done and what to watch.'],
-    ],
+    faqHeading: 'Questions about routine vehicle maintenance',
     faqs: [
-      ['Is this the same as a 30,000-mile service?', 'A mileage service follows a specific factory list. Routine maintenance is the ongoing care between those milestones.'],
-      ['What if I have no records?', 'We can still inspect the car. The visit becomes the start of a record.'],
-      ['Can I add an oil change?', 'Yes, when it is due. Tell us when you book.'],
+      {
+        question: 'How do the mileage intervals usually fall?',
+        answer: [`The owner's manual sets them. Common marks are every 5,000, 15,000, or 30,000 miles. We use the schedule for your vehicle rather than one number for every car.`],
+      },
+      {
+        question: 'Which fluids are checked?',
+        answer: ['Engine oil, coolant and antifreeze, brake fluid, washer fluid, power steering fluid, transmission fluid, and clutch fluid when the car has a hydraulic clutch.'],
+      },
+      {
+        question: 'Which filters are replaced?',
+        answer: ['The engine air filter, the cabin air filter, and the oil filter as part of an oil change.'],
+      },
+      {
+        question: 'What else is on the inspection?',
+        answer: ['Tire pressure, tread depth, and rotation. Brake pad thickness and rotor condition. Wiper blades, exterior and interior lights, battery health and voltage, drive belts and hoses, spark plugs, and the shock absorbers and struts.'],
+      },
     ],
-    related: ['oil-change', 'scheduled-maintenance', 'cabin-filter'],
-  }),
-  servicePage({
+    related: ['oil-change', 'cabin-filter', 'brake-repair', 'shocks-struts'],
+  },
+  {
     slug: 'oil-change',
-    name: 'Oil change service',
-    summary: 'Engine oil carries heat and debris away from moving parts. We change the oil and filter with the grade specified for your engine, then check the level and look for visible leaks.',
-    meta: 'Oil changes in Wheat Ridge, CO at Nichols Auto Repair. We use the oil specified for your engine and check the level and visible leaks.',
-    signsLead: 'Follow the miles and the months in the manual. An oil-pressure warning is not a reminder to wait for the next change.',
-    signs: [
-      'You are at the mileage or the months in the owner’s manual',
-      'The oil-life monitor is low',
-      'You mostly take short trips, tow, or sit in traffic',
-      'An oil-pressure light or a knocking sound has appeared',
+    seoTitle: 'Oil change service in Wheat Ridge, CO',
+    headline: 'Oil change service in Wheat Ridge',
+    metaDescription: 'Oil changes in Wheat Ridge at Nichols Auto Repair. Drain old oil, replace the filter, and refill the correct type and weight, then check fluids, belts, and hoses.',
+    imageAlt: 'Drain pan and oil filter under a car during an oil change',
+    imageCaption: 'Draining oil and replacing the filter',
+    summary: `An oil change in Wheat Ridge keeps the engine's oil able to lubricate, carry heat, and hold contaminants. The visit uses the grade the engine calls for, on a schedule the owner's manual still decides.`,
+    sections: [
+      {
+        heading: 'Lubrication, heat, and sludge',
+        paragraphs: [
+          ['The engine needs oil that is still slippery and still moving. It coats the moving parts, pulls heat off them, and keeps grit from settling into sludge. Hard use and temperature extremes are what wear that oil out fastest.'],
+          ['Skip the changes and the engine can overheat or seize, parts wear out early, efficiency drops and the engine burns more fuel, and sludge can build up until oil flow is blocked. If the reminder is on in a Toyota, Dodge, Chevrolet, GM, or any other make, this is the service. Nichols Auto Repair has done it since 1974.'],
+        ],
+      },
+      {
+        heading: 'What the oil change includes',
+        paragraphs: [
+          ['Every oil change follows the same under-car and under-hood sequence. The oil that goes back in is the one that matches the make and model.'],
+          ['We drain old oil, replace filter, and refill to the correct type and weight. We inspect coolant/transmission/brake/power steering/washer levels, look for leaks and worn belts or cracked hoses, and reset the reminder when the car has one.'],
+          ['Conventional, semi-synthetic, full synthetic, or Euro-spec oil goes in according to what that engine specifies. A daily commuter and a higher-performance engine often take different fills.'],
+        ],
+        items: [
+          ['Drain old oil'],
+          ['Replace filter'],
+          ['Correct type and weight'],
+          ['Inspect coolant/transmission/brake/power steering/washer levels'],
+          ['Look for leaks and worn belts or cracked hoses'],
+          ['Reset the reminder when the car has one'],
+        ],
+      },
+      {
+        heading: 'Signs the oil is past due',
+        paragraphs: [
+          ['These symptoms can show up while the reminder light is still off.'],
+        ],
+        items: [
+          ['Smoke from the exhaust'],
+          ['Ticking or knocking from the engine'],
+          ['Lower mpg'],
+          ['A burning smell'],
+          ['Rough starts or idle vibration'],
+        ],
+      },
+      {
+        heading: 'How often, and who sets the interval',
+        paragraphs: [
+          ['How soon to come back depends on the type of oil the vehicle uses, the age and mileage of the car, and driving habits. Frequent stop-and-go traffic, short trips, and towing all count.'],
+          [`The old shop guidance was that synthetic often goes 7,500–10,000 miles, while conventional often goes 3,000–5,000 miles, adjusted for age, mileage, and short trips or towing. Those figures are not a promise that overrides the owner's manual. The manual still decides the interval. If you do not know which oil the engine takes, we can build a schedule from the way you drive and from the manufacturer recommendation.`],
+        ],
+      },
     ],
-    includedLead: 'The oil change itself is straightforward. The useful part is using the right oil and noticing a leak while the car is here.',
-    items: [
-      'Oil and filter replacement',
-      'The grade specified for your engine',
-      'Level check and a look for visible leaks',
-      'Help setting the next interval from the manufacturer guidance',
-    ],
-    explainTitle: 'The grade and the interval',
-    explain: [
-      'The cap and the manual name a viscosity and, on many engines, a specification such as a dexos or a European rating. Using a different jug because it was on sale is how an engine ends up with the wrong oil. We match the spec.',
-      'Miles are only half the interval. Time matters if the car sits, and short trips that never fully warm the oil can justify the severe schedule in the manual. If the oil-pressure light comes on while you are driving, stop safely and have the car brought in. Do not keep driving to finish the trip.',
-    ],
-    steps: [
-      ['Confirm the engine', 'The oil spec comes from the vehicle, not from a default jug.'],
-      ['Drain, replace the filter, and refill', 'The level is checked after the engine has had a moment to fill the filter.'],
-      ['Look around the engine', 'Fresh oil on the underside or a seeping filter housing is worth mentioning before you leave.'],
-    ],
+    faqHeading: 'Questions about oil changes',
     faqs: [
-      ['How often should the oil be changed?', 'Use the miles and the months in your owner’s manual, including the severe schedule if you tow or take short trips.'],
-      ['Do you use conventional or synthetic?', 'We use the oil the engine specifies. If that spec is a synthetic, that is what goes in.'],
-      ['What if the oil light comes on while I am driving?', 'That can be low pressure, not a maintenance reminder. Stop in a safe place and arrange help.'],
+      {
+        question: 'What do you do during an oil change?',
+        answer: ['We drain old oil, replace filter, and add the correct type and weight. We inspect coolant/transmission/brake/power steering/washer levels, look for leaks and worn belts or cracked hoses, and reset the reminder when the car has one.'],
+      },
+      {
+        question: 'Do you carry conventional, semi-synthetic, full synthetic, and Euro-spec oil?',
+        answer: ['Yes. The fill is whichever of conventional, semi-synthetic, full synthetic, or Euro-spec the make and model calls for.'],
+      },
+      {
+        question: 'What mileage did the shop use between oil changes?',
+        answer: [`Old shop guidance: synthetic often 7,500–10,000 miles, conventional often 3,000–5,000 miles, adjusted for age, mileage, and short trips or towing. That does not override the owner's manual. The manual still decides.`],
+      },
+      {
+        question: 'Which symptoms mean the oil is overdue?',
+        answer: ['Smoke, ticking or knocking, lower mpg, a burning smell, and rough starts or idle vibration. Bring the car in even if the reminder light is still off.'],
+      },
     ],
-    related: ['routine-maintenance', 'tune-up', 'cabin-filter'],
-  }),
-  servicePage({
+    related: ['routine-maintenance', 'scheduled-maintenance', 'tune-up'],
+  },
+  {
     slug: 'scheduled-maintenance',
-    name: 'Scheduled maintenance',
-    summary: 'Scheduled maintenance tracks service by time as well as miles. A car that sits and a car that commutes can reach different conditions on the same calendar.',
-    meta: 'Scheduled maintenance in Wheat Ridge, CO at Nichols Auto Repair. Time and mileage intervals, with a plan for what is due now and what is next.',
-    signsLead: 'Bring the mileage and the date of the last visit. That is enough to start the list.',
-    signs: [
-      'You know the miles but not the date of the last service',
-      'The car is driven occasionally and the calendar has moved on',
-      'Several items seem due at once and you want them ordered',
-      'You want to avoid repeating work that was just done',
+    seoTitle: 'Scheduled maintenance in Wheat Ridge, CO',
+    headline: 'Scheduled maintenance in Wheat Ridge',
+    metaDescription: 'Scheduled maintenance in Wheat Ridge at Nichols Auto Repair. The 30/60/90 mile guide, from cabin and engine filters to battery, coolant, hoses, plugs, and the timing belt.',
+    imageAlt: 'Service advisor reviewing a mileage schedule with a customer at the counter',
+    imageCaption: 'Sorting the 30, 60, and 90 thousand mile list',
+    summary: 'Scheduled maintenance in Wheat Ridge tracks the manufacturer list with a 30/60/90 mile guide. What we do before each of those marks depends on the car, the climate, and how you drive.',
+    sections: [
+      {
+        heading: 'The 30/60/90 rule',
+        paragraphs: [
+          [`The manufacturer writes the schedule in the owner's manual. Shops often shorten that conversation to the 30/60/90 rule: a visit at 30,000 miles, another at 60,000, and another at 90,000. A sedan and a pickup from different makers can reach the same mile and still need different parts. The rule is only a reference. The familiar jobs stay recognizable when one line item moves.`],
+          ['Driving habits, climate, and the manufacturer recommendation all change the plan we write down. Computerized tracking stores what was already done, and you leave with a report of the work. Mileage plans like these have been part of the shop since 1974.'],
+        ],
+      },
+      {
+        heading: 'Filters and tire sidewalls before 30,000 miles',
+        paragraphs: [
+          ['A newer car still needs service before the odometer reaches 30,000. Two filters and the tires are the focus.'],
+        ],
+        items: [
+          ['Cabin air filter, so the HVAC system can keep moving air. A sour smell from the A/C, or airflow that has fallen off, is a reason to replace it'],
+          ['Engine air filter, the screen that stops grit before it reaches the cylinders. A new filter, or a cleaning when the maker allows it, keeps the engine from working harder for the same fuel'],
+          ['Tires measured for remaining tread, a wear pattern that favors one edge, and sidewalls with cracks or bulges. They are rotated at the same stop so the set lasts and the car stays planted'],
+        ],
+      },
+      {
+        heading: 'Battery years and the work before 60,000',
+        paragraphs: [
+          ['Once the car is approaching 60,000 miles, the list widens past filters.'],
+        ],
+        items: [
+          ['Battery. Most of them give 3–5 years. A slow crank or a battery light on the dash is the cue to put a new one in'],
+          ['Brake fluid. Once it is dirty, stopping suffers and the parts the fluid touches can corrode from the inside'],
+          ['Brake pads and rotors. Stop-and-go traffic and hilly roads use them up faster. We measure them and replace the pieces that are thin or out of true so the car can still stop'],
+          ['Coolant. Heat has to leave the engine through this fluid. As the additives fade, the system is flushed and filled again rather than topped off forever'],
+          ['Transmission fluid. A fresh fill is what keeps shifts from dragging. Low or worn-out fluid is a common path into a transmission job that costs far more than the service'],
+        ],
+      },
+      {
+        heading: 'Hoses, steering whine, plugs, and the belt before 90,000',
+        paragraphs: [
+          ['Nearing 90,000 miles, the car has enough age that wear items should be handled before they fail outright.'],
+        ],
+        items: [
+          ['Hoses. Age shows up as a split, a swollen spot, or a leak. The weak ones come off before they open up on the road'],
+          ['Power steering fluid. When the wheel gets heavy, or you hear a whine as you turn, the fluid may be low or dirty. Exchanging it brings the assist back'],
+          ['Spark plugs and the ignition system. The plugs fire the mix of fuel and air. Once they are worn the engine can stumble, burn more fuel, or die at a light'],
+          ['Timing belt, on engines that use one. Shop guidance is to change that belt at or before 90,000 miles, and the manufacturer interval is what we follow. A belt that snaps can take the engine with it'],
+        ],
+      },
+      {
+        heading: 'Computerized tracking',
+        paragraphs: [
+          [`Many problems stay hidden while the car still feels normal. Skipping a scheduled stop because nothing seems wrong is how those problems become expensive. The computerized record is how we know what your car has had and when you are due again. The owner's manual remains the other source. An oil change, a 30,000-mile visit, a 60,000-mile visit, or a 90,000-mile visit can all be booked from that record.`],
+        ],
+      },
     ],
-    includedLead: 'Early visits are filters, fluids, and inspections. Later visits add the parts the manual ties to higher mileage.',
-    items: [
-      'Time and mileage intervals from the manufacturer',
-      'Filters, fluids, and wear inspections',
-      'Spark plugs, coolant, transmission service, or a timing belt when that interval has arrived',
-      'A plan that skips recent work',
-    ],
-    explainTitle: 'Time and miles together',
-    explain: [
-      'Brake fluid, coolant, and some belts age by the year even when the odometer moves slowly. Oil and tires care more about miles and the kind of miles. A schedule that uses only one of those numbers misses the other.',
-      'We use your records so a filter that was replaced last month is not sold again. Ask what needs attention today and what you should plan for the next visit.',
-    ],
-    steps: [
-      ['Collect the dates', 'Mileage and the last service date are the inputs.'],
-      ['Sort due from upcoming', 'You should see both lists.'],
-      ['Do the approved work', 'Nothing on the upcoming list is done unless you ask for it.'],
-    ],
+    faqHeading: 'Questions about scheduled maintenance',
     faqs: [
-      ['How is this different from routine maintenance?', 'Routine care is the repeating inspection. Scheduled maintenance is the manufacturer’s timed list, including the larger items at higher mileage.'],
-      ['What if I missed an interval?', 'Tell us. We can do the missed item without also repeating everything around it.'],
-      ['Can you put this on a calendar?', 'We can tell you the next mileage and the time limit. The owner’s manual is the source of the interval.'],
+      {
+        question: 'Does every make share one 30/60/90 list?',
+        answer: [`No. The marks are a general guide at 30,000, 60,000, and 90,000 miles. Makers publish different intervals. Treat the rule as a reference, then follow the owner's manual for your make.`],
+      },
+      {
+        question: 'What do you service before 30,000 miles?',
+        answer: ['The cabin air filter, the engine air filter, and the tires. Tires are checked for tread depth, uneven wear, and sidewall cracks or bulges, and they are rotated.'],
+      },
+      {
+        question: 'What is due as the car nears 60,000 miles?',
+        answer: ['The battery, often at 3–5 years or when starting gets hard or the battery light comes on. Brake fluid, pads, and rotors. A coolant flush and refill. Transmission fluid, so shifts stay smooth.'],
+      },
+      {
+        question: 'What if nothing feels wrong yet?',
+        answer: ['A lot of wear stays quiet until the repair is large. The scheduled stop is how those items get handled early. Hoses, power steering fluid, spark plugs, and a timing belt on engines that have one are the work that shows up before 90,000 miles.'],
+      },
+      {
+        question: 'Where does the list for my car come from?',
+        answer: [`From the owner's manual, and from computerized tracking of the service history, which we use to remind you when a visit is due. Driving habits and climate change the plan.`],
+      },
     ],
-    related: ['factory-maintenance', 'oil-change', '30k'],
-  }),
+    related: ['factory-maintenance', '30k', '60k', '90k'],
+  },
 ];
