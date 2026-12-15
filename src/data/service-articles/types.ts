@@ -27,8 +27,9 @@ export type ServiceArticle = {
   imageCaption: string;
   /** Quotable summary shown under the H1. */
   summary: string;
-  factsHeading: string;
-  facts: { label: string; value: Inline[] }[];
+  /** Optional fact list under the intro. Omit it when the visit card already covers those facts. */
+  factsHeading?: string;
+  facts?: { label: string; value: Inline[] }[];
   sections: ServiceSection[];
   faqHeading: string;
   faqs: { question: string; answer: Inline[] }[];

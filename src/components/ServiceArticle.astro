@@ -44,17 +44,19 @@ const anchor = (heading: string) => heading.toLowerCase().replace(/[^a-z0-9]+/g,
 </EditorialHero>
 <section class="wrap detail-grid section-bottom">
   <article class="prose service-article">
-    <section class="fact-block" aria-labelledby="at-a-glance">
-      <h2 id="at-a-glance">{article.factsHeading}</h2>
-      <dl class="fact-list">
-        {article.facts.map(fact => (
-          <div>
-            <dt>{fact.label}</dt>
-            <dd><InlineText parts={fact.value} /></dd>
-          </div>
-        ))}
-      </dl>
-    </section>
+    {article.facts && article.facts.length > 0 && (
+      <section class="fact-block" aria-labelledby="at-a-glance">
+        <h2 id="at-a-glance">{article.factsHeading}</h2>
+        <dl class="fact-list">
+          {article.facts.map(fact => (
+            <div>
+              <dt>{fact.label}</dt>
+              <dd><InlineText parts={fact.value} /></dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    )}
     {article.sections.map(section => {
       const id = anchor(section.heading);
       return (

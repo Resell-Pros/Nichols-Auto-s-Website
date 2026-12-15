@@ -16,11 +16,6 @@ const brakeRepair: ServiceArticle = {
   imageAlt: 'Close-up of a ventilated brake rotor and caliper on a vehicle in a repair shop',
   imageCaption: 'Brake rotor and caliper',
   summary: "Nichols Auto Repair inspects and repairs brake systems for drivers in Wheat Ridge, Arvada, Edgewater, Golden, Lakewood, and Denver's west metro.",
-  factsHeading: 'Brake repair at a glance',
-  facts: [
-    { label: 'In Wheat Ridge since', value: ['1974'] },
-    { label: 'Walk-ins', value: ['Welcome. Call ahead for a same-day opening.'] },
-  ],
   sections: [
     {
       heading: 'Signs the brakes need attention',
