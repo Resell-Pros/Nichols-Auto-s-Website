@@ -5,12 +5,12 @@
   "compatibility_flags": ["global_fetch_strictly_public"],
   "preview_urls": true,
   "build": {
-    "command": "npm run build"
+    "command": "SITE_LIVE=true PUBLIC_BOOKING_ORIGIN=https://nicholsautorepair.net npm run build"
   },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/google-reviews"],
+    "run_worker_first": true,
     "not_found_handling": "404-page"
   },
   // Unused by `wrangler versions upload`. Kept so `wrangler preview` can still run.
