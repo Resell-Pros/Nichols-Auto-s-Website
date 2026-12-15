@@ -66,6 +66,7 @@ export const GET: APIRoute = async () => {
   lines.push(`- [About](${abs('/about/')})`);
   lines.push(`- [Reviews](${abs('/reviews/')})`);
   lines.push(`- [FAQs](${abs('/shop/faq/')})`);
+  lines.push(`- [Coupons and service specials](${abs('/shop/specials/')}): 10% off a qualifying repair over $300 (code 10%off, maximum discount $100), a free visual vehicle health check with any service (Health123), buy 2 get 1 free on eligible fluid services (Fluids123), and 15% off a qualifying brake package (Brakes123). Mention the code at check-in. Offers cannot be combined. Ask the shop whether a coupon is still current.`);
   lines.push(`- [Site map](${abs('/site-map/')})`);
   lines.push('');
   lines.push(`${detailed.size} service ${detailed.size === 1 ? 'page has' : 'pages have'} a full article. The rest are shorter summaries until they are expanded.`);

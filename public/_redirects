@@ -12,6 +12,10 @@
 /services.html /services/ 301
 /sitemap.html /site-map/ 301
 /specials.html /shop/specials/ 301
+/coupons /shop/specials/ 301
+/coupons/ /shop/specials/ 301
+/coupons.html /shop/specials/ 301
+/coupon.html /shop/specials/ 301
 /staff.html /shop/team/ 301
 /Wheat-Ridge-CO.html /service-areas/wheat-ridge/ 301
 /Arvada-CO.html /service-areas/arvada/ 301

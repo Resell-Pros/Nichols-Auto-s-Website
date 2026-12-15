@@ -1,0 +1,561 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { serviceAreaPath } from '../../data/service-areas';
+import { shop } from '../../data/site';
+
+const image = '/images/shop/specials-brakes.webp';
+const imageAlt = 'Hands working on a brake rotor and caliper during a brake repair';
+const pageUrl = new URL('/shop/specials/', shop.url).href;
+const imageUrl = new URL(image, shop.url).href;
+const shopId = `${shop.url}/#shop`;
+const title = 'Auto Repair Coupons & Specials in Wheat Ridge, CO';
+const description = 'Coupons at Nichols Auto Repair in Wheat Ridge: 10% off repairs over $300 (max $100), a free visual health check, buy 2 get 1 free fluid services, and 15% off brake packages.';
+const finePrint = 'Mention code at check-in. No cash value. Cannot be combined with any other offer.';
+
+const coupons = [
+  {
+    code: '10%off',
+    tone: 'navy',
+    icon: 'tools',
+    accent: '10% off',
+    rest: 'qualifying repairs',
+    detail: 'Any repair over $300',
+    pill: 'Maximum discount $100',
+    name: '10% off qualifying repairs',
+    href: '/services/',
+    link: 'Shop repairs',
+  },
+  {
+    code: 'Health123',
+    tone: 'cream',
+    icon: 'clipboard',
+    accent: 'Free',
+    rest: 'visual vehicle health check',
+    detail: 'With any service',
+    name: 'Free visual vehicle health check',
+    href: '/services/diagnostics/',
+    link: 'Diagnostics',
+  },
+  {
+    code: 'Fluids123',
+    tone: 'cream',
+    icon: 'fluid',
+    accent: 'Buy 2, get 1',
+    rest: 'free',
+    detail: 'Eligible fluid services',
+    name: 'Buy 2, get 1 free on eligible fluid services',
+    href: '/services/brake-fluid/',
+    link: 'Fluid services',
+  },
+  {
+    code: 'Brakes123',
+    tone: 'navy',
+    icon: 'rotor',
+    accent: '15% off',
+    rest: 'brake packages',
+    detail: 'Any qualifying brake package',
+    name: '15% off brake packages',
+    href: '/services/brake-repair/',
+    link: 'Brake repair',
+  },
+];
+
+const faqs = [
+  {
+    question: 'How do I use a coupon?',
+    answer: 'Choose an offer and mention its coupon code at check-in before work begins.',
+  },
+  {
+    question: 'Can I combine offers?',
+    answer: 'No. A coupon cannot be combined with any other offer.',
+  },
+  {
+    question: 'What counts as a qualifying repair or brake package?',
+    answer: 'The 10% coupon applies to a repair over $300, and the discount stops at $100. The brake coupon applies to a qualifying brake package. Buy 2, get 1 free applies to eligible fluid services. Ask at check-in if you are not sure a job qualifies.',
+  },
+  {
+    question: 'Do coupons expire?',
+    answer: 'Ask the shop for current details.',
+  },
+];
+
+const offerNodes = coupons.map(coupon => ({
+  '@type': 'Offer',
+  '@id': `${pageUrl}#${coupon.code}`,
+  name: coupon.name,
+  description: `${coupon.detail}. Coupon code ${coupon.code}. ${finePrint}`,
+  url: pageUrl,
+  seller: { '@id': shopId },
+}));
+
+const schemas = [{
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': ['WebPage', 'CollectionPage'],
+      '@id': `${pageUrl}#page`,
+      url: pageUrl,
+      name: `${title} | ${shop.name}`,
+      description,
+      about: { '@id': shopId },
+      mainEntity: { '@id': shopId },
+      primaryImageOfPage: imageUrl,
+      breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+      hasPart: offerNodes.map(offer => ({ '@id': offer['@id'] })),
+    },
+    ...offerNodes,
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${shop.url}/` },
+        { '@type': 'ListItem', position: 2, name: 'Service specials', item: pageUrl },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${pageUrl}#faq`,
+      mainEntity: faqs.map(faq => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+      })),
+    },
+  ],
+}];
+---
+<Base title={title} description={description} image={image} imageAlt={imageAlt} schemas={schemas}>
+  <section class="specials-hero">
+    <div class="specials-copy wrap">
+      <p class="eyebrow">Nichols Auto Repair · Wheat Ridge, CO</p>
+      <h1>Auto Repair Coupons &amp; Service Specials</h1>
+      <p class="specials-sub">Save on qualifying auto repair and maintenance at our Wheat Ridge shop.</p>
+      <p>Nichols Auto Repair has four coupons you can use at check-in: 10% off a qualifying repair over $300 (code 10%off, maximum discount $100), a free visual vehicle health check with any service (Health123), buy 2 get 1 free on eligible fluid services (Fluids123), and 15% off a qualifying brake package (Brakes123). Mention one code before work begins. Offers cannot be combined and have no cash value.</p>
+      <p class="specials-address"><Icon name="pin" /> <span>{shop.street} · {shop.city}</span></p>
+    </div>
+    <div class="specials-photo">
+      <img src={image} alt={imageAlt} width="1400" height="860" fetchpriority="high" decoding="async" />
+    </div>
+  </section>
+
+  <section class="wrap specials-grid" aria-label="Current coupons">
+    {coupons.map(coupon => (
+      <article class:list={['coupon', coupon.tone]}>
+        <div class="coupon-main">
+          <span class="coupon-icon" aria-hidden="true">
+            {coupon.icon === 'tools' && <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 30 8 38l-2-2 8-8M30 14l8-8 4 4-8 8"/><path d="M18 20a8 8 0 0 0 10 10l8-8a8 8 0 0 0-10-10l-2 2 6 6-4 4-6-6-2 2Z"/></svg>}
+            {coupon.icon === 'clipboard' && <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="10" width="24" height="30" rx="3"/><path d="M18 10h12v-2a4 4 0 0 0-8 0v2M18 22h12M18 28h12M18 34h8"/></svg>}
+            {coupon.icon === 'fluid' && <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8h8l2 6H18l2-6Z"/><path d="M16 14h16l2 6v16a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V20l2-6Z"/><path d="M20 28c1.5 2 2.2 3 4 3s2.5-1 4-3"/></svg>}
+            {coupon.icon === 'rotor' && <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="5"/><path d="M24 10v5M24 33v5M10 24h5M33 24h5"/></svg>}
+          </span>
+          <div class="coupon-copy">
+            <h2><span>{coupon.accent}</span> {coupon.rest}</h2>
+            <p class="coupon-detail">{coupon.detail}</p>
+            {coupon.pill && <p class="coupon-pill">{coupon.pill}</p>}
+          </div>
+        </div>
+        <div class="coupon-code">
+          <p>Coupon code</p>
+          <button type="button" class="chip" data-copy={coupon.code} aria-label={`Copy coupon code ${coupon.code}`}>
+            <span class="code">{coupon.code}</span>
+            <span class="copied" hidden>Copied</span>
+          </button>
+        </div>
+        <p class="fine">{finePrint}</p>
+        <a class="coupon-link" href={coupon.href}>{coupon.link} <Icon /></a>
+      </article>
+    ))}
+  </section>
+  <p class="visually-hidden" id="coupon-live" aria-live="polite"></p>
+
+  <section class="redeem-band">
+    <div class="wrap redeem-inner">
+      <h2 class="redeem-label"><svg class="ticket" viewBox="0 0 32 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h24v4a3 3 0 0 0 0 4v4H4v-4a3 3 0 0 0 0-4V6Z"/></svg> How to redeem</h2>
+      <p>Choose an offer and mention its coupon code at check-in before work begins.</p>
+      <div class="redeem-actions">
+        <a class="redeem-book" href="/appointments/">Book Appointment</a>
+        <a class="redeem-call" href={shop.phoneHref}><Icon name="phone" /> Call {shop.phone}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap specials-more" aria-labelledby="specials-faq">
+    <h2 id="specials-faq">Questions about these coupons</h2>
+    <div class="specials-faq">
+      {faqs.map(faq => (
+        <article>
+          <h3>{faq.question}</h3>
+          <p>{faq.answer}</p>
+        </article>
+      ))}
+    </div>
+    <p class="specials-links">Related work: <a href="/services/brake-repair/">brake repair</a>, <a href="/services/brake-fluid/">brake fluid</a>, <a href="/services/power-steering-fluid/">power steering fluid</a>, <a href="/services/oil-change/">oil changes</a>, and <a href="/services/computer-diagnostics/">computer diagnostics</a>.</p>
+  </section>
+
+  <p class="specials-towns">Nichols Auto Repair · Wheat Ridge, CO · Serving <a href={serviceAreaPath('wheat-ridge')}>Wheat Ridge</a>, <a href={serviceAreaPath('arvada')}>Arvada</a>, <a href={serviceAreaPath('lakewood')}>Lakewood</a>, <a href={serviceAreaPath('golden')}>Golden</a> &amp; <a href={serviceAreaPath('edgewater')}>Edgewater</a></p>
+</Base>
+
+<script>
+  const live = document.querySelector<HTMLElement>('#coupon-live');
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+    button.addEventListener('click', async () => {
+      const code = button.dataset.copy ?? '';
+      try {
+        await navigator.clipboard.writeText(code);
+      } catch {
+        const field = document.createElement('textarea');
+        field.value = code;
+        field.setAttribute('aria-hidden', 'true');
+        document.body.append(field);
+        field.select();
+        document.execCommand('copy');
+        field.remove();
+      }
+      const copied = button.querySelector<HTMLElement>('.copied');
+      const codeText = button.querySelector<HTMLElement>('.code');
+      if (copied) copied.hidden = false;
+      if (codeText) codeText.hidden = true;
+      if (live) live.textContent = `Copied ${code}`;
+      window.setTimeout(() => {
+        if (copied) copied.hidden = true;
+        if (codeText) codeText.hidden = false;
+      }, 1600);
+    });
+  }
+</script>
+
+<style>
+  .specials-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+    align-items: stretch;
+    background: #f6f0e4;
+    overflow: hidden;
+  }
+
+  .specials-copy {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 42px 28px 42px max(24px, calc((100% - 1120px) / 2));
+  }
+
+  .specials-copy .eyebrow {
+    margin-bottom: 12px;
+    color: #6d624e;
+    text-transform: uppercase;
+  }
+
+  .specials-hero h1 {
+    max-width: 14ch;
+    margin-bottom: 12px;
+    font-size: clamp(42px, 4.6vw, 64px);
+  }
+
+  .specials-sub {
+    margin-bottom: 12px;
+    color: var(--ink);
+    font-size: 18px;
+    font-weight: 650;
+  }
+
+  .specials-address {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 16px 0 0;
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .specials-photo {
+    position: relative;
+    min-height: 320px;
+  }
+
+  .specials-photo::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    left: -48px;
+    top: -12%;
+    width: 110px;
+    height: 124%;
+    border-radius: 50%;
+    background: #f6f0e4;
+    box-shadow: 10px 0 0 #c6a15a;
+  }
+
+  .specials-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 62% center;
+  }
+
+  .specials-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    padding-block: 28px 12px;
+  }
+
+  .coupon {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr) auto;
+    column-gap: 14px;
+    row-gap: 12px;
+    align-items: start;
+    min-width: 0;
+    padding: 22px 22px 16px;
+    border: 2px dashed #c6a15a;
+    border-radius: 18px;
+  }
+
+  .coupon.navy {
+    background: #182351;
+    color: #f7f1e4;
+  }
+
+  .coupon.cream {
+    background: #fbf7ef;
+    color: #182351;
+  }
+
+  .coupon-main { display: contents; }
+
+  .coupon-copy { grid-column: 2; grid-row: 1; min-width: 0; padding-right: 8px; }
+
+  .coupon-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+  }
+
+  .coupon-icon svg {
+    width: 42px;
+    height: 42px;
+  }
+
+  .coupon.navy .coupon-icon { color: #f1cd52; }
+  .coupon.cream .coupon-icon { color: #182351; }
+
+  .coupon h2 {
+    margin: 0;
+    font-size: clamp(26px, 2.4vw, 34px);
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+
+  .coupon.navy h2 { color: #f7f1e4; }
+  .coupon.cream h2 { color: #182351; }
+  .coupon.navy h2 span { color: #f1cd52; }
+  .coupon.cream h2 span { color: #8a6424; }
+
+  .coupon-detail {
+    margin: 8px 0 0;
+    font-size: 16px;
+  }
+
+  .coupon.navy .coupon-detail { color: #f7f1e4; }
+  .coupon.cream .coupon-detail { color: #182351; }
+
+  .coupon-pill {
+    display: inline-block;
+    margin: 10px 0 0;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: #f1cd52;
+    color: #182351;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+
+  .coupon-code {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    grid-column: 3;
+    grid-row: 1;
+    margin: 0;
+  }
+
+  .coupon-code p {
+    margin: 0;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 118px;
+    min-height: 48px;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 10px;
+    font: 800 18px/1 Arial, sans-serif;
+    cursor: pointer;
+  }
+
+  .code { user-select: text; }
+  .coupon.navy .chip { background: #f4efe4; color: #182351; }
+  .coupon.cream .chip { background: #182351; color: #f7f1e4; }
+
+  .fine,
+  .coupon-link { grid-column: 1 / -1; }
+
+  .fine {
+    margin: 0;
+    padding-top: 10px;
+    border-top: 1px solid #c6a15a55;
+    font-size: 13px;
+    font-style: italic;
+  }
+
+  .coupon.navy .fine { color: #e6dcc8; }
+  .coupon.cream .fine { color: #4e5968; }
+
+  .coupon-link {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .coupon.navy .coupon-link { color: #f1cd52; }
+  .coupon.cream .coupon-link { color: #182351; }
+
+  .redeem-band {
+    margin-top: 8px;
+    background: #182351;
+    color: #f7f1e4;
+  }
+
+  .redeem-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 22px;
+    padding-block: 16px;
+  }
+
+  .redeem-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    color: #f7f1e4;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+
+  .ticket {
+    width: 28px;
+    height: 20px;
+    color: #f1cd52;
+  }
+
+  .redeem-inner > p:not(.redeem-label) {
+    flex: 1 1 240px;
+    margin: 0;
+    color: #f7f1e4;
+  }
+
+  .redeem-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .redeem-book,
+  .redeem-call {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-weight: 800;
+  }
+
+  .redeem-book { background: #f1cd52; color: #182351; }
+  .redeem-call { border: 2px solid #f7f1e4; color: #f7f1e4; }
+
+  .specials-more { padding-block: 36px 12px; max-width: 800px; }
+  .specials-more h2 { font-size: clamp(32px, 4vw, 44px); margin-bottom: 8px; }
+  .specials-faq article { padding: 14px 0; border-top: 1px solid var(--line); }
+  .specials-faq h3 { margin-bottom: 6px; font-size: 22px; }
+  .specials-links a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+  .specials-towns {
+    margin: 0;
+    padding: 18px 20px 28px;
+    color: #6d624e;
+    font-style: italic;
+    text-align: center;
+  }
+
+  .specials-towns a {
+    color: var(--ink);
+    font-style: normal;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (max-width: 980px) {
+    .specials-hero { grid-template-columns: 1fr; }
+    .specials-copy { padding: 28px 24px 12px; }
+    .specials-photo { min-height: 240px; }
+    .specials-photo::before { display: none; }
+    .specials-photo img { height: 280px; border-radius: 18px; }
+    .specials-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 720px) {
+    .coupon { grid-template-columns: 48px minmax(0, 1fr); }
+    .coupon-code { grid-column: 1 / -1; grid-row: 2; align-items: flex-start; }
+    .coupon-copy { grid-column: 2; padding-right: 0; }
+    .redeem-actions, .redeem-book, .redeem-call { width: 100%; }
+  }
+
+  @media print {
+    :global(.site-header),
+    :global(footer),
+    :global(.closing),
+    :global(.skip-link) { display: none !important; }
+    :global(body) { background: #fff !important; }
+    .specials-photo { display: none; }
+    .specials-hero { display: block; }
+    .coupon { break-inside: avoid; background: #fff !important; color: #111 !important; }
+    .coupon h2, .coupon h2 span, .coupon-detail, .fine, .coupon-link { color: #111 !important; }
+    .chip { border: 1px solid #111; background: #fff !important; color: #111 !important; }
+    .redeem-band { background: #fff !important; color: #111 !important; }
+    .redeem-inner > p, .redeem-label { color: #111 !important; }
+    .redeem-book, .redeem-call { color: #111 !important; border: 1px solid #111; background: #fff !important; }
+  }
+</style>
