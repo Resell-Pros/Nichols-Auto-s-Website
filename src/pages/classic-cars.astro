@@ -8,10 +8,13 @@ const description = 'Looking for classic car repair in Wheat Ridge, CO? Discuss 
 const pageUrl = new URL('/classic-cars/', shop.url).href;
 const shopId = `${shop.url}/#shop`;
 
-const heroImage = '/images/classic/technician-clipboard.webp';
-const heroAlt = 'James of Nichols Auto Repair holding a clipboard beside a vehicle in the Wheat Ridge shop. The vehicle in this photo is not a classic car.';
-const bayImage = '/images/classic/engine-bay.webp';
-const bayAlt = 'Open engine bay of a vehicle inside the Nichols Auto Repair shop in Wheat Ridge. This photo does not show a classic car.';
+const heroImage = '/images/classic/classic-chevy.webp';
+const heroAlt = 'Red classic Chevrolet pickup in the Nichols Auto Repair shop in Wheat Ridge';
+const mustangImage = '/images/classic/classic-mustang.webp';
+const mustangAlt = 'Dark blue classic Ford Mustang fastback in the shop';
+const fordImage = '/images/classic/classic-ford.webp';
+const fordAlt = 'Green classic lifted Ford pickup in the service bay';
+const heroUrl = new URL(heroImage, shop.url).href;
 
 const intro = "Your classic may be the car you grew up with, a project you finally brought home, or the one you plan to keep for years. Nichols Auto Repair in Wheat Ridge provides thoughtful mechanical service for classic vehicles, including carburetor adjustments and repair planning. Older systems, previous repairs or modifications, and parts availability can affect the work a vehicle needs. Tell us about your car and your goals, and we'll discuss what fits our shop's current capabilities before scheduling.";
 
@@ -102,6 +105,7 @@ const schemas = [
         url: pageUrl,
         name: `${title} | ${shop.name}`,
         description,
+        image: heroUrl,
         about: { '@id': `${pageUrl}#service` },
         mainEntity: { '@id': `${pageUrl}#service` },
         primaryImageOfPage: { '@id': `${pageUrl}#hero-photo` },
@@ -120,20 +124,11 @@ const schemas = [
       {
         '@type': 'ImageObject',
         '@id': `${pageUrl}#hero-photo`,
-        url: new URL(heroImage, shop.url).href,
-        contentUrl: new URL(heroImage, shop.url).href,
+        url: heroUrl,
+        contentUrl: heroUrl,
         caption: heroAlt,
-        width: 700,
-        height: 840,
-      },
-      {
-        '@type': 'ImageObject',
-        '@id': `${pageUrl}#bay-photo`,
-        url: new URL(bayImage, shop.url).href,
-        contentUrl: new URL(bayImage, shop.url).href,
-        caption: bayAlt,
-        width: 900,
-        height: 950,
+        width: 1448,
+        height: 1086,
       },
       {
         '@type': 'BreadcrumbList',
@@ -171,7 +166,7 @@ const schemas = [
         </div>
       </div>
       <div class="classic-frame">
-        <img src={heroImage} alt={heroAlt} width="700" height="840" fetchpriority="high" decoding="async" />
+        <img src={heroImage} alt={heroAlt} width="1448" height="1086" fetchpriority="high" decoding="async" />
       </div>
     </div>
   </section>
@@ -200,7 +195,7 @@ const schemas = [
 
   <section class="classic-approach wrap">
     <div class="classic-frame">
-      <img src={bayImage} alt={bayAlt} width="900" height="950" decoding="async" />
+      <img src={mustangImage} alt={mustangAlt} width="1448" height="1086" loading="lazy" decoding="async" />
     </div>
     <div>
       <h2 class="classic-heading">How we approach a classic</h2>
@@ -218,6 +213,9 @@ const schemas = [
   <section class="classic-before wrap">
     <div>
       <h2 class="classic-heading">Before you call or visit</h2>
+      <div class="classic-frame">
+        <img src={fordImage} alt={fordAlt} width="1448" height="1086" loading="lazy" decoding="async" />
+      </div>
       <div class="classic-note">
         <p class="eyebrow">Helpful note</p>
         <p>{note}</p>
@@ -356,14 +354,13 @@ const schemas = [
   .classic-frame img {
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 1448 / 1086;
     object-fit: cover;
-    object-position: center 18%;
+    object-position: center;
   }
 
-  .classic-approach .classic-frame img {
-    aspect-ratio: 1 / 1;
-    object-position: center;
+  .classic-before .classic-frame {
+    margin-bottom: 22px;
   }
 
   .classic-mark {
@@ -620,12 +617,6 @@ const schemas = [
 
     .classic-hero h1 {
       max-width: none;
-    }
-
-    .classic-frame img,
-    .classic-approach .classic-frame img {
-      aspect-ratio: 16 / 10;
-      max-height: 460px;
     }
 
     .classic-services,
