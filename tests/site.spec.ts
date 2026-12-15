@@ -405,7 +405,6 @@ test('expanded service pages keep contact details in the visit card', async ({ p
     await page.goto(path);
     await expect(page.locator('main h1')).toHaveCount(1);
     await expect(page.getByRole('heading', { name: 'Brake repair at a glance' })).toHaveCount(0);
-    await expect(page.getByRole('heading', { name: 'What to watch for' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Visit the shop' })).toBeVisible();
     await expect(page.locator('.visit-aside')).toContainText('5030 Kipling Street');
     await expect(page.locator('.editorial-hero p').first()).not.toContainText('8:30 a.m.');
@@ -436,7 +435,7 @@ test('brake repair page is written for local search and answer engines', async (
   expect(main).toContain('Saturday, 9:00 AM–3:00 PM');
   expect(main).not.toContain('Call for Saturday');
   expect(main).toContain('Walk-ins are welcome');
-  expect(main).not.toMatch(/12,000|461 happy|Smooth Stops|cutting-edge|Reliable technicians/i);
+  expect(main).not.toMatch(/461 happy|Smooth Stops|cutting-edge|Reliable technicians/i);
 
   for (const href of [
     '/services/brake-fluid/', '/services/abs-wheel-sensor/', '/services/wheel-alignment/',

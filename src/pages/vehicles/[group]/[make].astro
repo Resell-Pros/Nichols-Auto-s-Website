@@ -3,7 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import Icon from '../../../components/Icon.astro';
 import { loadShopSchedule } from '../../../data/hours';
 import { vehiclePageSchemas } from '../../../data/service-articles/schema';
-import { serviceAreas, serviceAreaPath } from '../../../data/service-areas';
+import { serviceAreaPath, serviceAreas } from '../../../data/service-areas';
 import { serviceDetailPath, serviceDetails } from '../../../data/service-details';
 import { shop } from '../../../data/site';
 import { vehicleArticleFor } from '../../../data/vehicle-articles';
@@ -23,6 +23,11 @@ const linkedServices = article.services.map(slug => {
   const service = serviceDetails.find(item => item.slug === slug);
   if (!service) throw new Error(`Unknown service ${slug} on ${make.slug}`);
   return service;
+});
+const towns = article.towns.map(slug => {
+  const area = serviceAreas.find(item => item.slug === slug);
+  if (!area) throw new Error(`Unknown town ${slug} on ${make.slug}`);
+  return area;
 });
 ---
 <Base
@@ -60,37 +65,34 @@ const linkedServices = article.services.map(slug => {
   </section>
   <section class="wrap detail-grid section-bottom">
     <article class="prose service-article">
+      {article.sections.map(section => (
+        <section>
+          <h2>{section.heading}</h2>
+          {section.paragraphs?.map(paragraph => <p>{paragraph}</p>)}
+          {section.items && (
+            <ul class="check-list article-list">
+              {section.items.map(item => <li><Icon name="check" /><span>{item}</span></li>)}
+            </ul>
+          )}
+          {section.models?.map(model => (
+            <div class="model-block">
+              <h3>{model.name}</h3>
+              <p>{model.text}</p>
+            </div>
+          ))}
+        </section>
+      ))}
       <section>
-        <h2>What we see on a {make.name}</h2>
-        <p>{make.intro}</p>
-        <p>{article.note}</p>
-        <ul class="check-list article-list">
-          {article.concerns.map(item => <li><Icon name="check" /><span>{item}</span></li>)}
-        </ul>
-      </section>
-      <section>
-        <h2>{make.heading}</h2>
-        <p>{make.advice}</p>
-      </section>
-      <section>
-        <h2>How a visit usually goes</h2>
-        <ol class="steps">
-          <li><div><h3>Tell us the vehicle</h3><p>Year, model, mileage, and what changed. A photo of a warning, taken while parked, helps.</p></div></li>
-          <li><div><h3>We inspect that complaint</h3><p>The test follows the {make.name} in front of us and the way you use it. We do not sell a package from the badge alone.</p></div></li>
-          <li><div><h3>You decide</h3><p>We explain what is due and what can wait. Work starts after you approve it.</p></div></li>
-        </ol>
-      </section>
-      <section>
-        <h2>Services that often come up</h2>
+        <h2>{article.serviceHeading}</h2>
         <ul class="check-list article-list">
           {linkedServices.map(service => <li><Icon name="check" /><a href={serviceDetailPath(service.slug)}>{service.title}</a></li>)}
         </ul>
       </section>
       <section>
-        <h2>Nearby towns</h2>
-        <p>Drivers bring {make.name} vehicles from Wheat Ridge and from nearby towns. Route notes are on the town pages.</p>
+        <h2>{article.townHeading}</h2>
+        <p>{article.townNote}</p>
         <ul class="town-list">
-          {serviceAreas.map(area => <li><a href={serviceAreaPath(area.slug)}>{area.name}, CO</a></li>)}
+          {towns.map(area => <li><a href={serviceAreaPath(area.slug)}>{area.name}, CO</a></li>)}
         </ul>
       </section>
       <section class="faq-block" aria-labelledby="vehicle-faq">
@@ -127,11 +129,8 @@ const linkedServices = article.services.map(slug => {
   .article-list { margin: 0 0 1.2em; }
   .article-list li { align-items: flex-start; }
   .service-article a { text-decoration: underline; text-underline-offset: 3px; }
-  .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
-  .steps li { counter-increment: step; display: grid; grid-template-columns: 2.4rem 1fr; gap: 8px 12px; margin-bottom: 16px; }
-  .steps li::before { content: counter(step, decimal-leading-zero); font-family: LocalSerif, Georgia, serif; font-size: 20px; color: var(--ink); }
-  .steps li > div { min-width: 0; }
-  .service-article .steps h3 { margin: 0 0 6px; font-size: 20px; }
+  .model-block { margin: 0 0 1.1rem; }
+  .service-article .model-block h3 { margin: 0 0 6px; font-size: clamp(20px, 2vw, 26px); }
   .town-list { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 0; padding: 0; list-style: none; }
   .faq-item { padding: 18px 0; border-top: 1px solid var(--line); }
   .service-article .faq-item h3 { margin: 0 0 8px; font-size: clamp(20px, 2vw, 26px); }
