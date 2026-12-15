@@ -1,0 +1,280 @@
+---
+import EditorialHero from './EditorialHero.astro';
+import Icon from './Icon.astro';
+import InlineText from './InlineText.astro';
+import ServiceDetailLinks from './ServiceDetailLinks.astro';
+import { serviceAreaPath, serviceAreas } from '../data/service-areas';
+import type { ServiceArticle } from '../data/service-articles';
+import { serviceDetailPath, type ServiceDetail } from '../data/service-details';
+import { publishedHours, shop } from '../data/site';
+
+interface Props {
+  article: ServiceArticle;
+  detail: ServiceDetail;
+}
+
+const { article, detail } = Astro.props;
+const hours = `${publishedHours.weekdayLabel} ${publishedHours.saturdayLabel}`;
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/services/', label: 'Services' },
+  { href: serviceDetailPath(detail.category), label: detail.menuGroup },
+  { label: detail.title },
+];
+const areas = (article.areas ?? []).map(slug => {
+  const area = serviceAreas.find(item => item.slug === slug);
+  if (!area) throw new Error(`Unknown service area "${slug}" on ${article.slug}`);
+  return area;
+});
+const anchor = (heading: string) => heading.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+---
+<EditorialHero
+  title={article.headline}
+  intro={article.summary}
+  image={`/images/services/${article.slug}.webp`}
+  imageAlt={article.imageAlt}
+  caption={article.imageCaption}
+  crumbs={crumbs}
+  eyebrow="NICHOLS AUTO REPAIR · WHEAT RIDGE, CO"
+>
+  <div class="article-actions">
+    <a class="button" href="/appointments/">Book an appointment <Icon /></a>
+    <a class="text-link" href={shop.phoneHref}>{shop.phone} <Icon name="phone" /></a>
+  </div>
+</EditorialHero>
+<section class="wrap detail-grid section-bottom">
+  <article class="prose service-article">
+    <section class="fact-block" aria-labelledby="at-a-glance">
+      <h2 id="at-a-glance">{article.factsHeading}</h2>
+      <dl class="fact-list">
+        {article.facts.map(fact => (
+          <div>
+            <dt>{fact.label}</dt>
+            <dd><InlineText parts={fact.value} /></dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+    {article.sections.map(section => {
+      const id = anchor(section.heading);
+      return (
+        <section class="article-block" aria-labelledby={id}>
+          <h2 id={id}>{section.heading}</h2>
+          {section.paragraphs?.map(paragraph => <p><InlineText parts={paragraph} /></p>)}
+          {section.items && (
+            <ul class="check-list article-list">
+              {section.items.map(item => <li><Icon name="check" /><span><InlineText parts={item} /></span></li>)}
+            </ul>
+          )}
+          {section.steps && (
+            <ol class="steps">
+              {section.steps.map(step => (
+                <li>
+                  <div>
+                    <h3>{step.title}</h3>
+                    <p><InlineText parts={step.text} /></p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          )}
+          {section.subsections?.map(subsection => {
+            const subId = anchor(subsection.heading);
+            return (
+              <section aria-labelledby={subId}>
+                <h3 id={subId}>{subsection.heading}</h3>
+                {subsection.paragraphs.map(paragraph => <p><InlineText parts={paragraph} /></p>)}
+              </section>
+            );
+          })}
+        </section>
+      );
+    })}
+    {areas.length > 0 && (
+      <section class="article-block" aria-labelledby="service-towns">
+        <h2 id="service-towns">{article.areaHeading ?? 'Towns we serve'}</h2>
+        <ul class="town-list">
+          {areas.map(area => <li><a href={serviceAreaPath(area.slug)}>{area.name}, CO</a></li>)}
+        </ul>
+      </section>
+    )}
+    <section class="faq-block" aria-labelledby="service-faq">
+      <h2 id="service-faq">{article.faqHeading}</h2>
+      {article.faqs.map(faq => {
+        const id = anchor(faq.question);
+        return (
+          <article class="faq-item" aria-labelledby={id}>
+            <h3 id={id}>{faq.question}</h3>
+            <p><InlineText parts={faq.answer} /></p>
+          </article>
+        );
+      })}
+    </section>
+    <div class="note-panel">
+      <h2>Plan your visit</h2>
+      <p>{article.closing ?? `Walk-ins are welcome. ${hours} Call ${shop.phone} or send a note about the vehicle.`}</p>
+      <a class="text-link" href="/appointments/">Book an appointment <Icon /></a>
+      <a class="text-link" href="/contact/">Contact the shop <Icon /></a>
+    </div>
+  </article>
+  <aside class="service-aside visit-aside">
+    <Icon name="brakes" />
+    <h3>Visit the shop</h3>
+    <p><a href={shop.maps} target="_blank" rel="noopener noreferrer">{shop.street}<br />{shop.city}</a></p>
+    <p>{hours}</p>
+    <p>Serving Wheat Ridge since 1974. Walk-ins are welcome.</p>
+    <a class="text-link" href={shop.phoneHref}>{shop.phone} <Icon name="phone" /></a>
+    <a class="text-link" href={`mailto:${shop.email}`}>{shop.email} <Icon /></a>
+    <a class="text-link" href="/appointments/">Book an appointment <Icon /></a>
+    <a class="text-link" href="/contact/">Ask a question <Icon /></a>
+  </aside>
+  <div class="service-related">
+    <h2>Related services</h2>
+    <ServiceDetailLinks slugs={article.related} />
+  </div>
+</section>
+
+<style>
+  .article-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 22px;
+    margin-top: 6px;
+  }
+
+  .fact-block + .article-block,
+  .article-block + .article-block,
+  .article-block + .faq-block,
+  .faq-block + .note-panel {
+    margin-top: 2.4rem;
+  }
+
+  .fact-list {
+    margin: 0;
+  }
+
+  .fact-list div {
+    display: grid;
+    grid-template-columns: minmax(8.5rem, 34%) 1fr;
+    gap: 6px 16px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .fact-list dt {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .fact-list dd {
+    margin: 0;
+  }
+
+  .article-list {
+    margin: 0 0 1.2em;
+  }
+
+  .article-list li {
+    align-items: flex-start;
+  }
+
+  .service-article :global(a) {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .steps {
+    list-style: none;
+    margin: 0 0 1.2em;
+    padding: 0;
+    counter-reset: step;
+  }
+
+  .steps li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 2.4rem 1fr;
+    gap: 8px 12px;
+    margin-bottom: 16px;
+  }
+
+  .steps li::before {
+    content: counter(step, decimal-leading-zero);
+    font-family: LocalSerif, Georgia, serif;
+    font-size: 20px;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  .steps li > div {
+    min-width: 0;
+  }
+
+  .service-article .steps h3 {
+    margin: 0 0 6px;
+    font-size: 20px;
+  }
+
+  .town-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .faq-item {
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .service-article .faq-item h3 {
+    margin: 0 0 8px;
+    font-size: clamp(20px, 2vw, 26px);
+    line-height: 1.25;
+  }
+
+  .note-panel .text-link + .text-link {
+    margin-left: 22px;
+  }
+
+  .visit-aside h3 {
+    font-size: 26px;
+    margin-bottom: 16px;
+  }
+
+  .service-aside.visit-aside p {
+    font-size: 15px;
+  }
+
+  .visit-aside .text-link {
+    margin-right: 16px;
+    overflow-wrap: anywhere;
+  }
+
+  .service-related {
+    grid-column: 1 / -1;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+  }
+
+  .service-related h2 {
+    font-size: clamp(30px, 4vw, 42px);
+    margin-bottom: 8px;
+  }
+
+  @media (max-width: 520px) {
+    .fact-list div {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+
+    .note-panel .text-link + .text-link {
+      margin-left: 0;
+    }
+  }
+</style>

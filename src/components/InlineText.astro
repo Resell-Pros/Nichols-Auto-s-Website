@@ -1,0 +1,13 @@
+---
+import type { Inline } from '../data/service-articles/types';
+
+interface Props { parts: Inline[] }
+const { parts } = Astro.props;
+---
+{
+  parts.map(part => typeof part === 'string'
+    ? part
+    : part.href.startsWith('http')
+      ? <a href={part.href} target="_blank" rel="noopener noreferrer">{part.label}</a>
+      : <a href={part.href}>{part.label}</a>)
+}

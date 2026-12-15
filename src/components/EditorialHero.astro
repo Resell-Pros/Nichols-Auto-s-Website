@@ -1,16 +1,31 @@
 ---
+interface Crumb { href?: string; label: string }
 interface Props {
   title: string;
   intro: string;
   image: string;
+  imageAlt?: string;
+  caption?: string;
   parent?: { href: string; label: string };
+  crumbs?: Crumb[];
   eyebrow?: string;
 }
 
-const { title, intro, image, parent, eyebrow } = Astro.props;
+const { title, intro, image, imageAlt = '', caption = 'Illustrative image', parent, crumbs, eyebrow } = Astro.props;
 ---
 <section class="page-intro wrap">
-  {parent && <a class="breadcrumb" href={parent.href}>← {parent.label}</a>}
+  {crumbs ? (
+    <nav class="vehicle-breadcrumbs" aria-label="Breadcrumb">
+      {crumbs.map((crumb, index) => (
+        <>
+          {index > 0 && <span aria-hidden="true">/</span>}
+          {crumb.href
+            ? <a href={crumb.href}>{crumb.label}</a>
+            : <span aria-current="page">{crumb.label}</span>}
+        </>
+      ))}
+    </nav>
+  ) : parent && <a class="breadcrumb" href={parent.href}>← {parent.label}</a>}
   <div class="vehicle-hero editorial-hero">
     <div>
       {eyebrow && <span class="eyebrow">{eyebrow}</span>}
@@ -19,8 +34,8 @@ const { title, intro, image, parent, eyebrow } = Astro.props;
       <slot />
     </div>
     <figure>
-      <img src={image} alt="" width="512" height="384" fetchpriority="high" />
-      <figcaption>Illustrative image</figcaption>
+      <img src={image} alt={imageAlt} width="512" height="384" fetchpriority="high" />
+      <figcaption>{caption}</figcaption>
     </figure>
   </div>
 </section>

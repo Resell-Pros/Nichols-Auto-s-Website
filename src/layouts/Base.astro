@@ -4,16 +4,37 @@ import Icon from '../components/Icon.astro';
 import VehicleMenu from '../components/VehicleMenu.astro';
 import ServicesMenu from '../components/ServicesMenu.astro';
 import ShopMenu from '../components/ShopMenu.astro';
-import {shop} from '../data/site';
+import {publishedHours, shop} from '../data/site';
 import {serviceAreas, serviceAreaPath} from '../data/service-areas';
 import {shopPagePath} from '../data/shop-pages';
-interface Props {title:string; description:string;}
-const {title,description}=Astro.props;
+interface Props {title:string; description:string; image?:string; imageAlt?:string; schemas?:unknown[];}
+const {title,description,image,imageAlt,schemas}=Astro.props;
 const path=Astro.url.pathname;
+const origin=shop.url;
+const canonical=new URL(path, origin);
 const live=import.meta.env.SITE_LIVE==='true';
 const published=live||import.meta.env.PUBLIC_SITE_PRODUCTION==='true';
 const nav=[['Classic cars','/classic-cars/'],['Repair stories','/repair-stories/']];
-const schema={'@context':'https://schema.org','@type':'AutoRepair',name:shop.name,url:'https://nicholsautorepair.net',telephone:shop.phone,address:{'@type':'PostalAddress',streetAddress:shop.street,addressLocality:'Wheat Ridge',addressRegion:'CO',postalCode:'80033',addressCountry:'US'},foundingDate:'1974'};
+const schema={
+  '@context':'https://schema.org',
+  '@type':'AutoRepair',
+  '@id':`${origin}/#shop`,
+  name:shop.name,
+  url:origin,
+  telephone:shop.phone,
+  email:shop.email,
+  image:`${origin}/images/logo.png`,
+  hasMap:shop.maps,
+  address:{'@type':'PostalAddress',streetAddress:shop.street,addressLocality:'Wheat Ridge',addressRegion:'CO',postalCode:'80033',addressCountry:'US'},
+  foundingDate:'1974',
+  openingHoursSpecification:[{
+    '@type':'OpeningHoursSpecification',
+    dayOfWeek:publishedHours.dayOfWeek,
+    opens:publishedHours.opens,
+    closes:publishedHours.closes,
+  }],
+  areaServed:serviceAreas.map(area => ({'@type':'City', name:area.name})),
+};
 ---
 <!doctype html>
 <html lang="en">
@@ -21,10 +42,18 @@ const schema={'@context':'https://schema.org','@type':'AutoRepair',name:shop.nam
  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
  <title>{title} | Nichols Auto Repair</title><meta name="description" content={description}/>
  <meta name="theme-color" content="#20382e"/><meta name="robots" content={live?'index, follow':'noindex, nofollow'}/>
- <link rel="canonical" href={new URL(path,'https://nicholsautorepair.net')}/>
+ <link rel="canonical" href={canonical}/>
  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
- <meta property="og:title" content={`${title} | Nichols Auto Repair`}/><meta property="og:description" content={description}/><meta property="og:type" content="website"/><meta property="og:url" content={new URL(path,'https://nicholsautorepair.net')}/>
+ <meta property="og:title" content={`${title} | Nichols Auto Repair`}/>
+ <meta property="og:description" content={description}/>
+ <meta property="og:type" content="website"/>
+ <meta property="og:url" content={canonical}/>
+ <meta property="og:site_name" content={shop.name}/>
+ <meta property="og:locale" content="en_US"/>
+ {image && <meta property="og:image" content={new URL(image, origin)}/>}
+ {image && imageAlt && <meta property="og:image:alt" content={imageAlt}/>}
  <script type="application/ld+json" set:html={JSON.stringify(schema)}/>
+ {schemas?.map(item => <script type="application/ld+json" set:html={JSON.stringify(item)}/>)}
 </head>
 <body>
  <a class="skip-link" href="#main">Skip to content</a>
