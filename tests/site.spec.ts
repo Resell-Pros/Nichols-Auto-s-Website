@@ -150,8 +150,12 @@ test('vehicle submenu works on a small screen', async ({page}) => {
  await page.getByRole('button',{name:'Menu'}).click();
  await page.locator('.vehicle-menu summary').click();
  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
- await expect(page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Apply for financing'})).toHaveAttribute('href', 'https://apply.snapfinance.com?paramId=itTlPR8G48ZW%2BVlvsQTudWWnzGvZoPaMUjG%2FkQRDOROvs%2BvgA9DlM3YSf7%2F3L0d6');
- await expect(page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Apply for financing'})).toHaveAttribute('target', '_blank');
+ await expect(page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Financing Options'})).toHaveAttribute('href', 'https://apply.snapfinance.com?paramId=itTlPR8G48ZW%2BVlvsQTudWWnzGvZoPaMUjG%2FkQRDOROvs%2BvgA9DlM3YSf7%2F3L0d6');
+ await expect(page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Financing Options'})).toHaveAttribute('target', '_blank');
+ const reviewBadge = page.locator('.review-badge');
+ await expect(reviewBadge).toContainText('471');
+ await expect(reviewBadge).toContainText('Reviews');
+ await expect(reviewBadge.locator('a')).toHaveCount(0);
  await page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Range Rover',exact:true}).click();
  await expect(page).toHaveURL(/\/vehicles\/european\/range-rover\//);
   await expect(page.getByRole('heading',{level:1})).toHaveText('Range Rover repair in Wheat Ridge');

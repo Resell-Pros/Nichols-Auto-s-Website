@@ -16,7 +16,7 @@ const inServiceArea = path.startsWith('/service-areas/');
 const onAbout = path === '/about/';
 ---
 <details class="nav-disclosure shop-menu" name="header-dropdown">
-  <summary class:list={{ 'nav-disclosure-active': onAbout || inServiceArea || links.some(link => path === link.href) }}>Our shop</summary>
+  <summary class:list={{ 'nav-disclosure-active': onAbout || inServiceArea || links.some(link => path === link.href) }}>Our Shop</summary>
   <div class="nav-panel shop-menu-panel">
     <a class="nav-panel-main" href="/about/" aria-current={onAbout ? 'page' : undefined}>About us</a>
     <details class="nav-submenu" open={inServiceArea}>
