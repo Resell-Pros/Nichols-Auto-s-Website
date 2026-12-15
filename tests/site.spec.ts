@@ -191,7 +191,7 @@ test('service dropdown exposes all migrated service pages in the live menu categ
  await maintenance.click();
  await oilChange.click();
  await expect(page).toHaveURL(/\/services\/oil-change\//);
- await expect(page.getByRole('heading', {level:1})).toHaveText('Oil change service');
+  await expect(page.getByRole('heading', {level:1})).toHaveText('Oil change service in Wheat Ridge');
 });
 
 test('mobile header reaches city and shop pages without using the footer', async ({page}) => {
@@ -396,6 +396,18 @@ test('home and contact show Resell Pros hours and holiday closures', async ({ pa
   await expect(hours.getByText('Tue, Jan 5 · Special hours')).toBeVisible();
   await expect(hours.getByText('Closed', { exact: true })).toBeVisible();
  }
+});
+
+test('expanded service pages keep contact details in the visit card', async ({ page }) => {
+  for (const path of ['/services/oil-change/', '/services/wheel-alignment/', '/services/check-engine/']) {
+    await page.goto(path);
+    await expect(page.locator('main h1')).toHaveCount(1);
+    await expect(page.getByRole('heading', { name: 'Brake repair at a glance' })).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: 'What to watch for' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Visit the shop' })).toBeVisible();
+    await expect(page.locator('.visit-aside')).toContainText('5030 Kipling Street');
+    await expect(page.locator('.editorial-hero p').first()).not.toContainText('8:30 a.m.');
+  }
 });
 
 test('brake repair page is written for local search and answer engines', async ({ page, request }) => {
