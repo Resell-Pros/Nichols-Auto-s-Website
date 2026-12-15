@@ -28,7 +28,7 @@ export const powertrainArticles: ServiceArticle[] = [
         heading: 'Belt, terminals, regulator, and bearings',
         paragraphs: [
           ['The serpentine belt is what actually spins the alternator. A loose or worn belt cuts output even when the alternator is healthy. Faulty terminals and a damaged regulator do the same: the unit may turn, and the battery still goes flat.'],
-          ['This visit starts with a battery test and a charging measurement, then the belt, the terminals, and the regulator. Battery testing and replacement are part of the same charging check, and a wider electrical evaluation is available when more than the alternator circuit is misbehaving. If the alternator produces normal current once the belt or the connection is corrected, that is the repair. When the bearings or the unit itself have failed, the work continues as ', { label: 'alternator replacement', href: '/services/alternator-replacement/' }, '.'],
+          ['We start this visit with a battery test and a charging measurement, then we check the belt, the terminals, and the regulator. Battery testing and replacement are part of the same charging check, and we can do a wider electrical evaluation when more than the alternator circuit is misbehaving. If the alternator produces normal current once the belt or the connection is corrected, that is the repair. When the bearings or the unit itself have failed, the work continues as ', { label: 'alternator replacement', href: '/services/alternator-replacement/' }, '.'],
         ],
       },
     ],
@@ -40,7 +40,7 @@ export const powertrainArticles: ServiceArticle[] = [
       },
       {
         question: 'Can a loose belt look like a bad alternator?',
-        answer: ['Yes. The serpentine belt drives the alternator from the crankshaft. A loose or worn belt reduces charging the same way a failed alternator does. Terminals and the voltage regulator are checked for the same reason.'],
+        answer: ['Yes. The serpentine belt drives the alternator from the crankshaft. A loose or worn belt reduces charging the same way a failed alternator does. We check the terminals and the voltage regulator for the same reason.'],
       },
       {
         question: 'What does a grinding noise from the alternator mean?',
@@ -60,7 +60,7 @@ export const powertrainArticles: ServiceArticle[] = [
     metaDescription: 'Alternator replacement in Wheat Ridge at Nichols Auto Repair. Charging diagnosis, belt, terminals, heat vents, and an output check after installation.',
     imageAlt: 'Replacement alternator on a bench beside a serpentine belt and electrical connectors',
     imageCaption: 'Alternator ready to install, with the belt and connectors',
-    summary: 'Alternator replacement in Wheat Ridge is the visit after the charging test shows the alternator itself cannot refill the battery. The belt, the terminals, and the vents are part of making the new unit work.',
+    summary: 'Alternator replacement in Wheat Ridge follows a charging test that shows the alternator itself cannot refill the battery. The belt, the terminals, and the vents are part of making the new unit work.',
     sections: [
       {
         heading: 'When the alternator itself has stopped charging',
@@ -73,7 +73,7 @@ export const powertrainArticles: ServiceArticle[] = [
         heading: 'Vents, sense terminals, and the belt that drives them',
         paragraphs: [
           ['The case has front and rear vents so heat can leave. Terminals sense voltage, connect to the voltage regulator, and manage battery charging. If those pieces are compromised, the rest of the charging system is at risk, including a brand-new alternator.'],
-          ['On this visit the belt is inspected and replaced when it is frayed or loose, because a slipping belt will under-drive the new unit. Terminals are repaired so the regulator can see system voltage. A starter inspection is separate work, and it belongs on the list when the complaint is a no-crank rather than a car that runs and then goes flat. Serpentine belt replacement can be booked with the alternator or on its own.'],
+          ['On this visit we inspect the belt and replace it when it is frayed or loose, because a slipping belt will under-drive the new unit. We repair the terminals so the regulator can see system voltage. A starter inspection is separate. We add it when the complaint is a no-crank. A car that runs and then goes flat is a charging problem, and that stays with the alternator. Serpentine belt replacement can be booked with the alternator or on its own.'],
         ],
       },
       {
@@ -92,7 +92,7 @@ export const powertrainArticles: ServiceArticle[] = [
       },
       {
         question: 'Why do the belt and the terminals matter on a new alternator?',
-        answer: ['A frayed or loose serpentine belt will not turn the new alternator fast enough. Faulty terminals keep the regulator from sensing voltage and from charging the battery. Those pieces are checked as part of the installation.'],
+        answer: ['A frayed or loose serpentine belt will not turn the new alternator fast enough. Faulty terminals keep the regulator from sensing voltage and from charging the battery. We check those pieces as part of the installation.'],
       },
       {
         question: 'What are the vents on the alternator for?',
@@ -118,7 +118,7 @@ export const powertrainArticles: ServiceArticle[] = [
         heading: 'Battery, alternator, starter, and the parts between them',
         paragraphs: [
           ['The electrical system is several circuits that share current. The battery supplies the start and runs accessories while the engine is off. The alternator refills the battery and powers those systems while you drive. The starter uses battery current to turn the engine over.'],
-          ['Fuses, relays, wiring, and sensors carry that current and open the circuit when a short or a surge would cook a component. different makes split the details differently. The measurement is what names the failed piece, on a newer module car and on an older one with simpler wiring. The shop has done this work in Wheat Ridge since 1974.'],
+          ['Fuses, relays, wiring, and sensors carry that current and open the circuit when a short or a surge would cook a component. Different makes split the details differently. We measure the circuit and name the failed piece, on a newer car with modules and on an older one with simpler wiring. The shop has done this work in Wheat Ridge since 1974.'],
         ],
       },
       {
@@ -139,7 +139,7 @@ export const powertrainArticles: ServiceArticle[] = [
       {
         heading: 'Motors, locks, sunroofs, and an overnight drain',
         paragraphs: [
-          ['Accessory circuits fail on their own. Window motors and switches, power locks, and sunroofs are traced from the switch to the motor, including the fuse and the ground. A short-circuit test and a parasitic-drain test are how an overnight dead battery gets a circuit name instead of a new battery every month.'],
+          ['Accessory circuits fail on their own. We trace window motors and switches, power locks, and sunroofs from the switch to the motor, including the fuse and the ground. We run a short-circuit test and a parasitic-drain test so an overnight dead battery gets a circuit name instead of a new battery every month.'],
           ['Starters and alternators are part of the same visit when the complaint is a no-start or a charge lamp. Classic cars with basic wiring and late-model cars with more modules are both diagnosed from the circuit that is actually dead.'],
         ],
       },
@@ -156,7 +156,7 @@ export const powertrainArticles: ServiceArticle[] = [
       },
       {
         question: 'Why does the battery die overnight?',
-        answer: ['A parasitic draw is a circuit that stays on after the car is shut off. Drain testing measures that current and then isolates the circuit. A charging fault is a different test, done with the engine running.'],
+        answer: ['A parasitic draw is a circuit that stays on after the car is shut off. We measure that current with a drain test and then isolate the circuit. A charging fault is a different test, done with the engine running.'],
       },
       {
         question: 'Do you work on window motors, locks, and sunroofs?',
@@ -177,7 +177,7 @@ export const powertrainArticles: ServiceArticle[] = [
       {
         heading: 'A steady lamp and a flashing lamp',
         paragraphs: [
-          ['The check engine light is there to report a fault in drivability, electrical systems, or emissions, often before the car feels obviously wrong. Ford, Honda, and every other make use the same idea: the lamp comes on when the monitors see a problem.'],
+          ['The check engine light reports a fault in drivability, electrical systems, or emissions, often before the car feels obviously wrong. Ford, Honda, and every other make use the same idea: the lamp comes on when the monitors see a problem.'],
           ['A steady light is usually the less urgent of the two. It still needs a diagnosis soon, so a small fault does not grow. A flashing light means a serious problem that can lead to severe engine damage. Pull over and shut the engine down, then have the car brought in. Around Wheat Ridge, Arvada, Edgewater, Lakewood, and Golden, that flashing case is the one that should not wait for a convenient day.'],
         ],
       },
@@ -185,15 +185,15 @@ export const powertrainArticles: ServiceArticle[] = [
         heading: 'Oxygen sensor, fuel cap, and catalytic converter',
         paragraphs: [
           ['An oxygen sensor reads oxygen in the exhaust. A bad reading leans the fuel control the wrong way, which shows up as lower fuel economy and higher emissions.'],
-          ['A loose or damaged fuel cap is a common cause, and it often sets the lamp right after a fill-up. The cap is checked before anyone sells a vapor-system part.'],
-          ['The catalytic converter turns harmful exhaust gases into less harmful ones. Heavy carbon buildup, or an engine problem left running, can ruin it. Converter work is done after the cause upstream is identified, so a new converter is not asked to clean up an engine that is still misfiring.'],
+          ['A loose or damaged fuel cap is a common cause, and it often sets the lamp right after a fill-up. We check the cap before we replace a vapor-system part.'],
+          ['The catalytic converter turns harmful exhaust gases into less harmful ones. Heavy carbon buildup, or an engine problem left running, can ruin it. We do converter work after we identify the cause upstream, so a new converter is not asked to clean up an engine that is still misfiring.'],
         ],
       },
       {
         heading: 'Coils, spark plugs, and the mass airflow sensor',
         paragraphs: [
           ['The ignition coil delivers the electrical charge to the spark plugs. When a coil or a plug fails, the engine misfires, performance falls off, and emissions rise. That path is shared with ', { label: 'fuel and ignition service', href: '/services/fuel-ignition/' }, ' when the miss is the complaint and the lamp is only how you noticed it.'],
-          ['The mass airflow sensor measures air entering the engine. A faulty reading can cause a rough idle, weak acceleration, and hard starting. The stored code names the circuit. The test decides whether the sensor, the wiring, or the engine the sensor is watching is what failed. Scheduled maintenance and engine repair stay available when the lamp was only the first thing you saw.'],
+          ['The mass airflow sensor measures air entering the engine. A faulty reading can cause a rough idle, weak acceleration, and hard starting. The stored code names the circuit. We test to see whether the sensor, the wiring, or the engine the sensor is watching is what failed. We can still do scheduled maintenance and engine repair when the lamp was only the first thing you saw.'],
         ],
       },
     ],
@@ -205,7 +205,7 @@ export const powertrainArticles: ServiceArticle[] = [
       },
       {
         question: 'Can a loose gas cap turn the light on?',
-        answer: ['Yes. A loose or damaged fuel cap is a common cause, often right after refueling. The cap is checked before other evaporative parts are replaced.'],
+        answer: ['Yes. A loose or damaged fuel cap is a common cause, often right after refueling. We check the cap before we replace other evaporative parts.'],
       },
       {
         question: 'What does an oxygen sensor fault change?',
@@ -231,7 +231,7 @@ export const powertrainArticles: ServiceArticle[] = [
         heading: 'What the vehicle computer is monitoring',
         paragraphs: [
           ['The computer watches the engine, the transmission, emissions, and other systems that have to stay inside a set range. When a sensor reports a fault, a dashboard lamp comes on and a trouble code is stored.'],
-          ['Reading that code is how the search starts in the right system. Finding the fault early keeps a small problem from becoming a larger repair, and it keeps parts that are still good on the car. The shop has been the local stop for this work in Wheat Ridge, Arvada, Edgewater, Lakewood, Golden, and the rest of Jefferson County since 1974, alongside scheduled maintenance and engine service.'],
+          ['We read that code and start the search in the right system. Finding the fault early keeps a small problem from becoming a larger repair, and it keeps parts that are still good on the car. The shop has been the local stop for this work in Wheat Ridge, Arvada, Edgewater, Lakewood, Golden, and the rest of Jefferson County since 1974, alongside scheduled maintenance and engine service.'],
         ],
       },
       {
@@ -243,7 +243,7 @@ export const powertrainArticles: ServiceArticle[] = [
           {
             heading: 'Check engine light',
             paragraphs: [
-              ['The cause can be as small as a loose fuel cap or as large as an engine or transmission fault. A flashing check engine light needs immediate attention. Stop driving and have the car checked. The longer account of that lamp is on the ', { label: 'check engine light', href: '/services/check-engine/' }, ' page.'],
+              ['The cause can be as small as a loose fuel cap or as large as an engine or transmission fault. A flashing check engine light needs immediate attention. Stop driving and have the car checked. We explain that lamp on the ', { label: 'check engine light', href: '/services/check-engine/' }, ' page.'],
             ],
           },
           {
@@ -275,7 +275,7 @@ export const powertrainArticles: ServiceArticle[] = [
       {
         heading: 'Scanners, codes, and the test that follows',
         paragraphs: [
-          ['Diagnostic scanners and the software that goes with them read the trouble codes on most vehicles on the road, including common domestic makes. The code identifies a system. Targeted testing is what identifies the failed part, so a sensor is not replaced for a wiring fault or a low tire.'],
+          ['Diagnostic scanners and the software that goes with them read the trouble codes on most vehicles on the road, including common domestic makes. The code identifies a system. We test that system to identify the failed part, so we replace a sensor when the sensor is the fault and leave it alone for a wiring fault or a low tire.'],
         ],
       },
     ],
@@ -295,7 +295,7 @@ export const powertrainArticles: ServiceArticle[] = [
       },
       {
         question: 'Does a scan name the part to buy?',
-        answer: ['The code names the system and the condition. The repair follows a test of that circuit. That is what keeps a good part from being replaced.'],
+        answer: ['The code names the system and the condition. The repair follows a test of that circuit. That test keeps a good part on the car.'],
       },
     ],
     related: ['check-engine', 'oil-change', 'brake-repair', 'electrical'],
@@ -313,21 +313,21 @@ export const powertrainArticles: ServiceArticle[] = [
         heading: 'No-crank, and crank with no start',
         paragraphs: [
           ['A no-crank complaint means the engine does not turn over when the key or the button is used. A crank-no-start complaint means the engine turns and still does not fire. Those two are tested differently: one is power and the starter circuit, the other is fuel, spark, and what the engine needs to catch.'],
-          ['The pattern, not the badge, decides which test comes first. If you are in Wheat Ridge, Arvada, Edgewater, Lakewood, or Golden, bring the car in when it starts to quit in traffic rather than waiting for it to quit in an intersection.'],
+          ['The way the car fails decides which test we run first, on any make. If you are in Wheat Ridge, Arvada, Edgewater, Lakewood, or Golden, bring the car in when it starts to quit in traffic rather than waiting for it to quit in an intersection.'],
         ],
       },
       {
         heading: 'Dying at a stop, or dying on the throttle',
         paragraphs: [
           ['A car that shuts off as it comes to a stop can be ignition, fuel delivery, or idle air control. Hesitation, or an engine that dies when you ask for acceleration, points at fuel delivery or the ignition system.'],
-          ['Lack of power on hills, or a car that cannot hold speed on a grade, can be the engine or the transmission. Say whether it happens cold, hot, or only under load. That detail picks the first test. A full inspection is how those overlapping systems get separated, along with scheduled maintenance and engine service when the finding is wear rather than a single fault.'],
+          ['Lack of power on hills, or a car that cannot hold speed on a grade, can be the engine or the transmission. Say whether it happens cold, hot, or only under load. That detail picks the first test. We use a full inspection to separate those overlapping systems. When the finding is wear, we can add scheduled maintenance and engine service.'],
         ],
       },
       {
         heading: 'Tires, brake noise, and a lamp that comes along',
         paragraphs: [
           ['Worn or unevenly worn tires make the car feel unstable and change how it handles. A screech or squeal while braking is a pad and rotor question, handled with ', { label: 'brake repair', href: '/services/brake-repair/' }, '.'],
-          ['A check engine light beside any of these complaints can be a minor sensor fault or a larger engine or emissions problem. The lamp is read as part of the same visit. Quick testing is what keeps that fault from spreading. See ', { label: 'check engine light diagnosis', href: '/services/check-engine/' }, ' when the lamp is the main reason you came in.'],
+          ['A check engine light beside any of these complaints can be a minor sensor fault or a larger engine or emissions problem. We read the lamp as part of the same visit. A quick test keeps that fault from spreading. See ', { label: 'check engine light diagnosis', href: '/services/check-engine/' }, ' when the lamp is the main reason you came in.'],
         ],
       },
     ],
@@ -343,7 +343,7 @@ export const powertrainArticles: ServiceArticle[] = [
       },
       {
         question: 'What does a loss of power on hills suggest?',
-        answer: ['Trouble holding speed or climbing a grade can be the engine or the transmission. The road test and the scan separate those before parts are replaced.'],
+        answer: ['Trouble holding speed or climbing a grade can be the engine or the transmission. The road test and the scan separate those before we replace parts.'],
       },
       {
         question: 'Can tires or brakes be the drivability problem?',
@@ -364,7 +364,7 @@ export const powertrainArticles: ServiceArticle[] = [
       {
         heading: 'Carbon monoxide, hydrocarbons, and nitrogen oxides',
         paragraphs: [
-          ['Modern vehicles use an emissions system to cut what the engine sends out. Oxygen sensors, the catalytic converter, and the exhaust-gas recirculation valve do that work together. Keeping them in service is what holds the car inside the rules and keeps it running efficiently.'],
+          ['Modern vehicles use an emissions system to cut what the engine sends out. Oxygen sensors, the catalytic converter, and the exhaust-gas recirculation valve do that work together. Keeping them in service holds the car inside the rules and keeps it running efficiently.'],
         ],
         subsections: [
           {
@@ -397,8 +397,8 @@ export const powertrainArticles: ServiceArticle[] = [
       {
         heading: 'Sensors, the converter, the EGR valve, and carbon',
         paragraphs: [
-          ['Diagnostic equipment identifies which part of the system moved the reading. Repairs and replacements cover faulty oxygen sensors, EGR valves, and catalytic converters. When carbon buildup is the finding, the system is cleaned so those parts can work again.'],
-          ['After the repair, compliance testing checks that the car is in shape to pass a state inspection. The same oxygen-sensor and converter faults are written up under ', { label: 'check engine light diagnosis', href: '/services/check-engine/' }, ' when the lamp is how the problem announced itself. Exhaust leaks that smell like fuel are on the ', { label: 'exhaust system', href: '/services/exhaust/' }, ' page.'],
+          ['We use diagnostic equipment to identify which part of the system moved the reading. We repair and replace faulty oxygen sensors, EGR valves, and catalytic converters. When carbon buildup is the finding, we clean the system so those parts can work again.'],
+          ['After the repair, we test the system and check that the car is in shape to pass a state inspection. We describe the same oxygen-sensor and converter faults under ', { label: 'check engine light diagnosis', href: '/services/check-engine/' }, ' when the lamp is what brought you in. Exhaust leaks that smell like fuel are on the ', { label: 'exhaust system', href: '/services/exhaust/' }, ' page.'],
         ],
       },
     ],
@@ -443,14 +443,14 @@ export const powertrainArticles: ServiceArticle[] = [
         heading: 'Fuel vapor from a loose gas cap',
         paragraphs: [
           ['An improperly sealed gas cap lets fuel vapor leak, and that leak is enough to set the lamp. It is checked first because it is common and because replacing a vapor sensor leaves the loose cap in place.'],
-          ['A failing oxygen sensor is the other frequent vapor-and-exhaust fault. It lowers fuel efficiency and raises emissions. The sensor is tested against the live reading before it is replaced. That overlap with a general check-engine visit is spelled out on the ', { label: 'check engine light', href: '/services/check-engine/' }, ' page. This visit is the path that starts from the stored code.'],
+          ['A failing oxygen sensor is the other frequent vapor-and-exhaust fault. It lowers fuel efficiency and raises emissions. We test the sensor against the live reading before we replace it. We explain how this overlaps a general check-engine visit on the ', { label: 'check engine light', href: '/services/check-engine/' }, ' page. On this visit we start from the stored code.'],
         ],
       },
       {
         heading: 'Airflow, spark, and the converter',
         paragraphs: [
           ['The mass airflow sensor measures air entering the engine. When it is wrong, fuel economy and emissions both move, because the computer meters fuel from that air reading.'],
-          ['Spark plugs or ignition coils that fail cause misfires and a drop in performance. Catalytic converter trouble changes performance and emissions together, often after a misfire or a mixture problem has been left alone. Each of those is confirmed with the code and a test of the part, which is the same discipline used for broader ', { label: 'computer diagnostics', href: '/services/computer-diagnostics/' }, ' when more than one lamp is on.'],
+          ['Spark plugs or ignition coils that fail cause misfires and a drop in performance. Catalytic converter trouble changes performance and emissions together, often after a misfire or a mixture problem has been left alone. We confirm each of those with the code and a test of the part. We use that same testing for ', { label: 'computer diagnostics', href: '/services/computer-diagnostics/' }, ' when more than one lamp is on.'],
         ],
       },
     ],
@@ -462,7 +462,7 @@ export const powertrainArticles: ServiceArticle[] = [
       },
       {
         question: 'Can the gas cap be the whole problem?',
-        answer: ['A loose or faulty gas cap lets fuel vapor escape and can turn the lamp on. It is checked before other parts in that circuit are replaced.'],
+        answer: ['A loose or faulty gas cap lets fuel vapor escape and can turn the lamp on. We check it before we replace other parts in that circuit.'],
       },
       {
         question: 'What do an oxygen sensor and a mass airflow sensor change?',
@@ -488,7 +488,7 @@ export const powertrainArticles: ServiceArticle[] = [
         heading: 'Pistons, the crankshaft, the valves, and spark',
         paragraphs: [
           ['A gasoline engine does the same basic job in every passenger car. Burning fuel becomes mechanical work that moves the car. Pistons travel in the cylinders, the crankshaft turns that motion into rotation, and the valves and spark plugs meter and light the mixture.'],
-          ['When any of that falls out of step, the symptom shows up as a lamp, a noise, a loss of power, smoke, or fuel use that jumped. The diagnosis uses the symptom and the measurements that fit it, rather than opening the engine on a guess.'],
+          ['When any of that falls out of step, the symptom shows up as a lamp, a noise, a loss of power, smoke, or fuel use that jumped. We diagnose from the symptom and the measurements that fit it, and we open the engine when those measurements call for it.'],
         ],
       },
       {
@@ -501,7 +501,7 @@ export const powertrainArticles: ServiceArticle[] = [
       {
         heading: 'Head gaskets, timing belts, tune-ups, and an overhaul',
         paragraphs: [
-          ['The repair list follows the test. These are the jobs this visit is built around.'],
+          ['The repair follows the test. These are the jobs we do on this visit.'],
         ],
         items: [
           ['Engine tune-ups, so performance and efficiency come back when worn ignition and filter parts are the cause'],
@@ -514,8 +514,8 @@ export const powertrainArticles: ServiceArticle[] = [
       {
         heading: 'Oil, coolant, the air filter, plugs, and belts',
         paragraphs: [
-          ['A lot of engine repair is avoided by the maintenance the manufacturer already lists. Oil changes follow the recommended oil and interval. Coolant level is kept up so the engine does not overheat. The air filter is replaced so the intake stays clear. Spark plugs are inspected and replaced when they no longer light the mixture cleanly. Belts and hoses are checked for wear.'],
-          ['Those items can be handled with an ', { label: 'oil change', href: '/services/oil-change/' }, ' or a ', { label: 'tune-up', href: '/services/tune-up/' }, ' when the engine is healthy and only the interval has arrived. The shop has done this engine work for Wheat Ridge, Arvada, Edgewater, Lakewood, and Golden since 1974.'],
+          ['The maintenance the manufacturer already lists prevents a lot of engine repair. We change the oil on the recommended oil and interval. We keep the coolant level up so the engine does not overheat. We replace the air filter so the intake stays clear. We inspect the spark plugs and replace them when they no longer light the mixture cleanly. We check the belts and hoses for wear.'],
+          ['We can handle those items with an ', { label: 'oil change', href: '/services/oil-change/' }, ' or a ', { label: 'tune-up', href: '/services/tune-up/' }, ' when the engine is healthy and only the interval has arrived. The shop has done this engine work for Wheat Ridge, Arvada, Edgewater, Lakewood, and Golden since 1974.'],
         ],
       },
     ],
@@ -566,7 +566,7 @@ export const powertrainArticles: ServiceArticle[] = [
       {
         heading: 'The muffler, and the signs the system is open',
         paragraphs: [
-          ['The muffler quiets the pulses with chambers and sound-dampening material. A healthy system wastes less fuel, protects the engine, and keeps fumes out of the cabin. The inspection looks for the same kinds of leaks, rust, and loose hangers.'],
+          ['The muffler quiets the pulses with chambers and sound-dampening material. A healthy system wastes less fuel, protects the engine, and keeps fumes out of the cabin. We look for the same kinds of leaks, rust, and loose hangers.'],
         ],
         items: [
           ['A hiss or a tap, especially on acceleration or on a cold start, can be a leaking exhaust manifold gasket'],
@@ -618,7 +618,7 @@ export const powertrainArticles: ServiceArticle[] = [
         heading: 'Chambers, pipes, and destructive interference',
         paragraphs: [
           ['The muffler is the part of the exhaust that knocks down engine noise and sends the gases out behind the car. The engine makes thousands of combustion pulses each minute. Those pressure waves would be a constant roar without something to cancel them.'],
-          ['Tuned chambers and internal pipes reflect the waves so they cancel. That cancellation is called destructive interference. The shell looks like a simple box. It is an acoustic piece that has to manage sound, vibration, and flow at the same time. The inspection still starts by finding the hole, the hanger, or the section of pipe that failed.'],
+          ['Tuned chambers and internal pipes reflect the waves so they cancel. That cancellation is called destructive interference. The shell looks like a simple box. It is an acoustic piece that has to manage sound, vibration, and flow at the same time. We still start by finding the hole, the hanger, or the section of pipe that failed.'],
         ],
       },
       {
@@ -632,8 +632,8 @@ export const powertrainArticles: ServiceArticle[] = [
       {
         heading: 'Small holes and loose hangers',
         paragraphs: [
-          ['Repair fits the cases where the shell is still intact: a small hole that can be closed, or a hanger that has let the muffler bang on the floor. Pipe can be bent and fitted when a section needs to be formed to meet a sound joint. The shop has done this exhaust work in Wheat Ridge since 1974, including ordinary pipe repair and installations that need formed sections.'],
-          ['Replacement is the other outcome, and it is spelled out on the ', { label: 'muffler replacement', href: '/services/muffler-replacement/' }, ' page: a shell rusted through, welds that have failed, a muffler that no longer provides backpressure, or a move to a performance muffler. The rest of the ', { label: 'exhaust system', href: '/services/exhaust/' }, ' is inspected so a repaired muffler is not clamped to a rotten pipe.'],
+          ['We repair the muffler when the shell is still intact: a small hole that can be closed, or a hanger that has let the muffler bang on the floor. We can bend and fit pipe when a section needs to be formed to meet a sound joint. The shop has done this exhaust work in Wheat Ridge since 1974, including ordinary pipe repair and installations that need formed sections.'],
+          ['Replacement is the other outcome, and we describe it on the ', { label: 'muffler replacement', href: '/services/muffler-replacement/' }, ' page: a shell rusted through, welds that have failed, a muffler that no longer provides backpressure, or a move to a performance muffler. We inspect the rest of the ', { label: 'exhaust system', href: '/services/exhaust/' }, ' so a repaired muffler is not clamped to a rotten pipe.'],
         ],
       },
     ],
@@ -671,7 +671,7 @@ export const powertrainArticles: ServiceArticle[] = [
         heading: 'What fails when the muffler is gone',
         paragraphs: [
           ['The muffler cuts the sound pressure from the engine and routes gases out past the body. Without one that works, the car is excessively loud, lets more emissions out, loses fuel efficiency, and can fail a safety or emissions inspection.'],
-          ['The shell is metal, and it lives in heat, cold, moisture, and road debris. Even a good muffler corrodes. The inspection is noise, rust, odor, and whether the shell still has any structure left. The shop has done this in Wheat Ridge since 1974.'],
+          ['The shell is metal, and it lives in heat, cold, moisture, and road debris. Even a good muffler corrodes. We inspect for noise, rust, odor, and whether the shell still has any structure left. The shop has done this in Wheat Ridge since 1974.'],
         ],
       },
       {
@@ -690,7 +690,7 @@ export const powertrainArticles: ServiceArticle[] = [
         heading: 'Rumbling, odor, and the tailpipe',
         paragraphs: [
           ['A loud or rumbling exhaust, heavy rust, or holes in the muffler or the tailpipe are the obvious signs. Unusual odors mean exhaust is leaking before it reaches the bumper. Backfiring or a rough idle can travel with a muffler that no longer flows. So can a lot of condensation, or a tailpipe that has stopped dripping, and a drop in fuel economy.'],
-          ['The recommendation weighs how long the repair will last, whether the leak is safe, and what the surrounding pipe looks like. A new muffler on a rotten tailpipe recreates the leak. If you are in Wheat Ridge, Arvada, or Edgewater, the inspection covers the muffler and the pipe it clamps to. See ', { label: 'exhaust system repair', href: '/services/exhaust/' }, ' when the noise is ahead of the muffler.'],
+          ['We weigh how long the repair will last, whether the leak is safe, and what the surrounding pipe looks like. A new muffler on a rotten tailpipe recreates the leak. If you are in Wheat Ridge, Arvada, or Edgewater, we inspect the muffler and the pipe it clamps to. See ', { label: 'exhaust system repair', href: '/services/exhaust/' }, ' when the noise is ahead of the muffler.'],
         ],
       },
       {
@@ -768,7 +768,7 @@ export const powertrainArticles: ServiceArticle[] = [
         heading: 'Coil voltage, a distributor, and electronic timing',
         paragraphs: [
           ['The ignition system turns battery power into the spark that lights the mixture. The ignition coil raises battery voltage. On older engines a distributor routes that energy to the correct spark plug. The plug makes the spark.'],
-          ['On later engines the computer controls ignition timing, and the coil and the plug still have to fire. Rough idle, poor starts, or backfiring can be this side of the system rather than the fuel side. A tune-up that replaces plugs and filters on interval is the ', { label: 'tune-up', href: '/services/tune-up/' }, ' visit. This page is the diagnosis when the engine is already running badly. Scheduled maintenance and engine service can be planned in the same stop when the finding is wear.'],
+          ['On later engines the computer controls ignition timing, and the coil and the plug still have to fire. Rough idle, poor starts, or backfiring can be this side of the system rather than the fuel side. A tune-up that replaces plugs and filters on interval is the ', { label: 'tune-up', href: '/services/tune-up/' }, ' visit. We use this visit to diagnose an engine that is already running badly. We can plan scheduled maintenance and engine service in the same stop when the finding is wear.'],
         ],
       },
     ],
@@ -780,7 +780,7 @@ export const powertrainArticles: ServiceArticle[] = [
       },
       {
         question: 'Why do some vehicles have more than one fuel pump?',
-        answer: ['Some some vehicles use multiple pumps and tanks so fuel still reaches the engine on a sharp turn, on a grade, or under a heavy load.'],
+        answer: ['Some vehicles use multiple pumps and tanks so fuel still reaches the engine on a sharp turn, on a grade, or under a heavy load.'],
       },
       {
         question: 'What happens inside an injector when it fires?',
@@ -874,7 +874,7 @@ export const powertrainArticles: ServiceArticle[] = [
         heading: `The mileage interval is the manufacturer's, and it varies`,
         paragraphs: [
           ['Every manufacturer publishes a schedule for inspecting or replacing the timing belt. Those intervals vary widely from one original-equipment maker to another. There is no single mileage that fits every car, truck, and SUV.'],
-          ['A practical way to catch a worn belt is to have it looked at during an ', { label: 'oil change', href: '/services/oil-change/' }, ', a ', { label: 'tune-up', href: '/services/tune-up/' }, ', or another visit that already has the car in the bay. Bring the year, make, model, and engine, plus any record of the last belt, and the schedule for that engine is what gets used. Keeping the rest of the scheduled maintenance current is the other half of staying off the shoulder in Wheat Ridge with a belt that has already snapped.'],
+          ['A practical way to catch a worn belt is to let us look at it during an ', { label: 'oil change', href: '/services/oil-change/' }, ', a ', { label: 'tune-up', href: '/services/tune-up/' }, ', or another visit that already has the car in the bay. Bring the year, make, model, and engine, plus any record of the last belt, and we use the schedule for that engine. Keeping the rest of the scheduled maintenance current helps you stay off the shoulder in Wheat Ridge if a belt has already snapped.'],
         ],
       },
       {
@@ -884,7 +884,7 @@ export const powertrainArticles: ServiceArticle[] = [
         ],
         items: [
           ['A broken belt: the engine dies on the road or will not start, and that may be the only clue'],
-          ['The engine will not start or will not turn over, because the belt turns the sprockets that turn the camshaft. Other mechanical faults can do this too, so a no-start is diagnosed rather than assumed'],
+          ['The engine will not start or will not turn over, because the belt turns the sprockets that turn the camshaft. Other mechanical faults can do this too, so we diagnose a no-start before we blame the belt'],
           ['Oil near the motor when the timing cover is loose'],
           ['Fuel economy that falls off as a stretched belt lets valve timing drift, sometimes before the engine feels wrong'],
           ['A rough idle, misfires, weak acceleration, or stalling once the camshaft and the valves are out of step'],
@@ -895,7 +895,7 @@ export const powertrainArticles: ServiceArticle[] = [
       {
         heading: 'If the belt breaks while you are driving',
         paragraphs: [
-          ['A belt can still fail without warning. The engine shuts off. Steer toward the shoulder when the traffic lets you. How much else breaks depends on the engine. These are the failures we look for before anyone calls it a belt-only job. The broader mechanical side is ', { label: 'engine repair', href: '/services/engine-repair/' }, '.'],
+          ['A belt can still fail without warning. The engine shuts off. Steer toward the shoulder when the traffic lets you. How much else breaks depends on the engine. We look for these failures before we call the job a belt replacement only. The broader mechanical side is ', { label: 'engine repair', href: '/services/engine-repair/' }, '.'],
         ],
         items: [
           ['Bent or broken valves'],
@@ -933,18 +933,18 @@ export const powertrainArticles: ServiceArticle[] = [
     metaDescription: 'Transmission repair in Wheat Ridge at Nichols Auto Repair. Automatic, manual, CVT, and dual-clutch diagnosis, fluid, clutches, and rebuilds.',
     imageAlt: 'Transmission pan and red fluid on a drain cart in the shop',
     imageCaption: 'Transmission fluid and the pan during a service',
-    summary: 'Transmission repair in Wheat Ridge covers automatics, CVTs, dual-clutch units, and manuals. The visit starts with the shift complaint, the fluid, and the data the unit stores.',
+    summary: 'Transmission repair in Wheat Ridge covers automatics, CVTs, dual-clutch units, and manuals. We start with the shift complaint, the fluid, and the data the unit stores.',
     sections: [
       {
         heading: 'Automatic, CVT, dual-clutch, and a clutch pedal',
         paragraphs: [
-          ['The transmission is the link between the engine and the wheels. It decides how engine power becomes road speed. Automatics, manuals, CVTs, and dual-clutch units all do that job differently, and the test follows the unit in the car. The diagnosis follows that design. The shop has worked on these in Wheat Ridge since 1974.'],
+          ['The transmission is the link between the engine and the wheels. It decides how engine power becomes road speed. Automatics, manuals, CVTs, and dual-clutch units all do that job differently, and we test the unit that is in the car. The shop has worked on these in Wheat Ridge since 1974.'],
         ],
         subsections: [
           {
             heading: 'Automatic, including CVT and dual-clutch',
             paragraphs: [
-              [`A traditional automatic shifts from speed, load, and throttle. Continuously variable transmissions and dual-clutch transmissions sit with automatics because the driver is not working a clutch pedal, and they still need their own fluid and their own checks. Many newer units have no dipstick. Fluid level and condition are checked with the procedure for that transmission.`],
+              [`A traditional automatic shifts from speed, load, and throttle. Continuously variable transmissions and dual-clutch transmissions sit with automatics because the driver is not working a clutch pedal, and they still need their own fluid and their own checks. Many newer units have no dipstick. We check fluid level and condition with the procedure for that transmission.`],
             ],
           },
           {
@@ -959,13 +959,13 @@ export const powertrainArticles: ServiceArticle[] = [
         heading: 'Fluid that should be red, and a red puddle',
         paragraphs: [
           ['Healthy transmission fluid is bright red and smells clean. A burnt smell or a dark brown color means the fluid has overheated or broken down. Red fluid on the ground is a leak, and a leak is addressed before an internal repair is planned, because a unit run low will fail.'],
-          ['Grinding or shaking during a shift splits by type. On a manual, grinding can be a worn clutch or a synchronizer. On an automatic, shaking or stuttering during shifts can be internal. A delay, a jerk, or a downshift that arrives on its own means the unit is not holding the gear it should. Clunking or whining in neutral can be bearings or other internal wear. Tell us if it happens cold, hot, or only on a hill. Ignoring the pattern is how a serviceable unit becomes a failure. Shift and load complaints that feel like an engine problem are sorted with ', { label: 'drivability diagnostics', href: '/services/drivability/' }, '.'],
+          ['Grinding or shaking during a shift depends on the transmission type. On a manual, grinding can be a worn clutch or a synchronizer. On an automatic, shaking or stuttering during shifts can be internal. A delay, a jerk, or a downshift that arrives on its own means the unit is not holding the gear it should. Clunking or whining in neutral can be bearings or other internal wear. Tell us if it happens cold, hot, or only on a hill. If you ignore the pattern, a serviceable unit can fail. If a shift or load complaint feels like an engine problem, we sort it out with ', { label: 'drivability diagnostics', href: '/services/drivability/' }, '.'],
         ],
       },
       {
         heading: 'Fluid service, clutch, torque converter, and a rebuild',
         paragraphs: [
-          ['The repair matches the finding. Fluid service and a flush are recommended when the fluid condition and the manufacturer procedure support them. A neglected unit is not flushed blindly. Parts are chosen for that transmission and explained before they are installed.'],
+          ['The repair matches the finding. We recommend fluid service and a flush when the fluid condition and the manufacturer procedure support them. If the unit has been neglected, we check the condition before we flush it. We choose parts for that transmission and explain them before we install them.'],
         ],
         items: [
           ['Transmission diagnosis, including controller data when the unit has it'],
@@ -986,7 +986,7 @@ export const powertrainArticles: ServiceArticle[] = [
       },
       {
         question: 'How do you check fluid if there is no dipstick?',
-        answer: ['Many newer automatics, CVTs, and dual-clutch units have no dipstick. Level and condition are checked with the procedure for that transmission. Healthy fluid is bright red and smells clean. Burnt smell or a dark brown color means it has overheated or broken down.'],
+        answer: ['Many newer automatics, CVTs, and dual-clutch units have no dipstick. We check level and condition with the procedure for that transmission. Healthy fluid is bright red and smells clean. Burnt smell or a dark brown color means it has overheated or broken down.'],
       },
       {
         question: 'What does a grind, a shake, or a whine mean?',
@@ -994,7 +994,7 @@ export const powertrainArticles: ServiceArticle[] = [
       },
       {
         question: 'Is red fluid under the car always transmission fluid?',
-        answer: ['Red fluid under the car is treated as a transmission leak until the source is found. Leaks are fixed before an internal repair is discussed. A rebuild or a replacement is the step when the unit itself is finished.'],
+        answer: ['We treat red fluid under the car as a transmission leak until we find where it is leaking. We fix the leak before we discuss an internal repair. A rebuild or a replacement is the step when the unit itself is finished.'],
       },
     ],
     related: ['drivability', 'check-engine', 'engine-repair'],

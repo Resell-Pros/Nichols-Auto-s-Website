@@ -13,14 +13,14 @@ export const chassisArticles: ServiceArticle[] = [
       {
         heading: 'Wheel speed during a hard stop',
         paragraphs: [
-          ['Anti-lock braking is there for a sudden stop and for a slick road. It keeps a wheel from locking, so the driver can still steer, and it lowers the chance of a skid. That matters on a wet street and in an emergency stop.'],
+          ['Anti-lock braking helps in a sudden stop and on a slick road. It keeps a wheel from locking, so you can still steer, and it lowers the chance of a skid. That matters on a wet street and in an emergency stop.'],
           ['Each wheel-speed sensor watches rotation at one corner and feeds the anti-lock controller. The controller uses those readings to apply the brake pressure that stop needs. A wrong reading can change how the car slows.'],
         ],
       },
       {
         heading: 'Sensor, control unit, hydraulic unit, and valves',
         paragraphs: [
-          ['Four pieces share the work. The inspection names which one is at fault before a sensor is ordered.'],
+          ['Four pieces share the work. We inspect them and say which one is at fault before we order a sensor.'],
         ],
         items: [
           ['Each speed sensor times its own wheel and passes that speed to the electronic control unit'],
@@ -45,15 +45,15 @@ export const chassisArticles: ServiceArticle[] = [
       {
         heading: 'Reading the sensor before replacing it',
         paragraphs: [
-          ['The lamp can be the sensor, the connector, the wiring, or the toothed ring the sensor reads as the wheel turns. Live speeds are compared corner to corner, and the wiring and the hub are checked before a sensor is ordered.'],
+          ['The lamp can be the sensor, the connector, the wiring, or the toothed ring the sensor reads as the wheel turns. We compare live speeds corner to corner, and we check the wiring and the hub before we order a sensor.'],
           [
             'Passenger cars and light trucks are both welcome. The same visit can include a ',
             { label: 'brake repair', href: '/services/brake-repair/' },
             ' inspection or a ',
             { label: 'brake fluid', href: '/services/brake-fluid/' },
-            ' exchange when the hydraulic side needs it. A check engine light that appears with the ABS lamp is followed on its own path, described under ',
+            ' exchange when the hydraulic side needs it. If a check engine light appears with the ABS lamp, we diagnose that lamp on its own. We explain it on the ',
             { label: 'check engine', href: '/services/check-engine/' },
-            '.',
+            ' page.',
           ],
           [
             'The shop has been on Kipling Street in Wheat Ridge since 1974. Drivers also come from ',
@@ -77,7 +77,7 @@ export const chassisArticles: ServiceArticle[] = [
       },
       {
         question: 'Can a wheel-speed sensor turn on the check engine light?',
-        answer: ['On some vehicles, yes. An ABS fault and a check engine light can appear together. The anti-lock inspection still has to separate the sensor from the wiring, the connector, and the ring it reads.'],
+        answer: ['On some vehicles, yes. An ABS fault and a check engine light can appear together. We still separate the sensor from the wiring, the connector, and the ring it reads.'],
       },
       {
         question: 'Why would a stop take longer?',
@@ -106,13 +106,13 @@ export const chassisArticles: ServiceArticle[] = [
         heading: 'Pedal force through hydraulic fluid',
         paragraphs: [
           ['The fluid carries the force of your foot out to the pads so the car can slow and stop. Disc brakes, drum brakes, and anti-lock systems all depend on that column of fluid. The same hydraulic layout is in cars, trucks, and SUVs, from a commuter sedan to a heavy-duty truck.'],
-          ['Nichols Auto Repair has done this brake maintenance in Wheat Ridge since 1974. The schedule is the one printed for that car.'],
+          ['Nichols Auto Repair has done this brake maintenance in Wheat Ridge since 1974. We follow the schedule printed for that car.'],
         ],
       },
       {
         heading: 'Moisture, heat, and contamination',
         paragraphs: [
-          ['Fluid does not stay as it was when it was poured in. The changes are why a flush exists.'],
+          ['Fluid does not stay as it was when it was poured in. Those changes are why we flush it.'],
         ],
         items: [
           ['It absorbs moisture from the air, which leads to corrosion inside the system and to weaker braking'],
@@ -125,9 +125,9 @@ export const chassisArticles: ServiceArticle[] = [
         paragraphs: [
           ['The interval most manufacturers publish is a flush at 2 years or at 24,000 miles. A soft, spongy, or inconsistent pedal is a reason to come in sooner, and so is a gap of several years since the last exchange.'],
           [
-            'The visit is a full brake evaluation first, so the recommendation can be a fluid exchange or a different brake repair. Pad and rotor work is written up under ',
+            'We start with a full brake evaluation, then we recommend a fluid exchange or a different brake repair. We describe pad and rotor work on the ',
             { label: 'brake repair', href: '/services/brake-repair/' },
-            '. An ABS lamp is a separate test, covered on the ',
+            ' page. If the ABS lamp is on, we run a separate test, which we cover on the ',
             { label: 'ABS wheel sensor', href: '/services/abs-wheel-sensor/' },
             ' page.',
           ],
@@ -143,7 +143,7 @@ export const chassisArticles: ServiceArticle[] = [
       {
         heading: 'DOT fluid, a line flush, and a bleed',
         paragraphs: [
-          [`The fluid installed is a DOT fluid matched to that vehicle's requirements. The old fluid is flushed from the lines and replaced. The system is then bled and closed so air is out and the circuit can hold pressure.`],
+          [`We install a DOT fluid matched to that vehicle's requirements. We flush the old fluid from the lines and replace it. We then bleed the system and close it so air is out and the circuit can hold pressure.`],
           [
             'That work covers disc brakes, drum brakes, and anti-lock hydraulics, on a car, a truck, or an SUV. Drivers come from ',
             { label: 'Wheat Ridge', href: '/service-areas/wheat-ridge/' },
@@ -176,7 +176,7 @@ export const chassisArticles: ServiceArticle[] = [
       },
       {
         question: 'Is a soft pedal always a fluid problem?',
-        answer: ['A soft, spongy, or inconsistent pedal can be old fluid, and it can be another fault in the brakes. The visit evaluates the system and then says whether a flush is the right job. A burning smell on a hard stop, a brake warning, longer stops, or noise while braking all belong in that evaluation.'],
+        answer: ['A soft, spongy, or inconsistent pedal can be old fluid, and it can be another fault in the brakes. We evaluate the system and then tell you whether a flush is the right job. A burning smell on a hard stop, a brake warning, longer stops, and noise while braking all belong in that check.'],
       },
     ],
     related: ['brake-repair', 'abs-wheel-sensor'],
@@ -197,7 +197,7 @@ export const chassisArticles: ServiceArticle[] = [
         heading: 'Tire life, fuel use, and a stable wheel',
         paragraphs: [
           ['Wheels that sit outside the manufacturer specification change more than comfort. They affect safety, fuel economy, and how long the tires last. Potholes, curbs, speed bumps, and ordinary wear move the angles over time.'],
-          ['Left that way, the car asks more of the tires and of the steering and suspension parts those tires pull against. Each chassis is set to its own specifications on computerized equipment.'],
+          ['Left that way, the car asks more of the tires and of the steering and suspension parts those tires pull against. We set each chassis to its own specifications on computerized equipment.'],
         ],
         items: [
           ['Uneven tread and an early tire replacement'],
@@ -210,7 +210,7 @@ export const chassisArticles: ServiceArticle[] = [
       {
         heading: 'Camber, toe, and caster',
         paragraphs: [
-          ['Alignment is the adjustment of those wheel angles back to the specification for that vehicle. The rack measures three of them.'],
+          ['Alignment is the adjustment of those wheel angles back to the specification for that vehicle. We measure camber, toe, and caster on the alignment rack.'],
         ],
         subsections: [
           {
@@ -250,13 +250,13 @@ export const chassisArticles: ServiceArticle[] = [
       {
         heading: 'Pressure, balance, axles, and suspension before the adjustment',
         paragraphs: [
-          ['The angles are set after the parts that hold them are sound. A bent control arm or a loose suspension lets those angles drift again.'],
+          ['We set the angles after the parts that hold them are sound. A bent control arm or a loose suspension lets those angles drift again.'],
           [
-            'Front-wheel drive, rear-wheel drive, and all-wheel drive are all measured on 3D and laser-guided equipment. You get a digital inspection report of the readings. If the tires are cupped or a strut was just replaced, the ',
+            'We measure front-wheel drive, rear-wheel drive, and all-wheel drive on 3D and laser-guided equipment. You get a digital inspection report of the readings. If the tires are cupped or we just replaced a strut, that work often comes first. We describe it on the ',
             { label: 'shocks and struts', href: '/services/shocks-struts/' },
             ' page and the ',
             { label: 'suspension repair', href: '/services/suspension/' },
-            ' page describe the work that often comes first. A pull that tracks to the steering gear is covered under ',
+            ' page. If a pull tracks to the steering gear, we cover that under ',
             { label: 'steering repair', href: '/services/steering/' },
             '.',
           ],
@@ -290,7 +290,7 @@ export const chassisArticles: ServiceArticle[] = [
       },
       {
         question: 'Do you align front-wheel, rear-wheel, and all-wheel-drive vehicles?',
-        answer: ['Yes. The angles are set to that vehicle specification on computerized 3D and laser-guided equipment. The report shows the readings. Tire pressure, balance, axles, control arms, and the suspension are checked before the adjustment.'],
+        answer: ['Yes. We set the angles to that vehicle specification on computerized 3D and laser-guided equipment. The report shows the readings. We check tire pressure, balance, axles, control arms, and the suspension before the adjustment.'],
       },
       {
         question: 'Should alignment follow new tires or suspension work?',
@@ -314,8 +314,8 @@ export const chassisArticles: ServiceArticle[] = [
       {
         heading: 'The structure under the body panels',
         paragraphs: [
-          ['People sometimes use the word chassis for the cabin. Here it means the underlying structure, the vehicle with the body panels set aside. Passengers sit in the body. The chassis is what the mechanical systems are built on.'],
-          ['When that structure is in poor shape, the ride, the way the car handles, the fuel it uses, and its safety all move with it. James Block leads the shop. Chassis inspections and repairs have been part of the Wheat Ridge work since 1974.'],
+          ['Some people use the word chassis for the cabin. We use it for the underlying structure, the vehicle with the body panels set aside. You sit in the body. The mechanical systems are built on the chassis.'],
+          ['When that structure is in poor shape, the ride, the handling, the fuel the car uses, and its safety all change with it. James Block leads the shop. We have inspected and repaired chassis in Wheat Ridge since 1974.'],
         ],
       },
       {
@@ -346,22 +346,22 @@ export const chassisArticles: ServiceArticle[] = [
       {
         heading: 'Fluids, belts, and the checks that protect the chassis',
         paragraphs: [
-          ['Regular service keeps small wear from becoming a chassis repair. The shop recommends these visits as upkeep, because they support performance and the life of the vehicle.'],
+          ['Regular service keeps small wear from becoming a chassis repair. We recommend these visits as upkeep, because they support performance and the life of the vehicle.'],
           [
             'A ',
             { label: 'power steering fluid', href: '/services/power-steering-fluid/' },
-            ' flush belongs on that list, and so does a flush of the transmission fluid, plus a look at belts and hoses with replacement when they are due. ',
-            { label: 'Suspension', href: '/services/suspension/' },
-            ' and ',
+            ' flush belongs on that list, and so does a flush of the transmission fluid, plus a look at belts and hoses with replacement when they are due. We also evaluate the ',
+            { label: 'suspension', href: '/services/suspension/' },
+            ' and the ',
             { label: 'steering', href: '/services/steering/' },
-            ' evaluations are the other half. The shop is at 5030 Kipling Street in the 80033 ZIP, and the same building handles scheduled maintenance, engine service, and full-vehicle diagnostics.',
+            '. The shop is at 5030 Kipling Street in the 80033 ZIP, and we handle scheduled maintenance, engine service, and full-vehicle diagnostics in that building.',
           ],
         ],
         items: [
-          ['Belts and hoses inspected, and replaced when they are due'],
-          ['Power steering fluid exchanged on a hydraulic system'],
-          ['Transmission fluid exchanged'],
-          ['A hands-on look at the steering and the suspension'],
+          ['We inspect belts and hoses, and we replace them when they are due'],
+          ['We exchange power steering fluid on a hydraulic system'],
+          ['We exchange the transmission fluid'],
+          ['We look over the steering and the suspension by hand'],
         ],
       },
     ],
@@ -373,7 +373,7 @@ export const chassisArticles: ServiceArticle[] = [
       },
       {
         question: 'How is the chassis different from the body?',
-        answer: ['The body is where people sit. The chassis is the mechanical structure underneath, the car with the body panels taken off the description. Ride quality, handling, fuel use, and safety all follow the condition of that structure.'],
+        answer: ['The body is where you sit. The chassis is the mechanical structure underneath, what you would see with the body panels off. Ride quality, handling, fuel use, and safety all follow the condition of that structure.'],
       },
       {
         question: 'Can chassis trouble show up as higher fuel use?',
@@ -381,7 +381,7 @@ export const chassisArticles: ServiceArticle[] = [
       },
       {
         question: 'Which services help keep the chassis sound?',
-        answer: ['Exchange the transmission fluid and the power steering fluid, inspect belts and hoses and replace the ones that are due, and evaluate the steering and the suspension. Those visits are how wear is caught before it becomes a larger repair.'],
+        answer: ['We exchange the transmission fluid and the power steering fluid, inspect belts and hoses and replace the ones that are due, and evaluate the steering and the suspension. On those visits we catch wear before it becomes a larger repair.'],
       },
     ],
     related: ['suspension', 'steering', 'power-steering-fluid'],
@@ -430,7 +430,7 @@ export const chassisArticles: ServiceArticle[] = [
       {
         heading: 'Highway float, lean, nose dive, and squat',
         paragraphs: [
-          ['These are the signs the dampers are no longer doing the job. Most shock and strut replacements are finished in a few hours. The vehicle and the extent of the wear change that time.'],
+          ['These signs mean the dampers are no longer doing the job. We finish most shock and strut replacements in a few hours. The vehicle and how far the wear has gone change that time.'],
         ],
         items: [
           ['A bouncy or floaty feeling at highway speed'],
@@ -443,8 +443,8 @@ export const chassisArticles: ServiceArticle[] = [
       {
         heading: 'The 50,000 to 100,000 mile range, in pairs',
         paragraphs: [
-          ['A common replacement window for shocks and struts is 50,000 to 100,000 miles. Where a set falls in that window depends on the roads it sees and on the vehicle.'],
-          ['The two dampers on an axle are replaced together, both fronts or both rears, so the handling stays balanced. Leaving a worn pair in place brings sloppy control, tires that wear off unevenly, and stops that need more pavement. A fresh pair settles the body and makes the ride comfortable again. Drivers come from Wheat Ridge, Arvada, Edgewater, Lakewood, and Golden.'],
+          ['We commonly replace shocks and struts between 50,000 and 100,000 miles. Where a set falls in that range depends on the roads it sees and on the vehicle.'],
+          ['We replace the two dampers on an axle together, both fronts or both rears, so the handling stays balanced. Leaving a worn pair in place brings sloppy control, tires that wear off unevenly, and stops that need more pavement. A fresh pair settles the body and makes the ride comfortable again. Drivers come from Wheat Ridge, Arvada, Edgewater, Lakewood, and Golden.'],
         ],
       },
     ],
@@ -493,19 +493,19 @@ export const chassisArticles: ServiceArticle[] = [
         heading: 'Hydraulic assist and electric assist',
         paragraphs: [
           ['Power steering is what makes a modern vehicle reasonable to turn in traffic around Wheat Ridge, Arvada, Edgewater, Lakewood, and the towns nearby. Two assist layouts are common, and the repair follows the one on the car.'],
-          ['The shop works on the car in the bay domestic and imported vehicles. Fluid exchange, rack-and-pinion replacement, pump replacement, and a full system diagnosis are all part of the steering work.'],
+          ['We work on domestic and imported vehicles in the bay. We exchange fluid, replace rack-and-pinion gears, replace pumps, and diagnose the full system as part of the steering work.'],
         ],
         subsections: [
           {
             heading: 'Hydraulic power steering',
             paragraphs: [
-              ['Hydraulic assist puts the fluid under pressure so the wheels turn with less effort at the rim. Fluid that has gone dirty, or a leak, leaves the assist weak or failed. The fluid service itself is described on the ', { label: 'power steering fluid', href: '/services/power-steering-fluid/' }, ' page.'],
+              ['Hydraulic assist puts the fluid under pressure so the wheels turn with less effort at the rim. Fluid that has gone dirty, or a leak, leaves the assist weak or failed. We describe that fluid service on the ', { label: 'power steering fluid', href: '/services/power-steering-fluid/' }, ' page.'],
             ],
           },
           {
             heading: 'Electric power steering',
             paragraphs: [
-              ['Electric power steering assists with a motor and sensors. Fewer parts and lower fuel use are the trade, and the system still needs diagnosis when the assist falters.'],
+              ['Electric power steering assists with a motor and sensors. It uses fewer parts and less fuel, and the system still needs diagnosis when the assist falters.'],
             ],
           },
         ],
@@ -513,7 +513,7 @@ export const chassisArticles: ServiceArticle[] = [
       {
         heading: 'Rack-and-pinion gears and the steering box',
         paragraphs: [
-          ['The assist system pushes on one of two steering mechanisms. Both are serviced, repaired, and replaced here when a part has failed.'],
+          ['The assist system pushes on one of two steering mechanisms. We service, repair, and replace both here when a part has failed.'],
         ],
         subsections: [
           {
@@ -533,7 +533,7 @@ export const chassisArticles: ServiceArticle[] = [
       {
         heading: 'A stiff wheel, a slip, a grind, or a leak',
         paragraphs: [
-          ['These are the warnings to bring in. A pull can come from the alignment, and it can come from the steering gear. A ', { label: 'wheel alignment', href: '/services/wheel-alignment/' }, ' is part of finishing many steering repairs. Suspension play can feel like a steering fault, which is why the ', { label: 'suspension', href: '/services/suspension/' }, ' is checked when the complaint is a wander or a clunk.'],
+          ['Bring the car in for any of these warnings. A pull can come from the alignment, and it can come from the steering gear. We finish many steering repairs with a ', { label: 'wheel alignment', href: '/services/wheel-alignment/' }, '. Suspension play can feel like a steering fault, so we check the ', { label: 'suspension', href: '/services/suspension/' }, ' when the complaint is a wander or a clunk.'],
         ],
         items: [
           ['Fluid from the power steering system on the ground beneath the car'],
@@ -562,7 +562,7 @@ export const chassisArticles: ServiceArticle[] = [
       },
       {
         question: 'Do you replace pumps and racks?',
-        answer: ['Yes. Pumps are replaced, racks are serviced or replaced, and the steering fluid is flushed, on domestic and imported vehicles. The diagnosis comes before the part.'],
+        answer: ['Yes. We replace pumps, service or replace racks, and flush the steering fluid, on domestic and imported vehicles. We diagnose the system before we sell the part.'],
       },
     ],
     related: ['power-steering-fluid', 'wheel-alignment', 'suspension'],
@@ -589,13 +589,13 @@ export const chassisArticles: ServiceArticle[] = [
       {
         heading: 'Frame, arms, axles, shocks, and struts',
         paragraphs: [
-          ['The inspection walks the parts that share the load. Steering is checked with them, because the two systems turn the car with modest effort from the driver. Tires and wheels are the contact with the pavement. A tired suspension makes that contact irregular and reduces grip.'],
+          ['We inspect the parts that share the load. We check the steering with them, because the two systems turn the car with modest effort from you. The tires and wheels are the contact with the pavement. A tired suspension makes that contact irregular and reduces grip.'],
           [
-            'Shock and strut replacement, axle service, and control arm repairs are the usual outcomes. Damper detail is on the ',
+            'We usually replace shocks and struts, service an axle, or repair a control arm. We explain the dampers on the ',
             { label: 'shocks and struts', href: '/services/shocks-struts/' },
-            ' page. If the geometry changes, ',
+            ' page. If the geometry changes, we finish with a ',
             { label: 'wheel alignment', href: '/services/wheel-alignment/' },
-            ' is part of finishing. A loose or wandering wheel can also be ',
+            '. A loose or wandering wheel can also come from the ',
             { label: 'steering', href: '/services/steering/' },
             '.',
           ],
@@ -612,7 +612,7 @@ export const chassisArticles: ServiceArticle[] = [
       {
         heading: 'Control arms around 90,000 to 100,000 miles',
         paragraphs: [
-          ['A common point for control-arm replacement is 90,000 to 100,000 miles. An arm that is already bent, or one that has play, comes off that schedule and onto the repair list sooner. The mileage is a planning figure. The inspection decides the arm on the car.'],
+          ['We commonly replace control arms between 90,000 and 100,000 miles. If an arm is already bent, or if it has play, we repair it sooner than that schedule. We use the mileage as a planning figure. We inspect the arm on the car and decide from that.'],
         ],
       },
       {
@@ -635,7 +635,7 @@ export const chassisArticles: ServiceArticle[] = [
     faqs: [
       {
         question: 'When are control arms usually replaced?',
-        answer: ['A common point is 90,000 to 100,000 miles. A worn or bent arm is replaced when the inspection finds it, because the arm links the wheel to the frame and a bad one pulls alignment off and wears the tires unevenly.'],
+        answer: ['A common point is 90,000 to 100,000 miles. We replace a worn or bent arm when the inspection finds it, because the arm links the wheel to the frame and a bad one pulls alignment off and wears the tires unevenly.'],
       },
       {
         question: 'What does oil on the outside of a shock mean?',
@@ -674,20 +674,20 @@ export const chassisArticles: ServiceArticle[] = [
       {
         heading: 'Drain, refill, bleed, and a check under load',
         paragraphs: [
-          ['A flush is a set sequence, then a look at the parts the fluid runs through. Many of these complaints clear up with a flush or a small repair. Ignored, they can become a larger steering failure. The mechanical side of that failure is on the ', { label: 'steering repair', href: '/services/steering/' }, ' page.'],
+          ['We flush the system in a set sequence, then we look at the parts the fluid runs through. A flush or a small repair clears up many of these complaints. If you ignore them, they can become a larger steering failure. We cover the mechanical side of that failure on the ', { label: 'steering repair', href: '/services/steering/' }, ' page.'],
         ],
         steps: [
-          { title: 'Drain the reservoir and the lines', text: ['The old fluid comes out of the reservoir and the lines before anything new goes in.'] },
-          { title: 'Refill with the fluid that vehicle specifies', text: ['The refill is the fluid named for that vehicle.'] },
-          { title: 'Bleed the air', text: ['Air bubbles are bled out so the assist does not surge or groan.'] },
-          { title: 'Inspect hoses, belts, and seals', text: ['Hoses, belts, and seals are checked for leaks and cracks.'] },
-          { title: 'Turn the wheel under load', text: ['Steering is tested under load to confirm the assist feels the way that system was designed to feel: smooth and responsive.'] },
+          { title: 'Drain the reservoir and the lines', text: ['We drain the old fluid from the reservoir and the lines before anything new goes in.'] },
+          { title: 'Refill with the fluid that vehicle specifies', text: ['We refill the system with the fluid that vehicle specifies.'] },
+          { title: 'Bleed the air', text: ['We bleed the air bubbles out so the assist does not surge or groan.'] },
+          { title: 'Inspect hoses, belts, and seals', text: ['We check hoses, belts, and seals for leaks and cracks.'] },
+          { title: 'Turn the wheel under load', text: ['We turn the wheel under load to confirm the assist feels the way that system was designed to feel: smooth and responsive.'] },
         ],
       },
       {
         heading: 'Hydraulic pumps and electric motors',
         paragraphs: [
-          ['The shop identifies which system is on the car and recommends the service that system actually uses.'],
+          ['We identify which system is on the car and recommend the service that system actually uses.'],
         ],
         subsections: [
           {
@@ -708,7 +708,7 @@ export const chassisArticles: ServiceArticle[] = [
         heading: 'A whine, a jerky wheel, and the warning lamp',
         paragraphs: [
           [
-            'Each of these can mean the fluid needs attention on a hydraulic car. A wander can also be an alignment issue, covered under ',
+            'Each of these can mean the fluid needs attention on a hydraulic car. A wander can also be an alignment issue, which we cover under ',
             { label: 'wheel alignment', href: '/services/wheel-alignment/' },
             '. Drivers come from Wheat Ridge, Arvada, Edgewater, Lakewood, and Golden.',
           ],
@@ -727,7 +727,7 @@ export const chassisArticles: ServiceArticle[] = [
     faqs: [
       {
         question: 'What is included in a power steering fluid flush?',
-        answer: ['The old fluid is drained from the reservoir and the lines, the system is refilled with the fluid specified for that vehicle, air is bled out, hoses, belts, and seals are inspected for leaks and cracks, and the steering is tested under load.'],
+        answer: ['We drain the old fluid from the reservoir and the lines, refill with the fluid specified for that vehicle, bleed the air, inspect hoses, belts, and seals for leaks and cracks, and test the steering under load.'],
       },
       {
         question: 'Which vehicles have no power steering fluid?',
@@ -760,7 +760,7 @@ export const chassisArticles: ServiceArticle[] = [
         heading: 'Fob signals, the key, and the interior button',
         paragraphs: [
           ['A door can be locked or unlocked from a remote key fob, from the key in the door, or from an interior button. When that stops working, the driver can be locked out, or the vehicle can be left unsecured.'],
-          ['The fob sends a radio signal. The key works the lock directly. The interior buttons send their own command. All three end at the door lock actuator, the part that moves the mechanism. Nichols Auto Repair diagnoses manual and electronic locks. Manual locks and electronic locks are both in the shop. The work has gone on in Wheat Ridge since 1974.'],
+          ['The fob sends a radio signal. The key works the lock directly. The interior buttons send their own command. All three end at the door lock actuator, the part that moves the mechanism. Nichols Auto Repair diagnoses manual and electronic locks. We have done that work in Wheat Ridge since 1974.'],
         ],
       },
       {
@@ -769,11 +769,11 @@ export const chassisArticles: ServiceArticle[] = [
           ['Under the key latch is the actuator. The fob and the interior switch are what trigger it. From the actuator, metal rods run to the latch and to the knob on the door. When the actuator runs, those rods move the latch between locked and unlocked.'],
           ['Unlocked, the outside handle still pulls the latch, and the door opens. Locked, that handle is uncoupled from the latch, and someone outside cannot open the door. A worn actuator, a rod that has popped off, or a fault in the electronics stops the sequence.'],
           [
-            'The repair may be the actuator, the wiring, the key fob, or the mechanical linkage. Electrical diagnosis for the circuit is related work, listed under ',
+            'The repair may be the actuator, the wiring, the key fob, or the mechanical linkage. We diagnose the circuit under ',
             { label: 'electrical', href: '/services/electrical/' },
-            '. A broader ',
+            '. If the car is also in for maintenance, a ',
             { label: 'tune-up', href: '/services/tune-up/' },
-            ' is a separate visit when the car is in for maintenance at the same time.',
+            ' can be a separate visit at the same time.',
           ],
         ],
       },
@@ -814,11 +814,11 @@ export const chassisArticles: ServiceArticle[] = [
       },
       {
         question: 'Why might only some doors respond?',
-        answer: ['A single door often points to that door actuator, its rods, or its wiring. When no door responds, the fob and the shared controls are checked as well. Clicking, grinding, dead interior buttons, repeated lockouts, and visible damage at the mechanism are the other clues.'],
+        answer: ['A single door often points to that door actuator, its rods, or its wiring. When no door responds, we check the fob and the shared controls as well. Clicking, grinding, dead interior buttons, repeated lockouts, and visible damage at the mechanism are the other clues.'],
       },
       {
         question: 'Do you repair manual locks and electronic locks?',
-        answer: ['Yes. Both are diagnosed. The failed piece may be the actuator, the wiring, the key fob, or the mechanical linkage. The diagnosis does not depend on the badge.'],
+        answer: ['Yes. We diagnose both. The failed piece may be the actuator, the wiring, the key fob, or the mechanical linkage. We do that work on any make.'],
       },
     ],
     related: ['electrical', 'tune-up'],
@@ -839,14 +839,14 @@ export const chassisArticles: ServiceArticle[] = [
         heading: 'The windshield as a structural panel',
         paragraphs: [
           ['A chip or a crack is a safety problem as well as a mark on the glass. The windshield blocks wind and debris, and it is a structural part of the vehicle. Nichols Auto Repair has repaired windshields for Wheat Ridge drivers since 1974.'],
-          ['The visit starts with an assessment of the damage. Resin goes on when the break is a repair candidate. The goals are a clearer view, a crack that stops growing, and glass that keeps its structural strength.'],
+          ['We start by assessing the damage. We apply resin when the break can be repaired. We want a clearer view, a crack that stops growing, and glass that keeps its structural strength.'],
         ],
       },
       {
         heading: 'Stone chips, star cracks, and bullseyes',
         paragraphs: [
-          ['These are the breaks the shop fills. A repairable surface crack is generally shorter than 6 inches. A break that has grown past that, one that has gone deep, or one sitting where the driver looks through the glass is discussed as a replacement.'],
-          ['If the glass is replaced on a vehicle whose forward camera looks through the windshield, that camera may need calibration afterward. That electronic work sits alongside ', { label: 'electrical', href: '/services/electrical/' }, ' diagnosis when the car has those features.'],
+          ['We fill these breaks. A repairable surface crack is generally shorter than 6 inches. We discuss a replacement when a break has grown past that, gone deep, or sits where you look through the glass.'],
+          ['If we replace the glass on a vehicle whose forward camera looks through the windshield, that camera may need calibration afterward. We handle that electronic work along with ', { label: 'electrical', href: '/services/electrical/' }, ' diagnosis when the car has those features.'],
         ],
         items: [
           ['A bullseye, the round mark a stone leaves in the glass'],
@@ -858,7 +858,7 @@ export const chassisArticles: ServiceArticle[] = [
       {
         heading: 'Vibration, temperature, and moisture',
         paragraphs: [
-          ['A small chip becomes a long crack when it is left alone. Early resin work is how a replacement is avoided. The glass is stressed by ordinary driving even on a smooth day.'],
+          ['A small chip becomes a long crack when it is left alone. We use resin early so you can avoid a replacement. Ordinary driving stresses the glass even on a smooth day.'],
         ],
         items: [
           ['Vibration coming up from the road'],
@@ -871,7 +871,7 @@ export const chassisArticles: ServiceArticle[] = [
         heading: 'Damage that calls for a new windshield',
         paragraphs: [
           [
-            'Replacement is the recommendation when the break has grown long, gone deep, or landed where the driver looks out. The shop serves ',
+            'We recommend replacement when the break has grown long, gone deep, or landed where you look out. The shop serves ',
             { label: 'Wheat Ridge', href: '/service-areas/wheat-ridge/' },
             ' and the surrounding towns, including ',
             { label: 'Arvada', href: '/service-areas/arvada/' },
@@ -898,11 +898,11 @@ export const chassisArticles: ServiceArticle[] = [
       },
       {
         question: 'When is a new windshield the right call?',
-        answer: ['When the break is long, deep, or in the line of sight. The glass is assessed before any resin goes on, and that look decides between a fill and a replacement.'],
+        answer: ['When the break is long, deep, or in the line of sight. We assess the glass before any resin goes on, and that look decides between a fill and a replacement.'],
       },
       {
         question: 'Why does the glass matter to the structure of the car?',
-        answer: ['The windshield blocks wind and debris, and it is also a structural panel in the body. A repair is meant to keep that strength as well as the view. After a replacement, a forward camera that looks through the glass may need calibration.'],
+        answer: ['The windshield blocks wind and debris, and it is also a structural panel in the body. A repair keeps that strength as well as the view. After a replacement, a forward camera that looks through the glass may need calibration.'],
       },
     ],
     related: ['electrical'],

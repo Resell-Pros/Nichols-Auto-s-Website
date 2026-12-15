@@ -3,7 +3,7 @@ import type { VehicleArticle } from '../vehicle-articles/types';
 export const domesticArticles: VehicleArticle[] = [
   {
     slug: 'cadillac',
-    summary: `Cadillac began in 1902 with the Runabout and the Tonneau, then passed into General Motors and a sedan line that includes the CTS and the XTS. The current range also takes in the Escalade, a three-row body-on-frame SUV with room for eight, plus crossovers from the XT4 to the XT6. Brake repair, transmission repair, engine service, and scheduled maintenance are the jobs named for these cars.`,
+    summary: `Cadillac began in 1902 with the Runabout and the Tonneau, then passed into General Motors and a sedan line that includes the CTS and the XTS. The current range also takes in the Escalade, a three-row body-on-frame SUV with room for eight, plus crossovers from the XT4 to the XT6. We repair brakes and transmissions, service engines, and keep these cars on scheduled maintenance.`,
     meta: `Cadillac repair in Wheat Ridge for the XT5, Escalade, CTS, and V-Series, including brakes and scheduled service.`,
     sections: [
       {
@@ -11,7 +11,7 @@ export const domesticArticles: VehicleArticle[] = [
         paragraphs: [
           `Cadillac was put together from what remained of the Henry Ford Company after Ford walked away during a dispute with his backers. William Murphy and Lemuel Bowen, the investors on the other side of that dispute, brought in Henry M. Leland and started building around a one-cylinder engine he had already proved out. August 22, 1902 is the day the Cadillac Automobile Company came into existence. The Runabout and the Tonneau, each a two-seat machine from the horseless-carriage years, were both finished in October 1902. They went on display at New York's auto show in January 1903, and the purchases that stuck added up to about 2,000.`,
           `For years the cars were placed first in the country for how accurately they were engineered and how luxurious the finish was. General Motors purchased the firm in 1909 and pointed it at big luxury machines, limousines and ambulances included. The tailfin theme arrived with the 1948 models and was at its wildest in 1959.`,
-          `Front seatbelts went on Cadillacs in 1963, a step that helped bring about the later federal law requiring them in every vehicle. In 1964 Cadillac fielded the first car with automatic control of both cooling and heat, and by 1981 that system was fitted to every Cadillac. The Malcolm Baldrige National Quality Award came to Cadillac in 1990. In 1992, people were calling the Seville Touring Sedan the "Cadillac of the Year." Nichols has taken Cadillacs in Wheat Ridge since 1974.`,
+          `Front seatbelts went on Cadillacs in 1963, a step that helped bring about the later federal law requiring them in every vehicle. In 1964 Cadillac fielded the first car with automatic control of both cooling and heat, and by 1981 that system was fitted to every Cadillac. The Malcolm Baldrige National Quality Award came to Cadillac in 1990. In 1992, people were calling the Seville Touring Sedan the "Cadillac of the Year." We have worked on Cadillacs in Wheat Ridge since 1974.`,
         ],
       },
       {
@@ -23,7 +23,7 @@ export const domesticArticles: VehicleArticle[] = [
           },
           {
             name: `Cadillac XT5`,
-            text: `This mid-size SUV debuted in 2017 and went on to become Cadillac's best seller. Trims are luxury, premium luxury, and sport. Once the miles accumulate, the visits associated with an XT5 are engine service and scheduled maintenance.`,
+            text: `This mid-size SUV debuted in 2017 and went on to become Cadillac's best seller. Trims are luxury, premium luxury, and sport. Once the miles accumulate, we see an XT5 for engine service and scheduled maintenance.`,
           },
           {
             name: `Cadillac XT6`,
@@ -31,7 +31,7 @@ export const domesticArticles: VehicleArticle[] = [
           },
           {
             name: `Cadillac Escalade`,
-            text: `The Escalade arrived in 1999 as the full-size, body-on-frame SUV. Hip-hop artists made it a signature vehicle in the early 2000s, and executives still favor it. Three seating rows hold as many as eight people. Scheduled maintenance and engine service are the Escalade visits named with that body.`,
+            text: `The Escalade arrived in 1999 as the full-size, body-on-frame SUV. Hip-hop artists made it a signature vehicle in the early 2000s, and executives still favor it. Three seating rows hold as many as eight people. We handle scheduled maintenance and engine service on the Escalade.`,
           },
           {
             name: `Cadillac CT6`,
@@ -78,14 +78,14 @@ export const domesticArticles: VehicleArticle[] = [
   },
   {
     slug: 'chevrolet',
-    summary: `Chevrolet has carried the bowtie since 1911, on affordable pickups, SUVs, and sedans that sell by the million. A Silverado with a 6.2-liter V8 is a different machine from an Equinox, and a Malibu is the mid-size sedan in that same showroom. Brake work on a Tahoe and a check-engine inspection on a Malibu are the Chevrolet jobs named outright.`,
+    summary: `Chevrolet has carried the bowtie since 1911, on affordable pickups, SUVs, and sedans that sell by the million. A Silverado with a 6.2-liter V8 is a different machine from an Equinox, and a Malibu is the mid-size sedan in that same showroom. We do brake work on a Tahoe and a check-engine inspection on a Malibu.`,
     meta: `Chevrolet repair in Wheat Ridge for the Silverado, Tahoe, Equinox, and Colorado, including brakes and engine lights.`,
     sections: [
       {
         heading: `Bowtie trucks, SUVs, and sedans since 1911`,
         paragraphs: [
           `The bowtie has marked Chevrolet since 1911. Drivers know it for a price that stays within reach and for how often the vehicles show up in ordinary traffic. The work is split among pickups built for strength, SUVs built to be depended on, and sedans built to be inexpensive to run. Each year the sales total reaches into the millions of vehicles.`,
-          `That volume still tries to cover a whole household: a sedan for commuting, an SUV as the family grows, and a pickup when the job is heavy. Nichols has repaired cars in Wheat Ridge, Chevrolets among them, since 1974.`,
+          `That volume still tries to cover a whole household: a sedan for commuting, an SUV as the family grows, and a pickup when the job is heavy. Since 1974 we have repaired cars in Wheat Ridge, Chevrolets among them.`,
         ],
       },
       {
@@ -93,15 +93,15 @@ export const domesticArticles: VehicleArticle[] = [
         models: [
           {
             name: `Chevrolet Silverado`,
-            text: `The Silverado is the full-size truck aimed at work. It has a 6.2-liter V8, and a Duramax 3.0-liter turbo-diesel can be ordered as well. The pairing is presented as strong enough, and sturdy enough, for that kind of use.`,
+            text: `The Silverado is the full-size truck aimed at work. It has a 6.2-liter V8, and a Duramax 3.0-liter turbo-diesel can be ordered as well. That pairing is strong enough, and sturdy enough, for that kind of work.`,
           },
           {
             name: `Chevrolet Blazer`,
-            text: `The Blazer is the popular mid-size SUV. It is sold on the shape of the body and on the newest features Chevrolet was putting into the vehicle.`,
+            text: `The Blazer is the popular mid-size SUV. Shoppers came for the shape of the body and for the newest features Chevrolet was putting into the vehicle.`,
           },
           {
             name: `Chevrolet Malibu`,
-            text: `The Malibu is the mid-size sedan, described as both strong and efficient, and aimed at a daily commute as well as a longer road trip. A check-engine light on a Malibu is one inspection called out by name.`,
+            text: `The Malibu is a strong, efficient mid-size sedan for the daily commute and for a longer road trip. We inspect a check-engine light on a Malibu.`,
           },
           {
             name: `Chevrolet Equinox`,
@@ -109,7 +109,7 @@ export const domesticArticles: VehicleArticle[] = [
           },
           {
             name: `Chevrolet Tahoe`,
-            text: `The Tahoe is the full-size SUV. Seating runs to nine people, the cabin is roomy, the engine is strong, and towing is part of the family-hauler pitch. Brake repair on a Tahoe is the other Chevrolet job named outright.`,
+            text: `The Tahoe is the full-size SUV. Seating runs to nine people, the cabin is roomy, the engine is strong, and towing is part of the family-hauler pitch. We repair the brakes on a Tahoe.`,
           },
           {
             name: `Chevrolet Colorado`,
@@ -125,16 +125,16 @@ export const domesticArticles: VehicleArticle[] = [
     towns: ['wheat-ridge', 'arvada', 'edgewater', 'lakewood'],
     faqs: [
       [
-        `Which engines does the Silverado listing include?`,
-        `The Silverado is listed with a 6.2-liter V8, and a Duramax 3.0-liter turbo-diesel is available as well.`,
+        `Which engines does the Silverado come with?`,
+        `The Silverado has a 6.2-liter V8, and a Duramax 3.0-liter turbo-diesel is available as well.`,
       ],
       [
         `What did the 2020 dependability results say about the Equinox?`,
-        `Those 2020 J.D. Power U.S. Dependability Studies placed the Equinox last among compact SUVs for how often owners said something had gone wrong. Newer infotainment and safety features are part of that small SUV.`,
+        `Owners in the 2020 J.D. Power U.S. Dependability Studies reported fewer problems on the Equinox than on any other compact SUV. Newer infotainment and safety features are part of that small SUV.`,
       ],
       [
         `How much can a Colorado tow, and which 2020 award did it take?`,
-        `Towing on the mid-size Colorado is listed at as much as 7,000 pounds, and Kelley Blue Book handed that truck its KBB.com Best Buy Award for 2020.`,
+        `The mid-size Colorado is rated to tow as much as 7,000 pounds, and Kelley Blue Book handed that truck its KBB.com Best Buy Award for 2020.`,
       ],
     ],
   },
@@ -146,8 +146,8 @@ export const domesticArticles: VehicleArticle[] = [
       {
         heading: `A Big Three company built around sedans and minivans`,
         paragraphs: [
-          `In the United States, Chrysler is grouped with the Big Three automakers. The lineup attached to the name is sedans and minivans, offered as everyday transportation.`,
-          `J.D. Power has recognized Chrysler minivans with the title "Highest Ranked Minivan in Initial Quality." Edmunds and Parents Magazine named one the Best Family Minivan of 2017. The Wheat Ridge shop has had Chrysler work on its schedule since 1974.`,
+          `In the United States, Chrysler stands with the Big Three automakers. Sedans and minivans are what Chrysler offers for everyday transportation.`,
+          `J.D. Power has recognized Chrysler minivans with the title "Highest Ranked Minivan in Initial Quality." Edmunds and Parents Magazine named one the Best Family Minivan of 2017. Chrysler work has been on our Wheat Ridge schedule since 1974.`,
         ],
       },
       {
@@ -155,7 +155,7 @@ export const domesticArticles: VehicleArticle[] = [
         models: [
           {
             name: `Chrysler 200`,
-            text: `The 200 is a mid-size car offered with four doors and also as a convertible. Assembly ended in 2017. Cars from before that stop still need ordinary repairs and upkeep.`,
+            text: `The 200 is a mid-size car offered with four doors and also as a convertible. Assembly ended in 2017. We still do ordinary repairs and upkeep on cars from before that stop.`,
           },
           {
             name: `Chrysler 300`,
@@ -171,16 +171,16 @@ export const domesticArticles: VehicleArticle[] = [
     serviceHeading: `Chrysler intervals, brakes, transmissions, and hybrid electronics`,
     services: ['scheduled-maintenance', 'brake-repair', 'transmission-repair', 'electrical'],
     townHeading: `Chrysler sedans and minivans based in Wheat Ridge`,
-    townNote: `Chrysler scheduling for this shop is centered on Wheat Ridge, where local 300 sedans and Pacifica minivans are the cars being brought in.`,
+    townNote: `We schedule Chrysler work here in Wheat Ridge, where local 300 sedans and Pacifica minivans are the cars being brought in.`,
     towns: ['wheat-ridge'],
     faqs: [
       [
         `Which minivan honors does Chrysler cite, and for which year?`,
-        `One J.D. Power title attached to the minivans is "Highest Ranked Minivan in Initial Quality." Edmunds and Parents Magazine supplied the 2017 Best Family Minivan honor.`,
+        `J.D. Power gave the minivans the title "Highest Ranked Minivan in Initial Quality." Edmunds and Parents Magazine supplied the 2017 Best Family Minivan honor.`,
       ],
       [
         `Could a Chrysler 200 be ordered as a convertible, and when did it end?`,
-        `Shoppers could take the mid-size 200 with four doors or as a convertible. Building of the car stopped in 2017, and the ones already sold still come in for service.`,
+        `Shoppers could take the mid-size 200 with four doors or as a convertible. Building of the car stopped in 2017, and we still service the ones already sold.`,
       ],
       [
         `How many people fit in a Pacifica, and what is Stow 'n Go?`,
@@ -198,7 +198,7 @@ export const domesticArticles: VehicleArticle[] = [
         paragraphs: [
           `In 1900 the brothers Horace and John opened the Dodge Brothers Company, supplying engines and components to outside automakers. Olds Motor Vehicle Company and Ford were among those customers. Their first complete automobile was a 1914 touring car, the Model 30/35, with four cylinders. By 1916 only one car brand in the country was outselling Dodge.`,
           `Both brothers died in 1920. The firm passed to their widows, who put longtime employee Frederick Haynes in the president's chair, and Chrysler purchased Dodge in 1928. In 1932 Chrysler built a Los Angeles plant to assemble Dodge cars. Dodge also smoothed the dash so the knobs no longer protruded, bent the door handles into a curve, and added padding to the front seatbacks as protection for rear passengers.`,
-          `After World War II, sales climbed and the styling advanced under corporate design chief Virgil Exner. Stronger engines and the spread of freeway travel sent volume sharply higher in the 1960s. The Charger became a best seller and won several NASCAR races, while the Coronet R/T and the Super Bee found drivers hunting muscle cars. When the 1973 oil crisis hit, Dodge answered with compact family cars, the Aspen among them, carrying the slogan "Family Car of the Future." Dodges by the million are now driven worldwide, and this shop has repaired vehicles in Wheat Ridge since 1974.`,
+          `After World War II, sales climbed and the styling advanced under corporate design chief Virgil Exner. Stronger engines and the spread of freeway travel sent volume sharply higher in the 1960s. The Charger became a best seller and won several NASCAR races, while the Coronet R/T and the Super Bee found drivers hunting muscle cars. When the 1973 oil crisis hit, Dodge answered with compact family cars, the Aspen among them, carrying the slogan "Family Car of the Future." Dodges by the million are now driven worldwide, and we have repaired vehicles here in Wheat Ridge since 1974.`,
         ],
       },
       {
@@ -206,15 +206,15 @@ export const domesticArticles: VehicleArticle[] = [
         models: [
           {
             name: `Dodge Journey`,
-            text: `The Journey was sold as the lowest-priced mid-size crossover among its rivals, a mix of minivan and SUV meant to expand with a family and laid out with a great deal of storage. Three seating rows are fitted. The safety kit lists a rollover sensor, traction control, and a camera for reversing, and the National Highway Traffic Safety Administration kept giving the Journey its strongest safety scores for as long as the model was sold. Engine service is the under-hood visit attached to the Journey.`,
+            text: `The Journey was sold as the lowest-priced mid-size crossover among its rivals, a mix of minivan and SUV meant to expand with a family and laid out with a great deal of storage. Three seating rows are fitted. The safety kit lists a rollover sensor, traction control, and a camera for reversing, and the National Highway Traffic Safety Administration kept giving the Journey its strongest safety scores for as long as the model was sold. When a Journey is in the bay, we service the engine under the hood.`,
           },
           {
             name: `Dodge Durango`,
-            text: `The Durango is presented as the fastest standard three-row SUV in the country and the most capable SUV in that standard class. The shape reads as a more muscular minivan, with family room, a deep set of safety equipment, and enough power for rocky ground.`,
+            text: `The Durango is the fastest standard three-row SUV in the country and the most capable SUV in that standard class. The body looks like a more muscular minivan, with family room, a deep set of safety equipment, and enough power for rocky ground.`,
           },
           {
             name: `Dodge Grand Caravan`,
-            text: `The Grand Caravan is the minivan built around family trips. The most it is rated to tow is 2,000 pounds. Both the North American Car of the Year prize and Motor Trend's Car of the Year prize went to it in 1996. Second- and third-row Stow 'n Go seats fold flat to free cargo room, and Popular Science gave that idea its Best of What's New honor for 2005. Engine service is also the named under-hood job on this van.`,
+            text: `The Grand Caravan is the minivan built around family trips. The most it is rated to tow is 2,000 pounds. Both the North American Car of the Year prize and Motor Trend's Car of the Year prize went to it in 1996. Second- and third-row Stow 'n Go seats fold flat to free cargo room, and Popular Science gave that idea its Best of What's New honor for 2005. We also service the engine under the hood of this van.`,
           },
           {
             name: `Dodge Ram`,
@@ -226,7 +226,7 @@ export const domesticArticles: VehicleArticle[] = [
     serviceHeading: `Dodge engine service, intervals, safety electronics, and suspension`,
     services: ['engine-repair', 'scheduled-maintenance', 'electrical', 'suspension'],
     townHeading: `Dodges out of 80033, Jefferson County, and four nearby cities`,
-    townNote: `Dodge repairs are tied to Wheat Ridge and the 80033 zip, and to drivers coming from Arvada, Edgewater, Lakewood, and Golden. Jefferson County is named inside that same area.`,
+    townNote: `We repair Dodges for Wheat Ridge and the 80033 zip, and for drivers from Arvada, Edgewater, Lakewood, Golden, and Jefferson County.`,
     towns: ['wheat-ridge', 'arvada', 'edgewater', 'lakewood', 'golden'],
     faqs: [
       [
@@ -235,7 +235,7 @@ export const domesticArticles: VehicleArticle[] = [
       ],
       [
         `What can a Grand Caravan tow, and which awards did the van collect?`,
-        `The published tow maximum is 2,000 pounds. Calendar year 1996 brought both a North American Car of the Year win and a Motor Trend Car of the Year win. In 2005 Popular Science put the flat-folding Stow 'n Go seats on its Best of What's New list.`,
+        `The tow maximum is 2,000 pounds. Calendar year 1996 brought both a North American Car of the Year win and a Motor Trend Car of the Year win. In 2005 Popular Science put the flat-folding Stow 'n Go seats on its Best of What's New list.`,
       ],
       [
         `When did the Ram pickup leave the Dodge brand?`,
@@ -245,14 +245,14 @@ export const domesticArticles: VehicleArticle[] = [
   },
   {
     slug: 'ford',
-    summary: `Henry Ford founded the company in 1903, and the Model T that followed was built on an assembly line the firm treated as an industry first, a method Ford still uses. A household can split its Fords among a Fusion sedan, a Mustang, an Explorer, and an F-150. Scheduled maintenance is the service the lineup is explicitly tied to, next to the engine choices that separate those models.`,
+    summary: `Henry Ford founded the company in 1903, and the Model T that followed was built on an assembly line, which Ford took as an industry first and still uses. A household can split its Fords among a Fusion sedan, a Mustang, an Explorer, and an F-150. Scheduled maintenance is how we look after these Fords. The engine choices are what separate those models.`,
     meta: `Ford repair in Wheat Ridge for the Mustang, F-Series, Explorer, and Expedition, including scheduled service.`,
     sections: [
       {
         heading: `Henry Ford's 1903 company and the Model T line`,
         paragraphs: [
-          `Ford cars and trucks are a normal part of local traffic, and drivers tend to describe them as dependable and strong. The company dates to 1903, when Henry Ford founded it. Its first landmark vehicle, the Model T, was built on an assembly line presented as an industry first, and that method of building vehicles is still how Ford operates.`,
-          `The range was laid out so one brand could cover a commuting sedan, a sports car, a family SUV, and a work truck. Inside several of those nameplates, more than one powertrain was offered so the same model could be configured in different ways.`,
+          `Ford cars and trucks are a normal part of local traffic, and drivers find them dependable and strong. The company dates to 1903, when Henry Ford founded it. Its first landmark vehicle, the Model T, came off an assembly line the company counted as an industry first, and Ford still builds vehicles that way.`,
+          `One brand could cover a commuting sedan, a sports car, a family SUV, and a work truck. Inside several of those nameplates, more than one powertrain was offered so the same model could be configured in different ways.`,
         ],
       },
       {
@@ -264,7 +264,7 @@ export const domesticArticles: VehicleArticle[] = [
           },
           {
             name: `Ford Mustang`,
-            text: `The Mustang is the sports car, and the engines described for it are two. The EcoBoost is a four-cylinder rated at 310 horsepower. The GT uses a V8. The shape of the car and the sporty way it drives are what keep it in demand.`,
+            text: `The Mustang is the sports car, and we see two engines in it. The EcoBoost is a four-cylinder rated at 310 horsepower. The GT uses a V8. The shape of the car and the sporty way it drives are what keep it in demand.`,
           },
           {
             name: `Ford Escape`,
@@ -276,7 +276,7 @@ export const domesticArticles: VehicleArticle[] = [
           },
           {
             name: `Ford Expedition`,
-            text: `The Expedition is Ford's largest SUV, with cabin space to match that claim. A 3.5-liter EcoBoost engine reaches 400 horsepower and 480 lb-ft of torque, and the tow figure published for it is 9,300 pounds.`,
+            text: `The Expedition is Ford's largest SUV, with cabin space to match that claim. A 3.5-liter EcoBoost engine reaches 400 horsepower and 480 lb-ft of torque, and the tow rating is 9,300 pounds.`,
           },
           {
             name: `Ford F-Series`,
@@ -292,7 +292,7 @@ export const domesticArticles: VehicleArticle[] = [
     serviceHeading: `Scheduled Ford stops, engine work, and tow-rated drivetrains`,
     services: ['scheduled-maintenance', 'engine-repair', 'transmission-repair'],
     townHeading: `Fords through Wheat Ridge's 80033 zip and three neighboring cities`,
-    townNote: `Fords are treated as everyday traffic in Wheat Ridge, including the 80033 zip, and in Arvada, Edgewater, and Lakewood.`,
+    townNote: `Fords are everyday traffic in Wheat Ridge, including the 80033 zip, and in Arvada, Edgewater, and Lakewood.`,
     towns: ['wheat-ridge', 'arvada', 'edgewater', 'lakewood'],
     faqs: [
       [
@@ -305,59 +305,59 @@ export const domesticArticles: VehicleArticle[] = [
       ],
       [
         `How is the Expedition's 3.5-liter engine rated for power and towing?`,
-        `The Expedition, Ford's largest SUV, uses a 3.5-liter EcoBoost that reaches 400 horsepower and 480 lb-ft of torque, and it is published with a 9,300-pound tow figure.`,
+        `The Expedition, Ford's largest SUV, uses a 3.5-liter EcoBoost that reaches 400 horsepower and 480 lb-ft of torque, and towing is rated at 9,300 pounds.`,
       ],
     ],
   },
   {
     slug: 'gm',
-    summary: `GM work here covers more than one badge. A Cadillac and a Hummer sit at opposite ends of the range the shop names, with Buick, Chevrolet, and GMC between them, plus Pontiacs and Oldsmobiles that are still being driven. Factory-recommended service on those vehicles runs from an oil change and a four-wheel brake inspection to exhaust work and a battery.`,
+    summary: `GM work here covers more than one badge. A Cadillac and a Hummer sit at opposite ends of the range we service, with Buick, Chevrolet, and GMC between them, plus Pontiacs and Oldsmobiles that are still being driven. Factory-recommended service on those vehicles runs from an oil change and a four-wheel brake inspection to exhaust work and a battery.`,
     meta: `GM repair in Wheat Ridge for Cadillac, Buick, Chevrolet, GMC, Hummer, and older Pontiacs and Oldsmobiles.`,
     sections: [
       {
         heading: `American-built badges sharing one service habit`,
         paragraphs: [
-          `These are American-built General Motors vehicles. The current badges named together are Cadillac, Buick, Chevrolet, and GMC, and the shop's GM introduction also stretches from Cadillac out to Hummer. Pontiacs and Oldsmobiles stay in the picture when the cars are still on the road. GM repairs have been part of this Wheat Ridge shop since 1974, including for drivers throughout Jefferson County.`,
-          `Sorting out a complaint starts with looking the car over and testing it mechanically. The cause might be an exhaust repair, or it might be a battery that needs replacing. The inspection then checks whether that fault has disturbed another system, and the findings are laid out with the repairs that follow from them.`,
+          `These are American-built General Motors vehicles. The current badges are Cadillac, Buick, Chevrolet, and GMC, and the range stretches from Cadillac out to Hummer. When a Pontiac or an Oldsmobile is still on the road, it stays in our GM work. We have done GM repairs in Wheat Ridge since 1974, including for drivers throughout Jefferson County.`,
+          `We sort out a complaint by looking the car over and testing it mechanically. The cause might be an exhaust repair, or it might be a battery that needs replacing. We then check whether that fault has disturbed another system, and we lay out the findings with the repairs that follow from them.`,
         ],
       },
       {
-        heading: `The GM badges named for this shop`,
+        heading: `The GM badges we repair here`,
         models: [
           {
             name: `Cadillac`,
-            text: `Cadillac is the luxury name at one end of the GM group taken in here. A Cadillac is handled as a General Motors product from that group, on the same factory maintenance program as the other badges.`,
+            text: `Cadillac is the luxury name at one end of the GM group. We service that General Motors product on the same factory maintenance program as the other badges.`,
           },
           {
             name: `Buick`,
-            text: `Buick is one of the four current divisions listed with Cadillac, Chevrolet, and GMC. A Buick follows the same GM repair path and the maintenance GM recommends.`,
+            text: `Buick is one of the four current divisions, with Cadillac, Chevrolet, and GMC. A Buick gets the same GM repairs and the maintenance GM recommends.`,
           },
           {
             name: `Chevrolet`,
-            text: `Chevrolet is the volume name among those current divisions. It is called out on its own, between Buick and GMC, as a GM vehicle expected in regular service.`,
+            text: `Chevrolet is the volume name among those current divisions. Those cars come in for regular service, just as Buick and GMC do.`,
           },
           {
             name: `GMC`,
-            text: `GMC is listed as its own badge alongside Chevrolet. It stays inside the same GM repair work and the same factory maintenance program.`,
+            text: `GMC is its own badge alongside Chevrolet. GMC stays on the same repair work and the same factory maintenance program.`,
           },
           {
             name: `Hummer`,
-            text: `Hummer marks the far side of the range from Cadillac in the shop's GM description. It is included so the spread of General Motors vehicles is plain, and the factory service steps are described as available on every GM vehicle.`,
+            text: `Hummer marks the far side of the range from Cadillac. We service Hummers along with the other General Motors vehicles, and the factory service steps are available on every GM vehicle.`,
           },
           {
             name: `Pontiac`,
-            text: `Pontiac shows up for a different reason than the current divisions. The point is the cars still on the road. Those surviving Pontiacs are grouped with the active badges when GM repairs are discussed.`,
+            text: `Pontiac shows up for a different reason than the current divisions. Those cars are still on the road, and we repair the surviving Pontiacs along with the active badges.`,
           },
           {
             name: `Oldsmobile`,
-            text: `Oldsmobile is the other discontinued division named in that same remark about cars still being driven. A registered Oldsmobile stays inside GM repair work rather than being dropped because the badge is gone.`,
+            text: `Oldsmobile is the other discontinued division whose cars are still being driven. We keep a registered Oldsmobile in GM repair work rather than dropping it because the badge is gone.`,
           },
         ],
       },
       {
         heading: `Factory-recommended GM upkeep, step by step`,
         paragraphs: [
-          `Repair work sits beside a maintenance program built from the services GM recommends at the factory. That visit is offered across GM vehicles and includes the checks below.`,
+          `We do the repairs, and we follow a maintenance program built from the services GM recommends at the factory. We offer that visit across GM vehicles, and it includes the checks below.`,
         ],
         items: [
           `Instruments and warning lights are confirmed to operate`,
@@ -378,12 +378,12 @@ export const domesticArticles: VehicleArticle[] = [
     serviceHeading: `Factory GM service, oil changes, exhaust, and batteries`,
     services: ['factory-maintenance', 'oil-change', 'exhaust', 'electrical'],
     townHeading: `GM repairs based in Wheat Ridge and across Jefferson County`,
-    townNote: `GM repairs are located in Wheat Ridge and are described as reaching drivers throughout Jefferson County.`,
+    townNote: `We do GM repairs in Wheat Ridge, and we reach drivers throughout Jefferson County.`,
     towns: ['wheat-ridge'],
     faqs: [
       [
-        `Which discontinued GM divisions are still included because cars remain in use?`,
-        `Pontiacs and Oldsmobiles that are still on the road are named with Cadillac, Buick, Chevrolet, and GMC. Hummer is the other end of the range the shop's GM description sets against Cadillac.`,
+        `Which discontinued GM divisions do we still repair because the cars are still in use?`,
+        `We still repair Pontiacs and Oldsmobiles that are on the road, along with Cadillac, Buick, Chevrolet, and GMC. Hummer sits at the other end of the range from Cadillac.`,
       ],
       [
         `What does the factory GM visit do with the oil and the brakes?`,
@@ -391,7 +391,7 @@ export const domesticArticles: VehicleArticle[] = [
       ],
       [
         `Where do Jefferson County drivers fit into GM service?`,
-        `GM repairs are based in Wheat Ridge and are also described for drivers throughout Jefferson County. The shop has done that GM work since 1974.`,
+        `Our GM repairs are based in Wheat Ridge, and we also serve drivers throughout Jefferson County. We have done that GM work since 1974.`,
       ],
     ],
   },
@@ -404,8 +404,8 @@ export const domesticArticles: VehicleArticle[] = [
         heading: `Wartime 4x4s, a 28-year Wagoneer, and a Toledo headquarters`,
         paragraphs: [
           `Jeep began when the U.S. government called for vehicles to be built during World War II. The first was the Jeep 4x4, later given the line "America's greatest contribution to modern warfare." Another wartime machine, the MB, was reworked for desert patrols at long range, for sawmill duty, for pumps that fought fires, for clearing snow, and for plenty of other jobs. Civilian production opened with the CJ, a farm tool nicknamed the "All-Around Farm Work Horse." Jeep followed that with four-wheel-drive pickups, something no other American company had sold before.`,
-          `After the war the company experimented with passenger cars, then put its effort back on Army vehicles and farm work. The Station Wagon is a 1946 model, the Truck a 1947 model, and the Jeepster a 1948 model. In 1961 a two-wheel-drive Fleetvan showed up for short, repeated stops, the kind postal routes and ice-cream trucks make. The Wagoneer, an SUV introduced in 1962, then stayed on the line for 28 years, called the longest continuous production streak of any automobile in the United States.`,
-          `American Motors bought Jeep in 1970 for $70 million, and the J-10 and J-20 pickups followed in 1971. Four Wheeler magazine gave the Cherokee its Achievement Award in 1974, which is also the year Jeep repair started at this shop. Chrysler bought American Motors in 1987, and Jeep is still described as a Chrysler holding, with headquarters in Toledo, Ohio.`,
+          `After the war the company experimented with passenger cars, then put its effort back on Army vehicles and farm work. The Station Wagon is a 1946 model, the Truck a 1947 model, and the Jeepster a 1948 model. In 1961 a two-wheel-drive Fleetvan showed up for short, repeated stops, the kind postal routes and ice-cream trucks make. The Wagoneer, an SUV introduced in 1962, then stayed on the line for 28 years, the longest continuous production streak of any automobile in the United States.`,
+          `American Motors bought Jeep in 1970 for $70 million, and the J-10 and J-20 pickups followed in 1971. Four Wheeler magazine gave the Cherokee its Achievement Award in 1974, which is also the year we started Jeep repair here. Chrysler bought American Motors in 1987, and Jeep is still a Chrysler holding, with headquarters in Toledo, Ohio.`,
         ],
       },
       {
@@ -413,19 +413,19 @@ export const domesticArticles: VehicleArticle[] = [
         models: [
           {
             name: `Jeep Wrangler`,
-            text: `The Wrangler is the body-on-frame SUV people treat as the Jeep. Resale results place it near the top of the U.S. market. Buyers can choose two doors or four, and the four-door is the one more of them pick. Kelley Blue Book's 2009 Best Resale Value Award in the sport-utility group went to it, and Four Wheeler's Four-Wheeler of the Year title followed in 2007 and again in 2013.`,
+            text: `The Wrangler is the body-on-frame SUV people think of as the Jeep. Resale results place it near the top of the U.S. market. Buyers can choose two doors or four, and the four-door is the one more of them pick. Kelley Blue Book's 2009 Best Resale Value Award in the sport-utility group went to it, and Four Wheeler's Four-Wheeler of the Year title followed in 2007 and again in 2013.`,
           },
           {
             name: `Jeep Cherokee`,
-            text: `The Cherokee is credited with modernizing the SUV when it appeared in the 1980s. The compact crossover received a facelift for the 2019 model. Engine service and transmission repair are the jobs attached to a Cherokee no matter the year.`,
+            text: `The Cherokee is credited with modernizing the SUV when it appeared in the 1980s. The compact crossover received a facelift for the 2019 model. Whatever the year, we service the engine and repair the transmission on a Cherokee.`,
           },
           {
             name: `Jeep Grand Cherokee`,
-            text: `The Grand Cherokee is the top mid-size Jeep. It has taken more than 30 awards spanning off-road ability, luxury, value, best-in-class standing, and safety, and it has been called the most awarded SUV there has been. Among the named honors: The Detroit News called it Truck of the Year, MSN Auto called it the safest SUV in America, and the Insurance Institute for Highway Safety gave it a Top Safety Pick for 2011.`,
+            text: `The Grand Cherokee is the top mid-size Jeep. It has taken more than 30 awards spanning off-road ability, luxury, value, best-in-class standing, and safety, and it has been called the most awarded SUV there has been. Among those honors, The Detroit News called it Truck of the Year, MSN Auto called it the safest SUV in America, and the Insurance Institute for Highway Safety gave it a Top Safety Pick for 2011.`,
           },
           {
             name: `Jeep Compass`,
-            text: `The Compass is known as a smaller reading of the Grand Cherokee, with a roomy cargo hold and a current-looking design. The visits attached to it are scheduled maintenance, brake repair, and engine service.`,
+            text: `The Compass takes the Grand Cherokee idea down a size, with a roomy cargo hold and a current-looking design. We see the Compass for scheduled maintenance, brake repair, and engine service.`,
           },
           {
             name: `Jeep Renegade`,
@@ -433,40 +433,40 @@ export const domesticArticles: VehicleArticle[] = [
           },
           {
             name: `Jeep Gladiator`,
-            text: `The Gladiator is the mid-size pickup, presented as an all-new model. Resale projections put it ahead of every other car sold in the United States. Scheduled maintenance is the Gladiator service named when the truck comes in.`,
+            text: `The Gladiator is the mid-size pickup, introduced as an all-new model. Resale projections put it ahead of every other car sold in the United States. When that truck comes in, we do the scheduled maintenance.`,
           },
         ],
       },
     ],
-    serviceHeading: `Jeep engines, gearboxes, brakes, and the intervals named for them`,
+    serviceHeading: `Jeep engines, gearboxes, brakes, and the service intervals`,
     services: ['engine-repair', 'transmission-repair', 'brake-repair', 'scheduled-maintenance'],
     townHeading: `Jeeps between Wheat Ridge streets and the foothill towns`,
-    townNote: `Jeeps are a familiar sight in Wheat Ridge, Arvada, Edgewater, Lakewood, and Golden. Jeep repair is also tied to Jefferson County, and Compass visits are associated with the 80033 zip.`,
+    townNote: `Jeeps are a familiar sight in Wheat Ridge, Arvada, Edgewater, Lakewood, and Golden. We also repair Jeeps for Jefferson County, and Compass visits come from the 80033 zip.`,
     towns: ['wheat-ridge', 'arvada', 'edgewater', 'lakewood', 'golden'],
     faqs: [
       [
         `How long was the Wagoneer built, and why does that span get mentioned?`,
-        `Introduced in 1962, the Wagoneer SUV kept a single production run going for 28 years, which is described as the longest continuous automobile production run in United States history.`,
+        `Introduced in 1962, the Wagoneer SUV kept a single production run going for 28 years, the longest continuous automobile production run in United States history.`,
       ],
       [
         `What did American Motors pay for Jeep, and who is said to own it now?`,
-        `American Motors paid $70 million when it acquired Jeep in 1970. Chrysler's purchase of American Motors in 1987 is the deal that left Jeep with Chrysler, and the headquarters named for the brand are in Toledo, Ohio.`,
+        `American Motors paid $70 million when it acquired Jeep in 1970. Chrysler's purchase of American Motors in 1987 is the deal that left Jeep with Chrysler, and the headquarters are in Toledo, Ohio.`,
       ],
       [
-        `Which resale and off-road awards are listed for the Wrangler?`,
+        `Which resale and off-road awards did the Wrangler earn?`,
         `Kelley Blue Book gave the Wrangler its 2009 Best Resale Value Award among sport utilities, and Four Wheeler named it Four-Wheeler of the Year in 2007 and 2013. The four-door body is the more popular of the two.`,
       ],
     ],
   },
   {
     slug: 'lincoln',
-    summary: `Lincoln is Ford's luxury division, started by Henry Leland in 1917 and sold to Ford in 1922. Sedans people ask about include the Continental, with its twin-turbo 3.0-liter V6, and the MKZ. The Navigator is the large SUV, rated at 450 horsepower from a twin-turbo 3.5-liter engine. Scheduled maintenance, brake repair on a Continental, and transmission repair on a Navigator are the services named for the brand.`,
+    summary: `Lincoln is Ford's luxury division, started by Henry Leland in 1917 and sold to Ford in 1922. Sedans people ask about include the Continental, with its twin-turbo 3.0-liter V6, and the MKZ. The Navigator is the large SUV, rated at 450 horsepower from a twin-turbo 3.5-liter engine. We handle scheduled maintenance, brake repair on a Continental, and transmission repair on a Navigator.`,
     meta: `Lincoln repair in Wheat Ridge for the Navigator, Continental, Aviator, and MKT, including brakes and transmissions.`,
     sections: [
       {
         heading: `Leland's 1917 luxury house, inside Ford since 1922`,
         paragraphs: [
-          `Lincoln is the luxury division of Ford Motor Company. Henry Leland founded it in 1917 and chose the name because Abraham Lincoln was the first president he had voted for. Ford bought the company in 1922, and the cars have been associated with refined luxury from that sale onward.`,
+          `Lincoln is the luxury division of Ford Motor Company. Henry Leland founded it in 1917 and chose the name because Abraham Lincoln was the first president he had voted for. Ford bought the company in 1922, and the cars have stood for refined luxury from that sale onward.`,
           `The bodies the division is known for include formal sedans such as the Continental, crossovers such as the MKT, and SUVs such as the Navigator. Those shapes are what stand out in local traffic, in both car and utility form.`,
         ],
       },
@@ -475,19 +475,19 @@ export const domesticArticles: VehicleArticle[] = [
         models: [
           {
             name: `Lincoln Aviator`,
-            text: `The Aviator is the luxurious mid-size SUV. The cabin is plush, and the V6 is described as giving a smooth, polished drive.`,
+            text: `The Aviator is the luxurious mid-size SUV. The cabin is plush, and the V6 gives a smooth, polished drive.`,
           },
           {
             name: `Lincoln Continental`,
-            text: `The Continental is the luxury mid-size sedan. Power is a twin-turbocharged 3.0-liter V6, and the cabin gear includes a head-up display plus pre-collision assist that can apply the brakes on its own. Brake repair is the Continental service named for this sedan.`,
+            text: `The Continental is the luxury mid-size sedan. Power is a twin-turbocharged 3.0-liter V6, and the cabin gear includes a head-up display plus pre-collision assist that can apply the brakes on its own. We repair the brakes on this Continental.`,
           },
           {
             name: `Lincoln MKC`,
-            text: `The MKC is the premium compact SUV. It is sold on a plush ride, an infotainment system meant to be straightforward to use, and a styled exterior.`,
+            text: `The MKC is the premium compact SUV. It offers a plush ride, an infotainment system meant to be straightforward to use, and a styled exterior.`,
           },
           {
             name: `Lincoln MKT`,
-            text: `The MKT is the three-row mid-size crossover. Production ended in 2019, and the vehicle is still regarded as a fine one to drive, with an unusual shape and a very roomy interior.`,
+            text: `The MKT is the three-row mid-size crossover. Production ended in 2019, and it is still a fine car to drive, with an unusual shape and a very roomy interior.`,
           },
           {
             name: `Lincoln Nautilus`,
@@ -495,11 +495,11 @@ export const domesticArticles: VehicleArticle[] = [
           },
           {
             name: `Lincoln MKZ`,
-            text: `The MKZ is the luxurious mid-size sedan, with a drive described as both strong and refined. Co-pilot360 helps the driver hold the center of the lane and assists with parking, and the car has sensing for both forward and reverse.`,
+            text: `The MKZ is the luxurious mid-size sedan, and the drive is both strong and refined. Co-pilot360 helps the driver hold the center of the lane and assists with parking, and the car has sensing for both forward and reverse.`,
           },
           {
             name: `Lincoln Navigator`,
-            text: `The Navigator is the large luxury SUV. Its twin-turbo 3.5-liter engine is rated at 450 horsepower, with 510 lb-ft of torque beside that figure. The cabin uses Lincoln's newest equipment and is described as extremely opulent. Transmission repair is the Navigator service named for this SUV.`,
+            text: `The Navigator is the large luxury SUV. Its twin-turbo 3.5-liter engine is rated at 450 horsepower, with 510 lb-ft of torque beside that figure. The cabin uses Lincoln's newest equipment and is extremely opulent. We repair the transmission on this Navigator.`,
           },
         ],
       },
@@ -515,12 +515,12 @@ export const domesticArticles: VehicleArticle[] = [
         `Henry Leland founded Lincoln in 1917 and named it for Abraham Lincoln, the first president he had voted for. Ford bought the company in 1922.`,
       ],
       [
-        `What engine and crash-avoidance equipment does the Continental list?`,
-        `This luxury mid-size sedan uses a twin-turbo 3.0-liter V6. A head-up display is fitted, and pre-collision assist can brake automatically. Brake repair is the service named for the Continental.`,
+        `What engine and crash-avoidance equipment does the Continental have?`,
+        `This luxury mid-size sedan uses a twin-turbo 3.0-liter V6. A head-up display is fitted, and pre-collision assist can brake automatically. We look after the brakes on the Continental.`,
       ],
       [
         `How much power and torque does the Navigator's engine make?`,
-        `On the large Navigator, the twin-turbo 3.5-liter is listed at 450 horsepower and at 510 lb-ft. Transmission repair is the service named for that SUV.`,
+        `On the large Navigator, the twin-turbo 3.5-liter is rated at 450 horsepower and at 510 lb-ft. Owners bring that SUV to us for transmission repair.`,
       ],
     ],
   },
@@ -533,7 +533,7 @@ export const domesticArticles: VehicleArticle[] = [
         heading: `The Ford brand that stood between Ford and Lincoln`,
         paragraphs: [
           `Mercury was a Ford Motor Company marque from 1938 to 2011. Its job was the gap between Ford and Lincoln: luxury and style at a price under Lincoln's.`,
-          `Assembly has stopped, and collectors and enthusiasts still seek the cars out. They are associated with a smooth ride, a sleek shape, and luxury fittings, and they still show up on roads around Colorado. Across those decades the division also built ordinary sedans, sports cars, and minivans besides the nameplates people remember first.`,
+          `Assembly has stopped, and collectors and enthusiasts still seek the cars out. They are known for a smooth ride, a sleek shape, and luxury fittings, and they still show up on roads around Colorado. Across those decades the division also built ordinary sedans, sports cars, and minivans besides the nameplates people remember first.`,
         ],
       },
       {
@@ -541,7 +541,7 @@ export const domesticArticles: VehicleArticle[] = [
         models: [
           {
             name: `Mercury Grand Marquis`,
-            text: `The Grand Marquis was the full-size sedan, liked for a smooth ride and a roomy cabin. Production ran from 1975 to 2011, and the car became a preference for police agencies and for fleet operators. It is still counted among Mercury's best sellers.`,
+            text: `The Grand Marquis was the full-size sedan, liked for a smooth ride and a roomy cabin. Production ran from 1975 to 2011, and the car became a preference for police agencies and for fleet operators. It is still one of Mercury's best sellers.`,
           },
           {
             name: `Mercury Milan`,
@@ -553,7 +553,7 @@ export const domesticArticles: VehicleArticle[] = [
           },
           {
             name: `Mercury Sable`,
-            text: `The Sable was built from 1986 to 2005 and was once the brand's best seller. It was eventually dropped, during a stretch some observers described as Mercury losing its way. The car's standing continues in the classic-car and used-car markets.`,
+            text: `The Sable was built from 1986 to 2005 and was once the brand's best seller. It was eventually dropped, during a stretch some observers saw as Mercury losing its way. The car's standing continues in the classic-car and used-car markets.`,
           },
           {
             name: `Mercury Cougar`,
@@ -561,7 +561,7 @@ export const domesticArticles: VehicleArticle[] = [
           },
           {
             name: `Mercury Monterey`,
-            text: `The Monterey is the other iconic model named with the Cougar, from the years when Mercury's range already included large sedans. Production ran from 1952 to 1974.`,
+            text: `The Monterey matches the Cougar as an iconic Mercury, from the years when Mercury's range already included large sedans. Production ran from 1952 to 1974.`,
           },
         ],
       },
@@ -569,7 +569,7 @@ export const domesticArticles: VehicleArticle[] = [
     serviceHeading: `Ride control, fleet brakes, and engines after Mercury closed`,
     services: ['shocks-struts', 'suspension', 'brake-repair', 'engine-repair'],
     townHeading: `Mercurys still circulating around Colorado`,
-    townNote: `Mercury vehicles still turn up on roads around Colorado, and the repairs associated with them are aimed at the Wheat Ridge area.`,
+    townNote: `Mercury vehicles still turn up on roads around Colorado, and we repair them for drivers in the Wheat Ridge area.`,
     towns: ['wheat-ridge'],
     faqs: [
       [
@@ -588,7 +588,7 @@ export const domesticArticles: VehicleArticle[] = [
   },
   {
     slug: 'oldsmobile',
-    summary: `Oldsmobile began in Lansing in 1897, put a 303-cubic-inch Rocket V8 in the 88 for 1949, and stopped when the last Alero left the line on April 29, 2004. The cars a shop still sees are the Cutlass, the full-size 88, the front-drive Toronado, and the Aurora sedan. Those four do not share one engine family or one way of sending power to the wheels.`,
+    summary: `Oldsmobile began in Lansing in 1897, put a 303-cubic-inch Rocket V8 in the 88 for 1949, and stopped when the last Alero left the line on April 29, 2004. The cars we still see are the Cutlass, the full-size 88, the front-drive Toronado, and the Aurora sedan. Those four do not share one engine family or one way of sending power to the wheels.`,
     meta: `Oldsmobile repair in Wheat Ridge for the Cutlass, 88, Toronado, and Aurora, including engines and cooling.`,
     newWriteup: true,
     sections: [
@@ -605,19 +605,19 @@ export const domesticArticles: VehicleArticle[] = [
         models: [
           {
             name: `Oldsmobile Cutlass`,
-            text: `The Cutlass is the Oldsmobile most likely to appear in a service bay, because the name covered so many cars. Rear-drive Cutlass Supremes of the 1970s and 1980s commonly carried Oldsmobile V8s, including the 350 and, after the body was downsized, the 307, and some of those cars had the 5.7-liter diesel. A front-drive Cutlass Ciera was sold from 1982 to 1996 as a commuter, and a front-drive Cutlass Supreme ran from 1988 to 1997. Knowing which engine is actually installed matters, especially on a 1977 car that may have left the factory with a Chevrolet V8.`,
+            text: `The Cutlass is the Oldsmobile we still see most often, because the name covered so many cars. Rear-drive Cutlass Supremes of the 1970s and 1980s commonly carried Oldsmobile V8s, including the 350 and, after the body was downsized, the 307, and some of those cars had the 5.7-liter diesel. A front-drive Cutlass Ciera was sold from 1982 to 1996 as a commuter, and a front-drive Cutlass Supreme ran from 1988 to 1997. Knowing which engine is actually installed matters, especially on a 1977 car that may have left the factory with a Chevrolet V8.`,
           },
           {
             name: `Oldsmobile 88`,
-            text: `The 88 began as the 1949 Rocket 88, the lighter Oldsmobile with the 303-cubic-inch overhead-valve V8. It grew into the division's mainstream full-size car, later wearing Delta 88 badges, and the name stayed through the 1999 model year. The last of those 1990s cars used GM's 3.8-liter V6.`,
+            text: `Drivers still bring us the 88. It began as the 1949 Rocket 88, the lighter Oldsmobile with the 303-cubic-inch overhead-valve V8. It grew into the division's mainstream full-size car, later wearing Delta 88 badges, and the name stayed through the 1999 model year. The last of those 1990s cars used GM's 3.8-liter V6.`,
           },
           {
             name: `Oldsmobile Toronado`,
-            text: `The Toronado was the personal-luxury coupe built from 1966 through 1992. The original was the first modern American production car to drive the front wheels. Its 1966 V8 displaced 425 cubic inches and turned the transmission with a chain. Later bodies were shared with the Buick Riviera and the Cadillac Eldorado, and the 1986 through 1992 Toronado commonly used a 3.8-liter V6.`,
+            text: `We still see the Toronado, the personal-luxury coupe built from 1966 through 1992. The original was the first modern American production car to drive the front wheels. Its 1966 V8 displaced 425 cubic inches and turned the transmission with a chain. Later bodies were shared with the Buick Riviera and the Cadillac Eldorado, and the 1986 through 1992 Toronado commonly used a 3.8-liter V6.`,
           },
           {
             name: `Oldsmobile Aurora`,
-            text: `The Aurora was the flagship sedan that took the image role once held by the Toronado and the large 98. The first generation, 1995 through 1999, used a 4.0-liter dual-overhead-cam V8 rated at 250 horsepower, drawn from Cadillac's Northstar design, with a four-speed automatic in a front-drive car. No Aurora was built for 2000. The 2001 through 2003 generation kept the 4.0-liter V8 and, for 2001 and 2002, also offered a 3.5-liter V6 rated at 215 horsepower. Cooling trouble is a familiar complaint on that Northstar-family V8, and the sedan's electronic controls add an electrical side to the same cars.`,
+            text: `The Aurora is a flagship sedan we still see. It took the image role once held by the Toronado and the large 98. The first generation, 1995 through 1999, used a 4.0-liter dual-overhead-cam V8 rated at 250 horsepower, drawn from Cadillac's Northstar design, with a four-speed automatic in a front-drive car. No Aurora was built for 2000. The 2001 through 2003 generation kept the 4.0-liter V8 and, for 2001 and 2002, also offered a 3.5-liter V6 rated at 215 horsepower. Cooling trouble is a familiar complaint on that Northstar-family V8, and the sedan's electronic controls add an electrical side to the same cars.`,
           },
         ],
       },
@@ -625,7 +625,7 @@ export const domesticArticles: VehicleArticle[] = [
     serviceHeading: `Rocket and Aurora engines, automatics, cooling, and wiring`,
     services: ['engine-repair', 'transmission-repair', 'cooling-system', 'electrical'],
     townHeading: `Oldsmobiles kept after the Lansing line went quiet`,
-    townNote: `Oldsmobile has not built a car since 2004, so no current dealer territory is attached to the badge. A visit turns on the model year, the body, and which engine was actually installed.`,
+    townNote: `Oldsmobile has not built a car since 2004, so the badge has no current dealer territory. When one comes in, we go by the model year, the body, and which engine was actually installed.`,
     towns: [],
     faqs: [
       [
@@ -644,16 +644,16 @@ export const domesticArticles: VehicleArticle[] = [
   },
   {
     slug: 'plymouth',
-    summary: `Walter Chrysler opened Plymouth in 1928 as the low-priced brand pointed at Ford and Chevrolet buyers, and the name lasted through the 2001 Neon. Cars that still get driven split into a performance group, the Barracuda, Road Runner, and Duster, and a later people-hauler, the Voyager. A 426 Hemi and the Neon's 2.0-liter four-cylinder share the badge and little else.`,
+    summary: `Walter Chrysler opened Plymouth in 1928 as the low-priced brand pointed at Ford and Chevrolet buyers, and the name lasted through the 2001 Neon. Cars we still see split into a performance group, the Barracuda, Road Runner, and Duster, and a later people-hauler, the Voyager. A 426 Hemi and the Neon's 2.0-liter four-cylinder share the badge and little else.`,
     meta: `Plymouth repair in Wheat Ridge for the Barracuda, Road Runner, Duster, Voyager, and Neon.`,
     newWriteup: true,
     sections: [
       {
         heading: `Chrysler's 1928 price brand, closed out by the Neon`,
         paragraphs: [
-          `Plymouth was Walter Chrysler's 1928 answer to Ford and Chevrolet. The name points to Plymouth Rock, and the first car was that year's Model Q, a four-cylinder. The assignment was inexpensive transportation, which is why a minivan and a compact later mattered to the marque as much as the quick coupes did.`,
+          `Plymouth was Walter Chrysler's 1928 answer to Ford and Chevrolet. The name points to Plymouth Rock, and the first car was that year's Model Q, a four-cylinder. The brand was there for inexpensive transportation, which is why a minivan and a compact later mattered to the marque as much as the quick coupes did.`,
           `The performance years arrived without canceling that assignment. A Barracuda fastback joined the line in 1964, a stripped Road Runner followed in 1968, and the Duster coupe arrived for 1970. Plymouth's version of Chrysler's new minivan, the Voyager, came for 1984. The Neon compact followed for the 1995 model year.`,
-          `The division was shut after the 2001 model year. By then the only Plymouth still catalogued was the Neon, and the last example was assembled on June 28, 2001. The Voyager name was moved onto Chrysler.`,
+          `The division was shut after the 2001 model year. By then the only Plymouth still for sale was the Neon, and the last example was assembled on June 28, 2001. The Voyager name was moved onto Chrysler.`,
         ],
       },
       {
@@ -661,23 +661,23 @@ export const domesticArticles: VehicleArticle[] = [
         models: [
           {
             name: `Plymouth Barracuda`,
-            text: `The Barracuda went on sale on April 1, 1964, as a Valiant-based fastback with a large wraparound rear window, reaching buyers shortly before the Ford Mustang. Through 1969 it stayed on that compact platform, with slant-six engines and small V8s such as the 273 and, later, the 340. For 1970 through 1974 the car moved to the larger E-body it shared with the Dodge Challenger, and a performance order could include a 440 or a 426 Hemi. The model ended with the 1974 cars.`,
+            text: `The Barracuda is a performance car we still work on. It went on sale on April 1, 1964, as a Valiant-based fastback with a large wraparound rear window, reaching buyers shortly before the Ford Mustang. Through 1969 it stayed on that compact platform, with slant-six engines and small V8s such as the 273 and, later, the 340. For 1970 through 1974 the car moved to the larger E-body it shared with the Dodge Challenger, and a performance order could include a 440 or a 426 Hemi. The model ended with the 1974 cars.`,
           },
           {
             name: `Plymouth Road Runner`,
-            text: `The Road Runner joined for 1968 on the Belvedere, stripped of extra trim and priced under both the Plymouth GTX and the Pontiac GTO. The standard engine was a 383-cubic-inch V8 rated at 335 horsepower, with a 426 Hemi or a 440 available on top of it. A horn that imitated the cartoon bird was part of the deal. The 1970 Superbird variant added a long nose and a tall rear wing, and more than 1,900 were built so Plymouth could race the car in NASCAR. From 1976 through 1980 the Road Runner name continued only as a package on the smaller Volare.`,
+            text: `The Road Runner still comes in. It joined for 1968 on the Belvedere, stripped of extra trim and priced under both the Plymouth GTX and the Pontiac GTO. The standard engine was a 383-cubic-inch V8 rated at 335 horsepower, with a 426 Hemi or a 440 available on top of it. A horn that imitated the cartoon bird was part of the deal. The 1970 Superbird variant added a long nose and a tall rear wing, and more than 1,900 were built so Plymouth could race the car in NASCAR. From 1976 through 1980 the Road Runner name continued only as a package on the smaller Volare.`,
           },
           {
             name: `Plymouth Duster`,
-            text: `The Duster was the coupe spun off the Valiant for 1970 through 1976, with a semi-fastback roof and a price under the Barracuda once that car had grown onto the E-body. Engines included the slant-six, the 318 V8, and the 340 V8 in the Duster 340. It is the compact Plymouth that shows up when the owner wanted a quick car without the later Barracuda's bulk.`,
+            text: `The Duster was the coupe spun off the Valiant for 1970 through 1976, with a semi-fastback roof and a price under the Barracuda once that car had grown onto the E-body. Engines included the slant-six, the 318 V8, and the 340 V8 in the Duster 340. It is the compact Plymouth we still see when the owner wanted a quick car without the later Barracuda's bulk.`,
           },
           {
             name: `Plymouth Voyager`,
-            text: `Plymouth first used the Voyager name on a full-size van related to Dodge's tradesman van in 1974. The vehicle people still mean is the front-drive minivan introduced for 1984 next to the Dodge Caravan. Early vans used a 2.2-liter four-cylinder. A long-wheelbase Grand Voyager followed for 1988, and later vans commonly carried Chrysler's 3.3-liter and 3.8-liter V6 engines. The Plymouth minivan ran through 2000, and for 2001 it was sold as a Chrysler.`,
+            text: `Plymouth first used the Voyager name on a full-size van related to Dodge's tradesman van in 1974. Owners still bring us the Voyager they mean by that name, the front-drive minivan introduced for 1984 next to the Dodge Caravan. Early vans used a 2.2-liter four-cylinder. A long-wheelbase Grand Voyager followed for 1988, and later vans commonly carried Chrysler's 3.3-liter and 3.8-liter V6 engines. The Plymouth minivan ran through 2000, and for 2001 it was sold as a Chrysler.`,
           },
           {
             name: `Plymouth Neon`,
-            text: `The Neon was the compact sedan and coupe introduced for 1995 and sold by both Plymouth and Dodge. Power was a 2.0-liter four-cylinder in single-cam and dual-cam versions. Plymouth kept the car through the division's last model year, and the final Plymouth assembled, on June 28, 2001, was a Neon.`,
+            text: `We still service the Neon. It was the compact sedan and coupe introduced for 1995 and sold by both Plymouth and Dodge. Power was a 2.0-liter four-cylinder in single-cam and dual-cam versions. Plymouth kept the car through the division's last model year, and the final Plymouth assembled, on June 28, 2001, was a Neon.`,
           },
         ],
       },
@@ -685,7 +685,7 @@ export const domesticArticles: VehicleArticle[] = [
     serviceHeading: `Slant-sixes, Hemi V8s, tune-ups, gearboxes, and brakes`,
     services: ['engine-repair', 'tune-up', 'transmission-repair', 'brake-repair'],
     townHeading: `Private Plymouths after the 2001 closeout`,
-    townNote: `Plymouth has had no new model since 2001. A Barracuda that comes out in fair weather and a Neon that still handles a commute are private cars now, with no factory store standing behind the badge.`,
+    townNote: `Plymouth has had no new model since 2001. We still see a Barracuda that comes out in fair weather and a Neon that still handles a commute. They are private cars now, with no factory store standing behind the badge.`,
     towns: [],
     faqs: [
       [
@@ -710,8 +710,8 @@ export const domesticArticles: VehicleArticle[] = [
       {
         heading: `Muscle-car years, and the practical cars sold alongside them`,
         paragraphs: [
-          `Pontiac made its name with American muscle, and that reputation is still visible on Wheat Ridge streets. The division no longer builds cars. What remains in Colorado is the vehicles themselves and the drivers who still look for them.`,
-          `The dated run reaches from the Bonneville in 1957 to the GTO in 1964 and the Firebird in 1967, then out to the Vibe, which was still being assembled in 2010. Between those better-known cars, Pontiac also sold mid-size models to families and to younger buyers who needed a price they could manage.`,
+          `Pontiac made its name with American muscle, and that reputation is still visible on Wheat Ridge streets. The division no longer builds cars. What remains in Colorado are the vehicles themselves and the drivers who still look for them.`,
+          `The years run from the Bonneville in 1957 to the GTO in 1964 and the Firebird in 1967, then out to the Vibe, which was still being assembled in 2010. Between those better-known cars, Pontiac also sold mid-size models to families and to younger buyers who needed a price they could manage.`,
         ],
       },
       {
@@ -731,7 +731,7 @@ export const domesticArticles: VehicleArticle[] = [
           },
           {
             name: `Pontiac GTO`,
-            text: `The GTO, the letters standing for Gran Turismo Omologato, was introduced in 1964 and became an emblem of the American muscle-car period. A V8 and a distinctive shape defined it. Collectors still seek the car, and it is regarded as a classic.`,
+            text: `The GTO, the letters standing for Gran Turismo Omologato, was introduced in 1964 and became an emblem of the American muscle-car period. A V8 and a distinctive shape defined it. Collectors still seek the car, and it stands as a classic.`,
           },
           {
             name: `Pontiac Firebird`,

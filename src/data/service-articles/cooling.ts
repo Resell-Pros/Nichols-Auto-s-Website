@@ -31,7 +31,7 @@ export const coolingArticles: ServiceArticle[] = [
       {
         heading: 'Bearing noise, low pressure, and a leak up front',
         paragraphs: [
-          ['Wear inside the compressor shows up as noise, weak cooling, or refrigerant escaping at the front of the engine. The inspection covers the compressor, the clutch, and the rest of the A/C loop so the repair matches the failed piece. A full compressor replacement is the path when the unit itself is done.'],
+          ['Wear inside the compressor shows up as noise, weak cooling, or refrigerant escaping at the front of the engine. We inspect the compressor, the clutch, and the rest of the A/C loop so the repair matches the failed piece. We replace the compressor when the unit itself is done.'],
         ],
         items: [
           ['A grind, a squeal, or a rattle under the hood, from a compressor bearing letting go or a clutch locked solid'],
@@ -42,7 +42,7 @@ export const coolingArticles: ServiceArticle[] = [
       {
         heading: 'Compressor work alongside engine service',
         paragraphs: [
-          ['Drivers come from Wheat Ridge, Arvada, Edgewater, Lakewood, and Golden. Nichols Auto Repair has worked on these systems since 1974. Compressor diagnosis sits next to ', { label: 'engine repair', href: '/services/engine-repair/' }, ' and ', { label: 'scheduled maintenance', href: '/services/scheduled-maintenance/' }, ' when the car is already in for other under-hood work.'],
+          ['Drivers come from Wheat Ridge, Arvada, Edgewater, Lakewood, and Golden. Nichols Auto Repair has worked on these systems since 1974. If the car is already in for other under-hood work, we diagnose the compressor along with ', { label: 'engine repair', href: '/services/engine-repair/' }, ' and ', { label: 'scheduled maintenance', href: '/services/scheduled-maintenance/' }, '.'],
           ['The ', { label: 'auto air conditioning', href: '/services/air-conditioning/' }, ' page covers the rest of the loop, including the condenser and a low refrigerant charge.'],
         ],
       },
@@ -59,7 +59,7 @@ export const coolingArticles: ServiceArticle[] = [
       },
       {
         question: 'Why is the air warm if the compressor still spins?',
-        answer: ['Warm or weak air can mean the compressor is not making enough pressure to move refrigerant. The seal, the housing, and the rest of the loop are checked before the compressor is condemned. Related detail is on the ', { label: 'auto air conditioning repair', href: '/services/air-conditioning/' }, ' page.'],
+        answer: ['Warm or weak air can mean the compressor is not making enough pressure to move refrigerant. We check the seal, the housing, and the rest of the loop before we condemn the compressor. We go into more detail on the ', { label: 'auto air conditioning repair', href: '/services/air-conditioning/' }, ' page.'],
       },
       {
         question: 'Where do compressor leaks usually show?',
@@ -94,7 +94,7 @@ export const coolingArticles: ServiceArticle[] = [
       {
         heading: 'Warm vents, noise, odor, and a damp cabin',
         paragraphs: [
-          ['Tell us which of these you noticed on the drive through Wheat Ridge, Arvada, Edgewater, Lakewood, or Golden. The pattern points at different parts.'],
+          ['Tell us which of these you noticed on the drive through Wheat Ridge, Arvada, Edgewater, Lakewood, or Golden. What you noticed points us toward different parts.'],
         ],
         items: [
           ['Air that stays warm, often from a charge that is low, a condenser that is not rejecting heat, or a compressor belt that has snapped'],
@@ -159,7 +159,7 @@ export const coolingArticles: ServiceArticle[] = [
       {
         heading: 'Radiator, water pump, thermostat, hoses, and tubes',
         paragraphs: [
-          ['A typical cooling system is these parts working together. The inspection looks at the radiator, the water pump, the hoses, and the thermostat to see which one has stopped doing its job.'],
+          ['A typical cooling system is these parts working together. We look at the radiator, the water pump, the hoses, and the thermostat to see which one has stopped doing its job.'],
         ],
         items: [
           ['Radiator: passes the coolant heat out to the air around the car'],
@@ -172,7 +172,7 @@ export const coolingArticles: ServiceArticle[] = [
         heading: 'Mineral deposits and sludge',
         paragraphs: [
           ['Minerals and sludge build up in the passages. Flow slows, pressure rises, and that pressure can damage the water pump, the radiator, and the thermostat. The ', { label: 'water pump', href: '/services/water-pump/' }, ' and ', { label: 'radiator repair', href: '/services/radiator-repair/' }, ' pages go further into those two parts.'],
-          ['Nichols Auto Repair has diagnosed cooling systems in Wheat Ridge since 1974. Catching a restriction or a small leak is the reason for the inspection, before the gauge climbs on a grade.'],
+          ['Nichols Auto Repair has diagnosed cooling systems in Wheat Ridge since 1974. We inspect the system to catch a restriction or a small leak before the gauge climbs on a grade.'],
         ],
       },
       {
@@ -255,7 +255,7 @@ export const coolingArticles: ServiceArticle[] = [
       {
         heading: 'Mineral scale, clamps, and the rest of the cooling check',
         paragraphs: [
-          ['Minerals carried in the coolant settle inside the radiator, choke the flow, and push the pressure up. That pressure reaches the water pump, the thermostat, and the hoses. A hose visit includes a cooling-system inspection, not only the rubber that looks worst.'],
+          ['Minerals carried in the coolant settle inside the radiator, choke the flow, and push the pressure up. That pressure reaches the water pump, the thermostat, and the hoses. On a hose visit we inspect the whole cooling system, along with the rubber that looks worst.'],
           ['Honda, Chevrolet, Ford, GM, and other makes are serviced here. The same visit can include ', { label: 'water pump', href: '/services/water-pump/' }, ' work or a coolant exchange when the fluid or the pump calls for it. Nichols Auto Repair has done cooling work in Jefferson County since 1974.'],
         ],
         items: [
@@ -269,7 +269,7 @@ export const coolingArticles: ServiceArticle[] = [
       {
         heading: 'A 4-year or 50,000 to 75,000 mile replacement point',
         paragraphs: [
-          ['Radiator hoses are replaced about every 4 years, or between 50,000 and 75,000 miles, so a sudden failure does not turn into an overheat. If a hose is already leaking or soft, it comes off at this visit rather than waiting for that mileage.'],
+          ['We replace radiator hoses about every 4 years, or between 50,000 and 75,000 miles, so a sudden failure does not turn into an overheat. If a hose is already leaking or soft, we replace it at this visit even if that mileage has not arrived.'],
           ['The shop is in Wheat Ridge, 80033. The broader cooling loop is described on the ', { label: 'cooling system repair', href: '/services/cooling-system/' }, ' page.'],
         ],
       },
@@ -314,7 +314,7 @@ export const coolingArticles: ServiceArticle[] = [
       {
         heading: 'A climbing gauge, steam, and bright coolant under the front',
         paragraphs: [
-          ['These are the warnings drivers usually notice first. The color of the puddle and where it sits help separate a cracked radiator from a hose connection.'],
+          ['Drivers usually notice these warnings first. The color of the puddle and where it sits help us separate a cracked radiator from a hose connection.'],
         ],
         items: [
           ['The gauge climbing past its normal mark, which can mean the radiator is no longer shedding heat well'],
@@ -326,8 +326,8 @@ export const coolingArticles: ServiceArticle[] = [
       {
         heading: 'A warped head, a blown gasket, or a seized engine',
         paragraphs: [
-          ['Overheating can leave the engine head warped, the head gasket blown, or the engine seized. Repairing or replacing the radiator while it is the failed part is how that larger damage is avoided. More miles raise the chance of internal buildup, corrosion, and impact damage.'],
-          ['If the overheat has already reached the engine, that side of the job is covered with ', { label: 'engine repair', href: '/services/engine-repair/' }, '. A radiator that is too far gone is covered on the ', { label: 'radiator replacement', href: '/services/radiator-replacement/' }, ' page.'],
+          ['Overheating can leave the engine head warped, the head gasket blown, or the engine seized. We repair or replace the radiator while it is the failed part, so that larger damage does not follow. More miles raise the chance of internal buildup, corrosion, and impact damage.'],
+          ['If the overheat has already reached the engine, we handle that side with ', { label: 'engine repair', href: '/services/engine-repair/' }, '. If the radiator is too far gone, we describe replacement on the ', { label: 'radiator replacement', href: '/services/radiator-replacement/' }, ' page.'],
         ],
       },
       {
@@ -348,7 +348,7 @@ export const coolingArticles: ServiceArticle[] = [
     faqs: [
       {
         question: 'What can overheating do to the engine?',
-        answer: ['The engine head can warp, the head gasket can blow, or the engine can seize. That is why a radiator leak or a hot gauge is checked before the engine is damaged. ', { label: 'Engine repair', href: '/services/engine-repair/' }, ' is the path if the overheat has already hurt the engine.'],
+        answer: ['The engine head can warp, the head gasket can blow, or the engine can seize. That is why we check a radiator leak or a hot gauge before the engine is damaged. ', { label: 'Engine repair', href: '/services/engine-repair/' }, ' is the next step if the overheat has already hurt the engine.'],
       },
       {
         question: 'What do green, orange, or pink puddles mean?',
@@ -356,7 +356,7 @@ export const coolingArticles: ServiceArticle[] = [
       },
       {
         question: 'Is every radiator job a replacement?',
-        answer: ['The visit can be a radiator flush, a hose replacement, a leak repair, or a full installation. The ', { label: 'radiator hose', href: '/services/radiator-hose/' }, ' page covers the hoses. Replacement is its own job when the radiator itself is finished.'],
+        answer: ['We may flush the radiator, replace a hose, repair a leak, or install a new radiator. The ', { label: 'radiator hose', href: '/services/radiator-hose/' }, ' page covers the hoses. We replace the radiator when the radiator itself is finished.'],
       },
       {
         question: 'Which nearby parts are checked with the radiator?',
@@ -399,21 +399,21 @@ export const coolingArticles: ServiceArticle[] = [
       {
         heading: 'Drain, disposal, hoses, clamps, and the new radiator',
         paragraphs: [
-          ['The replacement follows a set order so the new radiator is not installed onto worn connections or old coolant. The water pump, the radiator fan, and the overflow tank are checked so the rest of the loop is sealed and actually moving coolant.'],
+          ['We follow a set order so we do not install the new radiator onto worn connections or old coolant. We check the water pump, the radiator fan, and the overflow tank so the rest of the loop is sealed and actually moving coolant.'],
         ],
         steps: [
-          { title: 'Empty the system', text: ['Old coolant is drained before the radiator is unbolted.'] },
-          { title: 'Take the failed radiator out', text: ['The bad radiator comes off and is disposed of.'] },
-          { title: 'Hoses, clamps, and the thermostat', text: ['Hoses, clamps, and thermostat parts that have worn out are checked and changed.'] },
-          { title: 'Fit the radiator for that vehicle', text: ['A radiator matched to the vehicle goes in, and fresh coolant is poured back.'] },
-          { title: 'Pressure-test, then drive', text: ['The cooling system is pressure-tested, then the vehicle is road-tested to confirm it holds temperature.'] },
+          { title: 'Empty the system', text: ['We drain the old coolant before we unbolt the radiator.'] },
+          { title: 'Take the failed radiator out', text: ['We take the bad radiator off and dispose of it.'] },
+          { title: 'Hoses, clamps, and the thermostat', text: ['We check hoses, clamps, and thermostat parts that have worn out, and we change them.'] },
+          { title: 'Fit the radiator for that vehicle', text: ['We install a radiator matched to the vehicle and pour fresh coolant back in.'] },
+          { title: 'Pressure-test, then drive', text: ['We pressure-test the cooling system, then we road-test the vehicle to confirm it holds temperature.'] },
         ],
       },
       {
         heading: 'Cylinder heads, the head gasket, the pump, and the thermostat',
         paragraphs: [
           ['Leave a failing radiator in place and the cylinder heads can warp, a head gasket can blow, the water pump and the thermostat can be damaged, and the engine can fail. Replacing the radiator once those signs are present interrupts that chain.'],
-          ['The ', { label: 'water pump', href: '/services/water-pump/' }, ' and the ', { label: 'cooling system', href: '/services/cooling-system/' }, ' are checked with the radiator so a second fault is not left in the loop.'],
+          ['We check the ', { label: 'water pump', href: '/services/water-pump/' }, ' and the ', { label: 'cooling system', href: '/services/cooling-system/' }, ' with the radiator so a second fault is not left in the loop.'],
         ],
       },
     ],
@@ -429,7 +429,7 @@ export const coolingArticles: ServiceArticle[] = [
       },
       {
         question: 'What does the replacement include?',
-        answer: ['Old coolant is drained, the bad radiator comes out and is disposed of, worn hoses, clamps, and thermostat parts are changed, a radiator matched to the vehicle goes in, and fresh coolant is added. The system is then pressure-tested and road-tested. The water pump, the radiator fan, and the overflow tank are checked so nothing else is leaking.'],
+        answer: ['We drain the old coolant, take the bad radiator out and dispose of it, change worn hoses, clamps, and thermostat parts, install a radiator matched to the vehicle, and add fresh coolant. We then pressure-test and road-test the system. We check the water pump, the radiator fan, and the overflow tank so nothing else is leaking.'],
       },
       {
         question: 'What happens if a bad radiator stays in the car?',
@@ -457,14 +457,14 @@ export const coolingArticles: ServiceArticle[] = [
       {
         heading: 'Timing-belt drive and the path through the block',
         paragraphs: [
-          ['The pump draws coolant from the radiator, pushes it through the engine, and sends it back to the radiator so the cycle can start again. On many engines the timing belt is what turns the pump. When the belt and the pump share that drive, the belt is part of the plan. That job is written up under ', { label: 'timing belt replacement', href: '/services/timing-belt/' }, '.'],
-          ['Gaskets and seals on the pump can crack or break, and those pieces are replaced when they are the failure. When the pump itself is finished, the pump is replaced. A pump that stops circulating can overheat the engine far enough to damage the cylinder heads. That engine damage is handled with ', { label: 'engine repair', href: '/services/engine-repair/' }, '.'],
+          ['The pump draws coolant from the radiator, pushes it through the engine, and sends it back to the radiator so the cycle can start again. On many engines the timing belt turns the pump. When the belt and the pump share that drive, we include the belt in the job. We describe that work under ', { label: 'timing belt replacement', href: '/services/timing-belt/' }, '.'],
+          ['Gaskets and seals on the pump can crack or break, and we replace those pieces when they are the failure. When the pump itself is finished, we replace the pump. A pump that stops circulating can overheat the engine far enough to damage the cylinder heads. We handle that engine damage with ', { label: 'engine repair', href: '/services/engine-repair/' }, '.'],
         ],
       },
       {
         heading: 'Green puddles, a weep hole, and a wobbling pulley',
         paragraphs: [
-          ['These are the signs the pump needs repair or replacement. A piece of cardboard under a drip will keep the stain off the driveway or the garage floor until the vehicle is in the shop.'],
+          ['These signs mean the pump needs repair or replacement. A piece of cardboard under a drip will keep the stain off the driveway or the garage floor until the vehicle is in the shop.'],
         ],
         items: [
           ['Green coolant under the car, which means the cooling system is losing fluid'],
@@ -498,7 +498,7 @@ export const coolingArticles: ServiceArticle[] = [
       },
       {
         question: 'What if the pump is crusted with minerals?',
-        answer: ['A crust of minerals, rust, or contamination on the pump usually means the coolant did not match the engine, and temperature is harder to hold. The refill is the coolant that engine specifies. Cracked gaskets and seals are replaced, and the whole pump is replaced when the pump is the failed part.'],
+        answer: ['A crust of minerals, rust, or contamination on the pump usually means the coolant did not match the engine, and temperature is harder to hold. We refill with the coolant that engine specifies. We replace cracked gaskets and seals, and we replace the whole pump when the pump is the failed part.'],
       },
       {
         question: 'What should I do if I see steam?',

@@ -3,38 +3,38 @@ import type { VehicleArticle } from '../vehicle-articles/types';
 export const asianArticles: VehicleArticle[] = [
   {
     slug: 'acura',
-    summary: `Wheat Ridge sees Acuras used as sport sedans and as three-row family crossovers. The Legend and Integra opened the brand, and later owners bring in a TSX, an RL, an ILX, or an MDX. Scheduled maintenance sits next to brake, engine, and transmission work on those cars.`,
+    summary: `We see Acuras in Wheat Ridge used as sport sedans and as three-row family crossovers. The Legend and Integra opened the brand, and later owners bring us a TSX, an RL, an ILX, or an MDX. We handle scheduled maintenance and we repair brakes, engines, and transmissions on those cars.`,
     meta: `Acura repair in Wheat Ridge, CO, covering Legend and Integra history plus TSX, RL, ILX, and MDX service.`,
     sections: [
       {
         heading: `Legend, Integra, and the 1980s luxury launch`,
         paragraphs: [
-          `Honda’s luxury division took the Acura name in the 1980s, around the time Nissan and Toyota were launching Infiniti and Lexus. Acura was the first Japanese luxury brand, introduced with the slogan “Acura: Precision Crafted Automobiles.” The opening pair was the executive-class Legend and the compact-class Integra. In the first full sales year, 1987, Acura sold 109,000 cars, and the shop’s history credits that result with pushing Nissan and Toyota to field luxury lines of their own.`,
+          `Honda’s luxury division took the Acura name in the 1980s, around the time Nissan and Toyota were launching Infiniti and Lexus. Acura was the first Japanese luxury brand, introduced with the slogan “Acura: Precision Crafted Automobiles.” The opening pair was the executive-class Legend and the compact-class Integra. In the first full sales year, 1987, Acura sold 109,000 cars, and that result pushed Nissan and Toyota to field luxury lines of their own.`,
           `The NSX arrived in 1990 as a two-seat, mid-engine sports car. It was the first car built completely from aluminum, and drivers nicknamed it the Everyday Supercar because it was easy to live with, reliable, and tightly built when those qualities were rare in a sports car. The mid-1990s were financially harder: the designs stirred less interest, and some models were renamed until they were easy to forget.`,
-          `A revival gathered around 2000. The TL, an upscale sedan, had arrived in 1999, and the MDX three-row crossover followed buyers who wanted a luxury SUV. Car and Driver gave that MDX top honors in a comparison with seven other SUVs. The RSX was announced in 2001 to succeed the Integra and left the lineup in 2006. Nichols Auto Repair has been fixing cars in Wheat Ridge since 1974, a span that covers the early Legend years and the later MDX.`,
+          `A revival gathered around 2000. The TL, an upscale sedan, had arrived in 1999, and the MDX three-row crossover followed buyers who wanted a luxury SUV. Car and Driver gave that MDX top honors in a comparison with seven other SUVs. The RSX was announced in 2001 to succeed the Integra and left the lineup in 2006. We have been fixing cars in Wheat Ridge since 1974, a span that covers the early Legend years and the later MDX.`,
         ],
       },
       {
         heading: `TSX, RL, ILX, and MDX`,
         paragraphs: [
-          `The later Acura list runs from sport sedans to SUVs, which matches how Wheat Ridge uses the cars. Scheduled maintenance is part of that work, along with the repairs named on individual models.`,
+          `Later Acuras run from sport sedans to SUVs, and that is how people around Wheat Ridge use them. We do scheduled maintenance on these cars, along with the repairs each model needs.`,
         ],
         models: [
           {
             name: `TSX`,
-            text: `The TSX was a compact executive sedan and, in this shop’s description, one of the safest sedans in the world. The run lasted fourteen years and ended in 2014. Honors along the way include Wheels Car of the Year for 2008, U.S. News and World Report’s Best Upscale Car for Families for 2011, SmartMoney.com’s 2004 Top-Value Car in the Best Sedan Under $35,000 group, and AutoPacific’s most ideal mid-size luxury car for 2012.`,
+            text: `We still see the TSX. It used to be sold as a compact executive sedan, and it was one of the safest sedans in the world. The run lasted fourteen years and ended in 2014. Honors along the way include Wheels Car of the Year for 2008, U.S. News and World Report’s Best Upscale Car for Families for 2011, SmartMoney.com’s 2004 Top-Value Car in the Best Sedan Under $35,000 group, and AutoPacific’s most ideal mid-size luxury car for 2012.`,
           },
           {
             name: `RL`,
-            text: `The RL was an executive luxury sedan built from 1996 through 2012 in two generations. The shape is modest, and the engine produces 300 horsepower, which is why the car had a reputation for being quick. CNET named it Tech Car of the Year in 2005, and Car and Driver placed it on the Ten Best list the same year. Brake repair and engine service are the RL jobs owners have been welcome to bring here.`,
+            text: `The RL used to be sold as an executive luxury sedan, built from 1996 through 2012 in two generations. The shape is modest, and the engine produces 300 horsepower, which is why the car had a reputation for being quick. CNET named it Tech Car of the Year in 2005, and Car and Driver placed it on the Ten Best list the same year. Bring us an RL for brake repair or engine service.`,
           },
           {
             name: `ILX`,
-            text: `The ILX was the next compact executive sedan, and sales of new ones have ended. The National Highway Traffic Safety Administration scored it at five stars. The strongest United States year was 2013, with 20,000 cars sold. Safety equipment called out for the ILX includes a Lane Keeping Assist System, Adaptive Cruise Control, a Blind Spot Information System, and a Multi-View Rearview Camera.`,
+            text: `The ILX used to be sold as the next compact executive sedan, and sales of new ones have ended. Owners still bring an ILX in. The National Highway Traffic Safety Administration scored it at five stars. The strongest United States year was 2013, with 20,000 cars sold. Safety equipment includes a Lane Keeping Assist System, Adaptive Cruise Control, a Blind Spot Information System, and a Multi-View Rearview Camera.`,
           },
           {
             name: `MDX`,
-            text: `The MDX is the three-row luxury crossover. This shop’s account calls it the bestselling three-row luxury crossover of all time and the first SUV with three-row seating. Car and Driver’s Best Luxury SUV title for 2001 sits on that record, with an IIHS Top Safety Pick in 2018 and a spot as a Motor Trend SUV of the Year contender in 2017. In the 80033 area, transmission repair and scheduled maintenance are the MDX visits named most directly.`,
+            text: `The MDX is the three-row luxury crossover. It is the bestselling three-row luxury crossover of all time and the first SUV with three-row seating. Car and Driver named it Best Luxury SUV for 2001. It was an IIHS Top Safety Pick in 2018 and a Motor Trend SUV of the Year contender in 2017. In the 80033 area, we repair MDX transmissions and handle scheduled maintenance.`,
           },
         ],
       },
@@ -42,7 +42,7 @@ export const asianArticles: VehicleArticle[] = [
     serviceHeading: `Scheduled care, brakes, engine, and transmission on an Acura`,
     services: ['scheduled-maintenance', 'brake-repair', 'engine-repair', 'transmission-repair'],
     townHeading: `Acura drivers from Wheat Ridge to Golden`,
-    townNote: `Legend sedans and MDX crossovers both show up from Wheat Ridge, Arvada, Edgewater, Lakewood, and Golden, and the Acura page also spoke to drivers in Jefferson.`,
+    townNote: `Legend sedans and MDX crossovers show up from Wheat Ridge, Arvada, Edgewater, Lakewood, and Golden, and drivers come from Jefferson as well.`,
     towns: ['wheat-ridge', 'arvada', 'edgewater', 'lakewood', 'golden'],
     faqs: [
       [`When did the RSX replace the Integra?`, `Acura announced the RSX in 2001 as the Integra’s successor and removed it from the lineup in 2006.`],
@@ -52,14 +52,14 @@ export const asianArticles: VehicleArticle[] = [
   },
   {
     slug: 'honda',
-    summary: `Honda’s local story runs from Soichiro Honda’s postwar workshop to Civics, CR-Vs, Accords, and Odysseys in daily use. Safety, long life, fuel economy, and mixed terrain are the traits owners cite. Engine service, scheduled maintenance, and transmission repair are the jobs named most often.`,
+    summary: `Honda’s story here runs from Soichiro Honda’s postwar workshop to the Civics, CR-Vs, Accords, and Odysseys people drive every day. Owners talk about safety, long life, fuel economy, and mixed terrain. We most often do engine service, scheduled maintenance, and transmission repair.`,
     meta: `Honda repair in Wheat Ridge, CO, for Civic, CR-V, Accord, and Odyssey models from the 1946 workshop onward.`,
     sections: [
       {
         heading: `From piston rings in 1941 to the Civic’s CVCC`,
         paragraphs: [
           `Soichiro Honda’s interest in cars showed up at the Art Shokai garage, where he turned ordinary cars into race cars. By 1941 he was mass-producing piston rings for Toyota. In 1946 he founded the Honda Technical Research Institute. Twelve people worked in a shack building motorcycles to sell, and the A-Type they released was nicknamed Bata Bata for the sound of its engine. The institute was liquidated for a sum that would be about $5,000 today, and that money incorporated Honda Motor Co., Ltd. Engineer Takeo Fujisawa came aboard, and the partnership lasted for decades.`,
-          `Honda Motor’s first motorcycle, the D-Type, also called the Dream, came out in 1949. The first racing victories arrived in 1961, and by 1964 Honda was the world’s largest motorcycle manufacturer. The first automobile, the T360 mini pickup, was released in August 1963. Over the next two decades the catalog widened and the name traveled. The 1974 Civic carried a CVCC engine that met the United States Clean Air Act without a catalytic converter. Acura reached the American market in 1986 and gave Honda a luxury division. The reputation that followed rests on safety, longevity, fuel economy, and the ability to handle varied terrain. This Wheat Ridge shop’s own repair work dates to 1974.`,
+          `Honda Motor’s first motorcycle, the D-Type, also called the Dream, came out in 1949. The first racing victories arrived in 1961, and by 1964 Honda was the world’s largest motorcycle manufacturer. The first automobile, the T360 mini pickup, was released in August 1963. Over the next two decades the catalog widened and the name traveled. The 1974 Civic carried a CVCC engine that met the United States Clean Air Act without a catalytic converter. Acura reached the American market in 1986 and gave Honda a luxury division. The reputation that followed rests on safety, longevity, fuel economy, and the ability to handle varied terrain. Our repair work in Wheat Ridge dates to 1974.`,
         ],
       },
       {
@@ -67,19 +67,19 @@ export const asianArticles: VehicleArticle[] = [
         models: [
           {
             name: `Civic`,
-            text: `The Civic is Honda’s small car, now in an eleventh generation, and it ranks among the world’s most successful automobiles. Japan’s Car of the Year award covered it from 1972 through 1974, and Automobile Magazine named it Automobile of the Year in 1996. A Civic visit in this lineup centers on engine service and scheduled maintenance.`,
+            text: `The Civic is Honda’s small car, now in an eleventh generation, and it ranks among the world’s most successful automobiles. Japan’s Car of the Year award covered it from 1972 through 1974, and Automobile Magazine named it Automobile of the Year in 1996. Bring us a Civic for engine service or scheduled maintenance.`,
           },
           {
             name: `CR-V`,
-            text: `The CR-V is the compact crossover, manufactured since 1995 and introduced to the American market in 1997. Honda’s expansion of the badge is Comfortable Runabout Vehicle. Transmission repair and engine service are the CR-V examples written into the shop story.`,
+            text: `The CR-V is the compact crossover, manufactured since 1995 and introduced to the American market in 1997. The name stands for Comfortable Runabout Vehicle. We do transmission repair and engine service on the CR-V.`,
           },
           {
             name: `Accord`,
-            text: `The Accord has been in production since 1976 and is one of the bestselling cars of all time. In the lineup described here it sits with the smaller Civic and the Odyssey as a core Honda people keep for years.`,
+            text: `The Accord has been in production since 1976 and is one of the bestselling cars of all time. People keep an Accord for years, along with the smaller Civic and the Odyssey.`,
           },
           {
             name: `Odyssey`,
-            text: `The Odyssey is the minivan, and this lineup places it in a fifth generation. Engine service is among the many jobs already performed here on Odysseys.`,
+            text: `The Odyssey is the minivan, and it is in a fifth generation. We have done engine service on Odysseys here, among many other jobs.`,
           },
         ],
       },
@@ -87,71 +87,71 @@ export const asianArticles: VehicleArticle[] = [
     serviceHeading: `Engine work, intervals, and Honda transmissions`,
     services: ['engine-repair', 'scheduled-maintenance', 'transmission-repair'],
     townHeading: `Honda owners in the five nearby cities`,
-    townNote: `Civic and CR-V drivers come from Wheat Ridge, Arvada, Edgewater, Lakewood, and Golden, the cities named with Jefferson on the Honda page.`,
+    townNote: `Civic and CR-V drivers come to us from Wheat Ridge, Arvada, Edgewater, Lakewood, and Golden, and from Jefferson as well.`,
     towns: ['wheat-ridge', 'arvada', 'edgewater', 'lakewood', 'golden'],
     faqs: [
       [`How did the 1974 Civic pass emissions rules?`, `The CVCC engine met the United States Clean Air Act without a catalytic converter.`],
       [`When did the CR-V reach American buyers?`, `Honda had built the CR-V since 1995 and put it on the American market in 1997. The name is short for Comfortable Runabout Vehicle.`],
-      [`What generation is the Odyssey in this lineup?`, `The minivan is in its fifth generation, and engine service is one of the jobs already done on Odysseys at this shop.`],
+      [`What generation is the Odyssey in?`, `The minivan is in its fifth generation, and engine service is one of the jobs we have already done on Odysseys.`],
     ],
   },
   {
     slug: 'hyundai',
-    summary: `Hyundai’s Wheat Ridge write-up starts in the 1960s and spreads across Venue, Tucson, Sonata, and Palisade models. Hybrids show up on the Elantra, the Sonata, and the three-version Ioniq. Brake repair and transmission repair are the shop jobs the page names.`,
+    summary: `Hyundai’s path in Wheat Ridge starts in the 1960s and runs through Venue, Tucson, Sonata, and Palisade models. We see hybrids on the Elantra, the Sonata, and the three-version Ioniq. We repair brakes and transmissions on these Hyundais.`,
     meta: `Hyundai repair in Wheat Ridge, CO, for Venue, Tucson, Sonata, Palisade, and hybrid Elantra or Ioniq models.`,
     sections: [
       {
         heading: `What changed after the 1960s`,
         paragraphs: [
-          `Hyundai’s story in this shop starts in the 1960s and runs toward vehicles that are carefully styled, priced within reach, and built to be relied on. The range takes in a large family SUV and a compact sedan for a daily commute. Every model in that account was described as carrying Hyundai’s latest safety features and technology.`,
-          `Brake repair and transmission repair are the two jobs the Hyundai page names outright for Wheat Ridge drivers.`,
+          `Hyundai moved on from the 1960s toward vehicles that are carefully styled, priced within reach, and built to be relied on. The range takes in a large family SUV and a compact sedan for a daily commute. These models carry Hyundai’s latest safety features and technology.`,
+          `Bring a Hyundai to us in Wheat Ridge for brake or transmission work.`,
         ],
       },
       {
         heading: `Crossovers, sedans, and the Veloster hatch`,
         paragraphs: [
-          `The SUV group runs from a subcompact to a large three-row, and each one was described with a roomy cabin plus standard blind-spot warning and Apple CarPlay. Sedans and hatches were framed as fuel-efficient city cars with a smooth, refined feel on the highway.`,
+          `The SUVs run from a subcompact to a large three-row. Each one has a roomy cabin, with blind-spot warning and Apple CarPlay as standard. The sedans and hatches were made as fuel-efficient city cars, and they have a smooth, refined feel on the highway.`,
         ],
         models: [
           {
             name: `Venue`,
-            text: `The Venue is the subcompact SUV in this lineup, with fuel use listed at up to 31 combined miles per gallon. It is the smallest utility body ahead of the Kona and the Tucson.`,
+            text: `The Venue is the subcompact SUV, with fuel use listed at up to 31 combined miles per gallon. It is the smallest utility body ahead of the Kona and the Tucson.`,
           },
           {
             name: `Kona`,
-            text: `The Kona is the versatile compact SUV that this lineup presented as one of Hyundai’s newer models. It sits between the smaller Venue and the widely driven Tucson.`,
+            text: `The Kona is a versatile compact SUV, and it is one of Hyundai’s newer models. It sits between the smaller Venue and the widely driven Tucson.`,
           },
           {
             name: `Tucson`,
-            text: `The Tucson is the compact SUV this shop’s Hyundai list calls widely popular. Family errands and commuting both land on it more often than on the subcompact Venue.`,
+            text: `The Tucson is a widely popular compact SUV. Families use it for errands and for the commute more often than they use the subcompact Venue.`,
           },
           {
             name: `Santa Fe`,
-            text: `The Santa Fe in this lineup is the practical mid-size SUV, with seating for up to five passengers. It is the step before the larger Palisade.`,
+            text: `The Santa Fe is the practical mid-size SUV, with seating for up to five passengers. It is the step before the larger Palisade.`,
           },
           {
             name: `Palisade`,
-            text: `The Palisade is the spacious large SUV, with seating for up to eight. It is the family hauler at the top of the utility list.`,
+            text: `The Palisade is the spacious large SUV, with seating for up to eight. It is the family hauler at the top of the SUV group.`,
           },
           {
             name: `Accent`,
-            text: `The Accent was the entry-level subcompact sedan, listed at up to 41 miles per gallon. United States sales of the Accent have ended, so the car remains part of the lineup this shop described.`,
+            text: `The Accent used to be sold as the entry-level subcompact sedan, listed at up to 41 miles per gallon. Sales of new Accents in the United States have ended. Owners still bring an Accent in.`,
           },
           {
             name: `Elantra`,
-            text: `The Elantra is the stylish compact sedan, and a hybrid can be ordered. It is the compact car between the smaller Accent and the mid-size Sonata.`,
+            text: `The Elantra is the stylish compact sedan, and you can order a hybrid. It is the compact car between the smaller Accent and the mid-size Sonata.`,
           },
           {
             name: `Sonata`,
-            text: `The Sonata has a long record as the dependable mid-size sedan, and this lineup offered it as a hybrid as well. Highway miles are the duty the sedan group was written for.`,
+            text: `The Sonata has a long record as the dependable mid-size sedan, and you can order it as a hybrid. Highway miles are what this sedan group was built for.`,
           },
           {
             name: `Ioniq`,
-            text: `The Ioniq was the hybrid hatch in this lineup. The name covered three versions: a regular hybrid, a plug-in hybrid, and a pure electric car.`,
+            text: `The Ioniq was the hybrid hatch. We still get them in the shop. The name covered three versions: a regular hybrid, a plug-in hybrid, and a pure electric car.`,
           },
           {
             name: `Veloster`,
-            text: `The Veloster was the sporty three-door hatch, with a body that stood on its own in the sedan group. United States sales have ended, and the car stays in the lineup this shop described.`,
+            text: `The Veloster used to be sold as a sporty three-door hatch, and the body stood on its own among the sedans. Hyundai no longer sells a new Veloster in the United States. A Veloster still comes through the door.`,
           },
         ],
       },
@@ -159,52 +159,52 @@ export const asianArticles: VehicleArticle[] = [
     serviceHeading: `Hyundai brake and transmission repairs`,
     services: ['brake-repair', 'transmission-repair'],
     townHeading: `Hyundai drivers in four west-metro cities`,
-    townNote: `Sonatas and Tucsons from Wheat Ridge, Arvada, Edgewater, and Lakewood are the local mix written on the Hyundai page.`,
+    townNote: `We see Sonatas and Tucsons from Wheat Ridge, Arvada, Edgewater, and Lakewood.`,
     towns: ['wheat-ridge', 'arvada', 'edgewater', 'lakewood'],
     faqs: [
       [`What fuel-use figures did the Venue and Accent carry?`, `The Venue was listed at up to 31 combined miles per gallon, and the Accent at up to 41 miles per gallon.`],
       [`How many Ioniq power forms were there?`, `Three: a regular hybrid, a plug-in hybrid, and a pure electric hatch.`],
-      [`How many people do the Santa Fe and Palisade seat here?`, `The Santa Fe in this lineup seats up to five, and the Palisade seats up to eight.`],
+      [`How many people do the Santa Fe and Palisade seat here?`, `The Santa Fe seats up to five, and the Palisade seats up to eight.`],
     ],
   },
   {
     slug: 'infiniti',
-    summary: `Infiniti is Nissan’s luxury line. The Q50, QX60, Q70, G37, and M45 each have a job attached, from brakes to diagnostics to transmission work. Factory-schedule maintenance ties those visits together.`,
+    summary: `Infiniti is Nissan’s luxury line. We see the Q50, the QX60, the Q70, the G37, and the M45 for work that runs from brakes to diagnostics to transmission repair. Factory-schedule maintenance ties those visits together.`,
     meta: `Infiniti repair in Wheat Ridge, CO, for Q50, QX60, Q70, G37, and M45 maintenance and diagnostics.`,
     sections: [
       {
         heading: `Nissan luxury, measured in decades`,
         paragraphs: [
-          `Infiniti is Nissan’s luxury brand, and this shop’s account gives it a name for style, luxury, and dependability. The same account puts Infiniti’s time in the United States at nearly thirty years, a stretch used to show power and comfort to a large group of drivers. Nichols has served Wheat Ridge since 1974, and the Infiniti ask is for detailed work at each maintenance interval.`,
-          `The factory maintenance schedule is the longevity piece. Routine service, scheduled maintenance, and engine service are all named, with brake, diagnostic, and transmission examples pinned to particular sedans. Drivers put miles on these cars around Jefferson, and the shop in the story is the Wheat Ridge one.`,
+          `Infiniti is Nissan’s luxury brand, known for style, luxury, and dependability. Infiniti has spent nearly thirty years in the United States showing power and comfort to a large group of drivers. We have served Wheat Ridge since 1974, and Infiniti owners ask us for detailed work at each maintenance interval.`,
+          `The factory maintenance schedule is how these Infinitis last. We do routine service, scheduled maintenance, and engine service. Brake work, diagnostics, and transmission repair each belong with a particular sedan. Drivers put the miles on these cars around Jefferson, and we do the work here in Wheat Ridge.`,
         ],
       },
       {
-        heading: `Q50, QX models, and the sedan examples`,
+        heading: `Q50, QX models, and the sedans`,
         models: [
           {
             name: `Q50`,
-            text: `The Q50 is the sedan grouped with the QX30 and the QX60 as an Infiniti that needs experienced attention as the miles accumulate. It is the car of that opening trio.`,
+            text: `The Q50 is the sedan we group with the QX30 and the QX60. It needs experienced attention as the miles accumulate.`,
           },
           {
             name: `QX30`,
-            text: `The QX30 is the crossover named in that same trio with the Q50 and the QX60. United States sales of the QX30 have ended, so a QX30 in the shop now comes from the lineup this page described.`,
+            text: `The QX30 is the crossover in that same group with the Q50 and the QX60. United States sales of the QX30 have ended, so a QX30 in the shop now is one that used to be sold.`,
           },
           {
             name: `QX60`,
-            text: `The QX60 is the other crossover placed beside the Q50 and the QX30. The point of the mention is a long ownership that still needs detailed maintenance on Nissan’s luxury side.`,
+            text: `The QX60 is the other crossover beside the Q50 and the QX30. Owners keep them a long time, and they still need detailed maintenance on Nissan’s luxury side.`,
           },
           {
             name: `Q70`,
-            text: `The Q70 is the sedan used as the brake example, specifically new brakes. United States sales of the Q70 have ended, and the repair example remains the one this shop wrote down.`,
+            text: `We put new brakes on a Q70. United States sales of the Q70 have ended. When one comes in, new brakes are still the repair.`,
           },
           {
             name: `G37`,
-            text: `The G37 is the earlier Infiniti linked to engine diagnostics. It appears with the Q70 and the M45 in the list of model-specific repairs.`,
+            text: `The G37 is an earlier Infiniti. We do engine diagnostics on it. It shows up with the Q70 and the M45 when the repair depends on the model.`,
           },
           {
             name: `M45`,
-            text: `The M45 is the earlier sedan linked to transmission work. That gearbox example sits with the Q70 brake job and the G37 diagnostic job as the three repairs spelled out by model.`,
+            text: `The M45 is an earlier sedan. We do transmission work on it. That gearbox repair sits with new brakes on a Q70 and engine diagnostics on a G37.`,
           },
         ],
       },
@@ -212,12 +212,12 @@ export const asianArticles: VehicleArticle[] = [
     serviceHeading: `Factory schedule, diagnostics, brakes, and Infiniti gearboxes`,
     services: ['factory-maintenance', 'check-engine', 'brake-repair', 'transmission-repair'],
     townHeading: `Infiniti care centered on Wheat Ridge`,
-    townNote: `Q50 and QX60 service in this account is based in Wheat Ridge, with Jefferson named as the wider area where the miles go on.`,
+    townNote: `We service the Q50 and the QX60 in Wheat Ridge. Jefferson is the wider area where the miles go on.`,
     towns: ['wheat-ridge'],
     faqs: [
-      [`Which Infiniti was the transmission example?`, `The M45. New brakes were the Q70 example, and engine diagnostics were the G37 example.`],
-      [`How long has the shop’s Infiniti story been set in the United States?`, `Nearly thirty years, as Nissan’s luxury brand, with the Wheat Ridge shop itself open since 1974.`],
-      [`Which three models open the Infiniti page?`, `The Q50, the QX30, and the QX60, presented together as cars that need experienced service.`],
+      [`Which Infiniti do we repair the transmission on?`, `The M45. New brakes are the Q70 job, and engine diagnostics are the G37 job.`],
+      [`How long has Infiniti been in the United States?`, `Nearly thirty years, as Nissan’s luxury brand. We have worked in Wheat Ridge since 1974.`],
+      [`Which three Infinitis do we group together first?`, `The Q50, the QX30, and the QX60. They need experienced service as the miles add up.`],
     ],
   },
   {
@@ -228,34 +228,34 @@ export const asianArticles: VehicleArticle[] = [
       {
         heading: `A 1944 company with a 1992 American start`,
         paragraphs: [
-          `Kia has been a car company since 1944. Kia Motors America was established in Irvine, California, in 1992 and grew to 722 dealer networks across the country. The catalog takes in sedans, hatchbacks, minivans, and SUVs so different drivers can find a fit. Around Wheat Ridge the cars are a familiar sight because of value, reliability, and design. This shop has serviced Kias since 1974.`,
+          `Kia has been a car company since 1944. Kia Motors America was established in Irvine, California, in 1992 and grew to 722 dealer networks across the country. The catalog takes in sedans, hatchbacks, minivans, and SUVs so different drivers can find a fit. Around Wheat Ridge the cars are a familiar sight because of value, reliability, and design. We have serviced Kias since 1974.`,
         ],
       },
       {
-        heading: `Utility models and the sedan list`,
+        heading: `Utility models and the sedans`,
         paragraphs: [
-          `SUVs, crossovers, and the minivan were written up for a daily commute or a family road trip. The sedans were described as practical, and on the upper cars luxurious, with the latest technology Kia was fitting at the time.`,
+          `SUVs, crossovers, and the minivan suit a daily commute or a family road trip. The sedans are practical, and the upper cars are luxurious, with the latest technology Kia was fitting at the time.`,
         ],
         models: [
           {
             name: `Soul`,
-            text: `The Soul is the subcompact SUV and the smallest utility body on the Kia list. It leads the group that continues through the Seltos, Sportage, and Telluride.`,
+            text: `The Soul is the subcompact SUV and the smallest Kia utility body. It leads the group that continues through the Seltos, Sportage, and Telluride.`,
           },
           {
             name: `Seltos`,
-            text: `The Seltos is the compact SUV this lineup called new and versatile. It is the compact utility model introduced beside the longer-running Sportage.`,
+            text: `The Seltos is a new, versatile compact SUV. Kia introduced it beside the longer-running Sportage.`,
           },
           {
             name: `Sportage`,
-            text: `The Sportage is the other compact SUV, and the one described as already popular. Commuters and small families both land on it in the utility group.`,
+            text: `The Sportage is the other compact SUV, and it is already popular. Commuters and small families both drive it.`,
           },
           {
             name: `Niro`,
-            text: `The Niro is a subcompact SUV with three power choices: hybrid, plug-in hybrid, and electric. On the utility list it shares that subcompact size with the Soul.`,
+            text: `The Niro is a subcompact SUV with three power choices: hybrid, plug-in hybrid, and electric. It shares that subcompact size with the Soul.`,
           },
           {
             name: `Sorento`,
-            text: `The Sorento is the mid-size SUV. On this list it is the mid-size utility model listed on its own, ahead of the three-row Telluride.`,
+            text: `The Sorento is the mid-size SUV. It sits ahead of the three-row Telluride.`,
           },
           {
             name: `Telluride`,
@@ -263,31 +263,31 @@ export const asianArticles: VehicleArticle[] = [
           },
           {
             name: `Carnival`,
-            text: `The minivan was called the Sedona and has been renamed Carnival. This lineup calls it a practical minivan for everyday family duty.`,
+            text: `The minivan was called the Sedona and has been renamed Carnival. It is a practical minivan for everyday family duty.`,
           },
           {
             name: `Rio`,
-            text: `The Rio was the subcompact sedan at the start of the car list. United States sales have ended, and the Rio remains part of the lineup this shop described.`,
+            text: `The Rio used to be sold as the subcompact sedan, the smallest of these cars. Kia ended new Rio sales in the United States. Drivers still bring us a Rio.`,
           },
           {
             name: `Forte`,
-            text: `The Forte is the compact sedan. On this list it sits between the smaller Rio and the mid-size car that moved from Optima to K5.`,
+            text: `The Forte is the compact sedan. It sits between the smaller Rio and the mid-size car that moved from Optima to K5.`,
           },
           {
             name: `K5`,
-            text: `The mid-size sedan was called the Optima and has been renamed K5. It is the popular mid-size sedan in the car group.`,
+            text: `The mid-size sedan was called the Optima and has been renamed K5. It is the popular mid-size sedan.`,
           },
           {
             name: `Stinger`,
-            text: `The Stinger was the luxury sports sedan. United States sales have ended, and the sports-sedan role stays in the lineup this shop described.`,
+            text: `The Stinger used to be sold as the luxury sports sedan. New Stinger sales in the United States are over. Drivers still bring that sports sedan to us.`,
           },
           {
             name: `Cadenza`,
-            text: `The Cadenza was the luxury mid-size sedan. It occupied the comfort-luxury seat in the car group, and United States sales have ended.`,
+            text: `The Cadenza used to be sold as the luxury mid-size sedan. It held the comfort-luxury spot among the sedans, and new Cadenza sales in the United States have ended.`,
           },
           {
             name: `K900`,
-            text: `The K900 was the premium sedan, singled out for a very deluxe interior. United States sales have ended, and that interior note is the detail this lineup keeps.`,
+            text: `The K900 used to be sold as the premium sedan, and it was singled out for a very deluxe interior. The K900 is no longer sold new in the United States. That deluxe interior is what we notice when one arrives.`,
           },
         ],
       },
@@ -295,10 +295,10 @@ export const asianArticles: VehicleArticle[] = [
     serviceHeading: `Kia brake work and transmission repair`,
     services: ['transmission-repair', 'brake-repair'],
     townHeading: `Kia models in Wheat Ridge and three neighbor cities`,
-    townNote: `Souls and Tellurides are ordinary traffic in Wheat Ridge, Arvada, Edgewater, and Lakewood, which is the city list on the Kia page.`,
+    townNote: `Souls and Tellurides are ordinary traffic in Wheat Ridge, Arvada, Edgewater, and Lakewood.`,
     towns: ['wheat-ridge', 'arvada', 'edgewater', 'lakewood'],
     faqs: [
-      [`When did Kia Motors America open, and how big was the dealer web?`, `It opened in Irvine, California, in 1992, and the shop account counts 722 dealer networks nationwide. The company itself dates to 1944.`],
+      [`When did Kia Motors America open, and how big was the dealer web?`, `It opened in Irvine, California, in 1992, and it grew to 722 dealer networks nationwide. The company itself dates to 1944.`],
       [`What happened to the Sedona and Optima names?`, `The Sedona minivan was renamed Carnival, and the Optima sedan was renamed K5.`],
       [`How do the Niro and the Telluride differ?`, `The Niro is a subcompact SUV offered as a hybrid, a plug-in hybrid, and an electric model. The Telluride is a three-row mid-size SUV with seating for up to seven.`],
     ],
@@ -313,7 +313,7 @@ export const asianArticles: VehicleArticle[] = [
         paragraphs: [
           `In 1983 Toyota chairman Eiji Toyoda challenged the company to build the world’s best car. The project, titled F1, was completed in 1989 with the LS 400. Lexus had been launched as Toyota’s luxury brand in 1986. The badge was adapted from the candidate name Alexis, keeping it distinct from Alexis Carrington on the 1980s drama Dynasty. The slogan that traveled with the cars was “The Relentless Pursuit of Perfection.”`,
           `The first United States sales year, 1990, moved 63,594 vehicles. In 1991 Lexus ranked highest for the first time in J.D. Power and Associates studies of initial vehicle quality, customer satisfaction, and sales satisfaction. That year also brought the SC 400, the first sports coupe, and the ES 300 sedan, which became the brand’s bestseller. The LX 450, the first sport-utility, arrived in 1996. The RX 300, the first luxury-branded crossover SUV, arrived in 1998. In 1999 Lexus recorded its one millionth United States vehicle and ranked as the country’s top-selling premium maker. By 2003 the United States total had passed two million, and Lexus released the first luxury-branded production hybrid SUV. In 2005 the division separated organizationally from Toyota, with design, engineering, training, and manufacturing centers working only for Lexus.`,
-          `Comfort, ergonomic cabins, an easy driving feel, dependability, fuel efficiency, and technical novelty are why owners keep these cars. The Jefferson shop has repaired Lexus vehicles, Toyotas, and many others since 1974.`,
+          `Comfort, ergonomic cabins, an easy driving feel, dependability, fuel efficiency, and technical novelty are why owners keep these cars. We have repaired Lexus vehicles, Toyotas, and many others for Jefferson drivers since 1974.`,
         ],
       },
       {
@@ -321,19 +321,19 @@ export const asianArticles: VehicleArticle[] = [
         models: [
           {
             name: `IS`,
-            text: `At Lexus, IS stands for intelligent sport. The model is the compact, entry-level sport sedan and the starting point on the car side of this lineup.`,
+            text: `At Lexus, IS stands for intelligent sport. The model is the compact, entry-level sport sedan, and it is the starting point on the car side.`,
           },
           {
             name: `ES`,
-            text: `The ES is Lexus’s bestselling non-SUV model in the United States, known here for reliability and value. Brake repair and engine service are the ES jobs the lineup note names.`,
+            text: `The ES is Lexus’s bestselling non-SUV model in the United States. Owners around here know it for reliability and value. We repair brakes and do engine service on the ES.`,
           },
           {
             name: `GS`,
-            text: `The GS was the sportier, higher-priced mid-size luxury sedan. Its United States run has ended, and the role it held stays in the lineup this shop described.`,
+            text: `The GS used to be sold as the sportier, higher-priced mid-size luxury sedan. Its United States run has ended. We still see a GS from that run.`,
           },
           {
             name: `LS`,
-            text: `The LS is the flagship luxury sedan and the first model Lexus released, the LS 400 of 1989. Praise at the start focused on quietness, high-quality engine performance, and fuel economy. Engine service and transmission repair are the later LS jobs written down for this car.`,
+            text: `The LS is the flagship luxury sedan and the first model Lexus released, the LS 400 of 1989. Praise at the start focused on quietness, high-quality engine performance, and fuel economy. We do engine service and transmission repair on the LS.`,
           },
           {
             name: `UX`,
@@ -341,7 +341,7 @@ export const asianArticles: VehicleArticle[] = [
           },
           {
             name: `NX`,
-            text: `The NX is the compact SUV that shares engineering roots with Toyota’s RAV4. Engine service and scheduled maintenance are the NX visits this shop has been ready to do.`,
+            text: `The NX is the compact SUV that shares engineering roots with Toyota’s RAV4. We do engine service and scheduled maintenance on the NX.`,
           },
           {
             name: `RX`,
@@ -353,11 +353,11 @@ export const asianArticles: VehicleArticle[] = [
           },
           {
             name: `LX`,
-            text: `The LX is the full-size luxury SUV, and the model note dates a debut to 2008. The 1996 LX 450, in the brand history above, was Lexus’s first sport-utility.`,
+            text: `The LX is the full-size luxury SUV. One debut for the model is 2008. The 1996 LX 450 was Lexus’s first sport-utility.`,
           },
           {
             name: `RC`,
-            text: `The RC was the two-door coupe, introduced for the 2015 model year. New-car sales have ended, and the coupe remains part of the lineup this shop described.`,
+            text: `The RC used to be sold as the two-door coupe, introduced for the 2015 model year. New-car sales have ended, and we still see the coupe.`,
           },
         ],
       },
@@ -375,7 +375,7 @@ export const asianArticles: VehicleArticle[] = [
   },
   {
     slug: 'mazda',
-    summary: `Mazda’s Hiroshima roots go back to Toyo Cork Kogyo in 1920, and the Wankel rotary became its signature. The MX-5 Miata, Mazda3, and CX-5 are the models we see most from the later lineup. The Mazda6 and CX-3 remain part of that same list.`,
+    summary: `Mazda’s Hiroshima roots go back to Toyo Cork Kogyo in 1920, and the Wankel rotary became its signature. The MX-5 Miata, Mazda3, and CX-5 are the models we see most from the later years. We still see the Mazda6 and the CX-3 from the years they were sold.`,
     meta: `Mazda repair in Wheat Ridge, CO, for MX-5, Mazda3, Mazda6, CX-3, and CX-5 models from a 1920 Hiroshima firm.`,
     sections: [
       {
@@ -391,23 +391,23 @@ export const asianArticles: VehicleArticle[] = [
         models: [
           {
             name: `MX-5 Miata`,
-            text: `The MX-5 Miata is the lightweight two-seat roadster that became the bestselling convertible sports car of all time. It debuted at the 1989 Chicago Auto Show and this lineup places it in a fourth generation. Named honors include the Edmunds.com 2019 Editor’s Choice for Best Sports Car, World Car of the Year and World Car Design of the Year for 2016, and MotorWeek Drivers’ Choice Best Convertible for 2018. In the 80033 area, scheduled maintenance and brake repair are the Miata visits called out by name.`,
+            text: `The MX-5 Miata is the lightweight two-seat roadster that became the bestselling convertible sports car of all time. It debuted at the 1989 Chicago Auto Show, and it is in a fourth generation. Honors include the Edmunds.com 2019 Editor’s Choice for Best Sports Car, World Car of the Year and World Car Design of the Year for 2016, and MotorWeek Drivers’ Choice Best Convertible for 2018. In the 80033 area, we handle scheduled maintenance and brake repair on the Miata.`,
           },
           {
             name: `Mazda3`,
-            text: `The Mazda3 is the four-door sedan that is also sold as a hatchback. This lineup sets it apart in its class and promises a smooth, energizing ride.`,
+            text: `The Mazda3 is the four-door sedan that is also sold as a hatchback. It stands apart in its class and promises a smooth, energizing ride.`,
           },
           {
             name: `Mazda6`,
-            text: `The Mazda6 was the sedan meant to put some adventure into an ordinary drive, with a chiseled body compared here to a luxury car. Honors on the record include Car and Driver’s Ten Best list for 2003, Best Mid-Size Car in Australia’s Best Cars for 2002 and 2003, and MotorWeek’s 2009 Drivers’ Choice Best Family Sedan. Engine service, scheduled maintenance, and transmission repair are the Mazda6 jobs named for this shop. United States sales of the Mazda6 have ended.`,
+            text: `The Mazda6 used to be sold as a sedan meant to put some adventure into an ordinary drive, with a chiseled body people compare to a luxury car. Honors include Car and Driver’s Ten Best list for 2003, Best Mid-Size Car in Australia’s Best Cars for 2002 and 2003, and MotorWeek’s 2009 Drivers’ Choice Best Family Sedan. We do engine service, scheduled maintenance, and transmission repair on it. United States sales of the Mazda6 have ended, and owners still bring one in.`,
           },
           {
             name: `CX-3`,
-            text: `The CX-3 was the small crossover that offered SUV style and space in a tidy footprint. Clean lines, modern tech, and a driver-focused cabin were the cabin story. Honors include 2018 Best City SUV at Drive Car of the Year in Australia, the 2016 Canadian Green Utility Vehicle of the Year from the Automobile Journalists Association of Canada, and 2016 Car of the Year in Thailand. United States sales have ended.`,
+            text: `The CX-3 used to be sold as a small crossover that offered SUV style and space in a tidy footprint. Clean lines, modern tech, and a driver-focused cabin were the appeal. Honors include 2018 Best City SUV at Drive Car of the Year in Australia, the 2016 Canadian Green Utility Vehicle of the Year from the Automobile Journalists Association of Canada, and 2016 Car of the Year in Thailand. United States sales have ended, and a CX-3 still shows up.`,
           },
           {
             name: `CX-5`,
-            text: `The CX-5 is the crossover with comfortable room for five, a sharp shape, and a lavish interior in this shop’s description. It was an IIHS Top Safety Pick in 2016, Car of the Year in Japan in 2012, and one of five finalists for the 2013 Green Car of the Year award. Scheduled maintenance and engine service are the CX-5 items named for a visit.`,
+            text: `The CX-5 is the crossover with comfortable room for five, a sharp shape, and a lavish interior. It was an IIHS Top Safety Pick in 2016, Car of the Year in Japan in 2012, and one of five finalists for the 2013 Green Car of the Year award. Bring a CX-5 in for scheduled maintenance or engine service.`,
           },
         ],
       },
@@ -415,24 +415,24 @@ export const asianArticles: VehicleArticle[] = [
     serviceHeading: `Mazda brakes, engines, and transmissions`,
     services: ['brake-repair', 'engine-repair', 'transmission-repair'],
     townHeading: `Mazda roads through Wheat Ridge and the foothill towns`,
-    townNote: `MX-5 and CX-5 drivers in Wheat Ridge, Arvada, Edgewater, Lakewood, and Golden are the audience of the Mazda page, including the 80033 note attached to the Miata.`,
+    townNote: `MX-5 and CX-5 drivers live in Wheat Ridge, Arvada, Edgewater, Lakewood, and Golden, and Miata visits include the 80033 area.`,
     towns: ['wheat-ridge', 'arvada', 'edgewater', 'lakewood', 'golden'],
     faqs: [
       [`When and under what name was Mazda founded?`, `Toyo Cork Kogyo Co. Ltd. was founded in Hiroshima on January 30, 1920.`],
       [`What is singular about the Rotary Pickup?`, `Mazda built it for the North American market, and it remains the only Wankel-powered pickup an automaker has produced.`],
-      [`Where did the MX-5 debut, and which awards are on the shop list?`, `It debuted at the 1989 Chicago Auto Show. The list includes Edmunds.com’s 2019 Best Sports Car, the 2016 World Car of the Year and World Car Design of the Year, and MotorWeek’s 2018 Best Convertible.`],
+      [`Where did the MX-5 debut, and which awards has it won?`, `It debuted at the 1989 Chicago Auto Show. The awards include Edmunds.com’s 2019 Best Sports Car, the 2016 World Car of the Year and World Car Design of the Year, and MotorWeek’s 2018 Best Convertible.`],
     ],
   },
   {
     slug: 'mitsubishi',
-    summary: `Mitsubishi dates to an 1870 shipyard and, on this lineup, fields three nameplates. The Outlander covers family SUV duty with room for seven. The Eclipse Cross and the Mirage, hatch and G4 sedan, are the other two.`,
+    summary: `Mitsubishi dates to an 1870 shipyard. We see three nameplates. The Outlander covers family SUV duty with room for seven. The Eclipse Cross and the Mirage used to be sold as the other two, and the Mirage came as a hatch and as the G4 sedan.`,
     meta: `Mitsubishi repair in Wheat Ridge, CO, for Outlander, Eclipse Cross, and Mirage models from an 1870 shipbuilder.`,
     sections: [
       {
         heading: `Shipbuilding in 1870, vehicles long after`,
         paragraphs: [
-          `Mitsubishi was established in 1870 as a shipbuilding company and traveled a long road into cars. Drivers have stayed with the brand for design, driving dynamics, and reliability. The company has kept innovating by electrifying vehicles and by offering hands-free driving. A sedan, a hatchback, and an SUV all appear in the account, even though the modern list is three nameplates with more than one configuration each.`,
-          `Transmission repair, brake repair, and regularly scheduled maintenance are the jobs named for a Mitsubishi in Wheat Ridge. The shop has been open since 1974.`,
+          `Mitsubishi was established in 1870 as a shipbuilding company and traveled a long road into cars. Drivers have stayed with the brand for design, driving dynamics, and reliability. The company has kept innovating by electrifying vehicles and by offering hands-free driving. We see a sedan, a hatchback, and an SUV. Three nameplates cover them, and each nameplate came in more than one configuration.`,
+          `In Wheat Ridge we repair Mitsubishi transmissions and brakes, and we keep them on a regular maintenance schedule. We have been open since 1974.`,
         ],
       },
       {
@@ -440,40 +440,40 @@ export const asianArticles: VehicleArticle[] = [
         models: [
           {
             name: `Outlander`,
-            text: `The Outlander is the comfortable, stylish SUV with an all-wheel-drive system, the latest safety features in that write-up, and room for up to seven passengers. It is the dependable, versatile family model of the three.`,
+            text: `The Outlander is the comfortable, stylish SUV, with an all-wheel-drive system, the latest safety features, and room for up to seven passengers. It is the dependable, versatile family model of the three.`,
           },
           {
             name: `Eclipse Cross`,
-            text: `The Eclipse Cross was the other SUV, and in 2019 it received an IIHS Top Safety Pick. The lineup note treats a long equipment list as standard on this model. United States sales have ended, and the crossover remains part of the lineup this shop described.`,
+            text: `The Eclipse Cross used to be sold as the other SUV, and in 2019 it received an IIHS Top Safety Pick. A long equipment list came standard. United States sales have ended, and we still see this crossover from those years.`,
           },
           {
             name: `Mirage`,
-            text: `The Mirage was the compact hatchback, and the Mirage G4 was the dependable compact sedan. The two bodies let a buyer pick a shape, which is the configuration choice this three-model list offered. United States sales of the Mirage have ended.`,
+            text: `The Mirage used to be sold as the compact hatchback, and the Mirage G4 was the dependable compact sedan. The two bodies let a buyer pick a shape. United States sales of the Mirage have ended, and both bodies still come in.`,
           },
         ],
       },
     ],
     serviceHeading: `Mitsubishi intervals, brakes, and transmission repair`,
     services: ['scheduled-maintenance', 'brake-repair', 'transmission-repair'],
-    townHeading: `Mitsubishi owners in five listed cities`,
-    townNote: `Outlanders from Wheat Ridge, Arvada, Edgewater, Lakewood, and Golden match the cities named on the Mitsubishi page, Golden included in the closing list.`,
+    townHeading: `Mitsubishi owners in five nearby cities`,
+    townNote: `We see Outlanders from Wheat Ridge, Arvada, Edgewater, Lakewood, and Golden.`,
     towns: ['wheat-ridge', 'arvada', 'edgewater', 'lakewood', 'golden'],
     faqs: [
       [`How far back does the company story go?`, `To 1870, when Mitsubishi was a shipbuilder, long before the Outlander and Mirage.`],
-      [`What award did the Eclipse Cross earn in 2019?`, `An IIHS Top Safety Pick. The same note treats a long list of features as standard equipment.`],
+      [`What award did the Eclipse Cross earn in 2019?`, `An IIHS Top Safety Pick. A long list of features came as standard equipment.`],
       [`What bodies did the Mirage name cover?`, `A compact hatchback, and the Mirage G4 compact sedan, so the buyer could choose a body.`],
     ],
   },
   {
     slug: 'nissan',
-    summary: `Nissan has manufactured vehicles in the United States since 1959. Altima sedans, Frontier pickups, and Pathfinder SUVs are the three named first. Rogue, Sentra, Murano, and Versa fill out the rest of the list.`,
+    summary: `Nissan has manufactured vehicles in the United States since 1959. We start with Altima sedans, Frontier pickups, and Pathfinder SUVs. Rogue, Sentra, Murano, and Versa fill out the rest.`,
     meta: `Nissan repair in Wheat Ridge, CO, for Altima, Frontier, Pathfinder, and Rogue models built in the US since 1959.`,
     sections: [
       {
         heading: `American production from 1959`,
         paragraphs: [
-          `Nissan builds dependable, stylish vehicles for a wide range of needs, and the opening examples are the Altima, the Frontier, and the Pathfinder. Since 1959 the company has manufactured trucks, sedans, and SUVs in the United States, and by 1975 it was the country’s largest vehicle importer. The lineup’s reputation here rests on strong safety equipment and connectivity such as Apple CarPlay.`,
-          `Regularly scheduled maintenance is part of keeping any of them on the road. An Altima transmission repair and a Pathfinder brake repair are the two model-specific jobs the closing of the Nissan page names.`,
+          `Nissan builds dependable, stylish vehicles for a wide range of needs, and we start with the Altima, the Frontier, and the Pathfinder. Since 1959 the company has manufactured trucks, sedans, and SUVs in the United States, and by 1975 it was the country’s largest vehicle importer. These Nissans have a reputation for strong safety equipment and connectivity such as Apple CarPlay.`,
+          `Regularly scheduled maintenance is part of keeping any of them on the road. We repair Altima transmissions, and we repair Pathfinder brakes.`,
         ],
       },
       {
@@ -481,7 +481,7 @@ export const asianArticles: VehicleArticle[] = [
         models: [
           {
             name: `Altima`,
-            text: `The Altima is the popular mid-size sedan. IIHS gave it a 2020 Top Safety Pick Plus, all-wheel drive can be optioned, and the latest safety and driver-assistance features are part of the package, along with a total of 32 mpg. Transmission repair is the Altima job named for this shop.`,
+            text: `The Altima is the popular mid-size sedan. IIHS gave it a 2020 Top Safety Pick Plus, all-wheel drive can be optioned, and the latest safety and driver-assistance features are part of the package, along with a total of 32 mpg. Owners bring Altimas here for transmission repair.`,
           },
           {
             name: `Murano`,
@@ -489,11 +489,11 @@ export const asianArticles: VehicleArticle[] = [
           },
           {
             name: `Pathfinder`,
-            text: `The Pathfinder is the three-row SUV, with a towing capacity of 6,000 pounds. Parents magazine’s 20 Best Family Cars of 2020 gave it the Best Safety Tech award for equipment such as blind-spot monitoring and parking sensors. Brake repair is the Pathfinder job named for this shop.`,
+            text: `The Pathfinder is the three-row SUV, with a towing capacity of 6,000 pounds. Parents magazine’s 20 Best Family Cars of 2020 gave it the Best Safety Tech award for equipment such as blind-spot monitoring and parking sensors. We do brake repair on the Pathfinder.`,
           },
           {
             name: `Sentra`,
-            text: `The Sentra is the reliable, good-looking compact sedan, with a sporty design and superb handling. The latest Sentra in this lineup includes Nissan’s Safety Shield 360.`,
+            text: `The Sentra is the reliable, good-looking compact sedan, with a sporty design and superb handling. The latest Sentra includes Nissan’s Safety Shield 360.`,
           },
           {
             name: `Rogue`,
@@ -505,7 +505,7 @@ export const asianArticles: VehicleArticle[] = [
           },
           {
             name: `Frontier`,
-            text: `The Frontier is the pickup grouped with the Altima and the Pathfinder at the start of the Nissan story. It stands in for the trucks Nissan has built in the United States since 1959, presented as a well-made vehicle for a wide range of needs.`,
+            text: `The Frontier is the pickup we group with the Altima and the Pathfinder. It stands in for the trucks Nissan has built in the United States since 1959, and it is a well-made vehicle for a wide range of needs.`,
           },
         ],
       },
@@ -513,25 +513,25 @@ export const asianArticles: VehicleArticle[] = [
     serviceHeading: `Nissan transmission repair and scheduled maintenance`,
     services: ['transmission-repair', 'scheduled-maintenance'],
     townHeading: `Nissan drivers from Wheat Ridge to Lakewood`,
-    townNote: `Altimas and Rogues from Wheat Ridge, Arvada, Edgewater, and Lakewood are the local pattern the Nissan page describes, including on ordinary road trips.`,
+    townNote: `Altimas and Rogues from Wheat Ridge, Arvada, Edgewater, and Lakewood are regulars here, including on ordinary road trips.`,
     towns: ['wheat-ridge', 'arvada', 'edgewater', 'lakewood'],
     faqs: [
-      [`What engine and output did the Rogue carry in this lineup?`, `A 2.5-liter four-cylinder with up to 181 horsepower. The same crossover was a Consumer Guide Automotive Best Buy in the Subcompact Crossover/SUV category.`],
+      [`What engine and output did the Rogue use?`, `A 2.5-liter four-cylinder with up to 181 horsepower. The same crossover was a Consumer Guide Automotive Best Buy in the Subcompact Crossover/SUV category.`],
       [`What can the Pathfinder tow, and which safety award did it win?`, `The tow rating is 6,000 pounds. Parents magazine’s 20 Best Family Cars of 2020 gave it Best Safety Tech for blind-spot monitoring and parking sensors.`],
       [`What safety notes belong to the Altima and the Murano?`, `The Altima received an IIHS 2020 Top Safety Pick Plus, offers optional all-wheel drive, and is listed at 32 mpg. The Murano received a five-star overall rating from the National Highway Traffic Safety Administration.`],
     ],
   },
   {
     slug: 'subaru',
-    summary: `Subaru started inside Fuji Heavy Industries and put the 1500 on the road in 1954. Performance models on the later list are the BRZ and the WRX. The Crosstrek and Forester carry the utility side, with the Impreza as the entry car.`,
+    summary: `Subaru started inside Fuji Heavy Industries and put the 1500 on the road in 1954. The BRZ and the WRX are the performance models we see from the later years. The Crosstrek and Forester carry the utility side, with the Impreza as the entry car.`,
     meta: `Subaru repair in Wheat Ridge, CO, for BRZ, WRX, Crosstrek, and Forester models with roots in the 1954 Subaru 1500.`,
     sections: [
       {
         heading: `Fuji Heavy Industries and the early cars`,
         paragraphs: [
-          `Subaru began as Fuji Heavy Industries Ltd., a company in aircraft manufacturing, sales, and maintenance. The first Subaru car, the 1500, arrived in 1954 and was described as stable and comfortable on both long and short drives. On March 3, 1958, the Subaru 360 went on sale and became a milestone in Japanese history. The goal was a car that was compact, affordable, and capable, and the 360 met it. It was one of the most popular cars in Japan and stayed in production until 1970.`,
+          `Subaru began as Fuji Heavy Industries Ltd., a company in aircraft manufacturing, sales, and maintenance. The first Subaru car, the 1500, arrived in 1954. It was stable and comfortable on both long and short drives. On March 3, 1958, the Subaru 360 went on sale and became a milestone in Japanese history. The goal was a car that was compact, affordable, and capable, and the 360 met it. It was one of the most popular cars in Japan and stayed in production until 1970.`,
           `In 1961 Subaru released the Sambar, a minitruck with plenty of cargo room and a low deck. Most Sambar use was industrial, and the public could buy one too. Later that year the Sambar Light Van arrived for public and commercial work. Those two put Subaru on the map as a maker of light passenger vehicles. In 1966 the Subaru Building was completed in Shinjuku and became headquarters. The Subaru 1000, released in May 1966, offered stability, a comfortable interior, and the automotive technology of its moment. The R-2 followed in 1969 as the 360’s replacement, aimed at the highway era and at a broader idea of what a mini sedan could do. The Leone debuted in 1971 and drew praise in Japan and abroad for a design of its own. The Rex arrived in 1972 as the R-2’s successor.`,
-          `A figure this shop has used is that ninety-seven percent of Subaru vehicles sold across a ten-year span were still on the road, credited to owners who bring the cars in for maintenance. Staying on the schedule was also tied to spending less over time and to a smaller carbon footprint. The schedule itself lives in the owner’s manual, and some vehicles’ computers warn the driver when a visit is due. James Block owns Nichols. The Jefferson shop has repaired cars since 1974, and the Subaru work includes brake repair, transmission repair, scheduled maintenance, alignment, steering, and suspension.`,
+          `Ninety-seven percent of Subaru vehicles sold across a ten-year span were still on the road, which we credit to owners who bring the cars in for maintenance. Staying on the schedule was also tied to spending less over time and to a smaller carbon footprint. The schedule itself lives in the owner’s manual, and some vehicles’ computers warn the driver when a visit is due. James Block owns Nichols. We have repaired cars in Jefferson since 1974, and the Subaru work includes brake repair, transmission repair, scheduled maintenance, alignment, steering, and suspension.`,
         ],
       },
       {
@@ -539,7 +539,7 @@ export const asianArticles: VehicleArticle[] = [
         models: [
           {
             name: `BRZ`,
-            text: `The BRZ is the sports car built in collaboration with Toyota, described as both fun and practical, with impressive handling. Top Gear named it Car of the Year in 2012. That same year the IIHS Top Safety Pick list included the BRZ.`,
+            text: `The BRZ is the sports car built in collaboration with Toyota. It is both fun and practical, with impressive handling. Top Gear named it Car of the Year in 2012. That same year the IIHS Top Safety Pick list included the BRZ.`,
           },
           {
             name: `Impreza`,
@@ -547,11 +547,11 @@ export const asianArticles: VehicleArticle[] = [
           },
           {
             name: `Crosstrek`,
-            text: `The Crosstrek is the compact crossover released in 2012, described as a more off-road-suited version of the Impreza. It is a larger vehicle that still drives like a regular-size sedan. The lineup included a standard version and a plug-in hybrid.`,
+            text: `The Crosstrek is the compact crossover released in 2012, a more off-road-suited version of the Impreza. It is a larger vehicle that still drives like a regular-size sedan. It came as a standard model and as a plug-in hybrid.`,
           },
           {
             name: `WRX`,
-            text: `The WRX is the iconic Subaru in this account: powerful, affordable, and quick. The sport sedan in this lineup uses a 268-horsepower turbocharged 2.0-liter boxer four-cylinder, quick-ratio steering, a sport-tuned suspension, a switchable traction-control system, and active torque vectoring. Engine service is the WRX job the shop story names when that power eventually needs attention.`,
+            text: `The WRX is the iconic Subaru we see: powerful, affordable, and quick. This sport sedan uses a 268-horsepower turbocharged 2.0-liter boxer four-cylinder, quick-ratio steering, a sport-tuned suspension, a switchable traction-control system, and active torque vectoring. Bring us a WRX for engine service when that power needs attention.`,
           },
           {
             name: `Forester`,
@@ -563,12 +563,12 @@ export const asianArticles: VehicleArticle[] = [
     serviceHeading: `Subaru alignment, steering, suspension, and brakes`,
     services: ['wheel-alignment', 'steering', 'suspension', 'brake-repair'],
     townHeading: `Subaru country from Golden to Lakewood`,
-    townNote: `BRZ coupes and Foresters from Wheat Ridge, Arvada, Edgewater, Lakewood, and Golden fit the city list, and the page also spoke to the 80033 area.`,
+    townNote: `BRZ coupes and Foresters come in from Wheat Ridge, Arvada, Edgewater, Lakewood, and Golden, and from the 80033 area too.`,
     towns: ['wheat-ridge', 'arvada', 'edgewater', 'lakewood', 'golden'],
     faqs: [
       [`When did the Subaru 360 go on sale, and how long was it built?`, `March 3, 1958. Production continued until 1970, and the car was among the most popular in Japan.`],
-      [`What engine specification did this lineup give the WRX?`, `A turbocharged 2.0-liter boxer four making 268 horsepower, with quick-ratio steering, a sport-tuned suspension, switchable traction control, and active torque vectoring.`],
-      [`How does the Crosstrek relate to the Impreza?`, `The 2012 Crosstrek was described as a more off-road version of the Impreza, and the lineup included both a standard model and a plug-in hybrid.`],
+      [`What engine does the WRX use?`, `A turbocharged 2.0-liter boxer four making 268 horsepower, with quick-ratio steering, a sport-tuned suspension, switchable traction control, and active torque vectoring.`],
+      [`How does the Crosstrek relate to the Impreza?`, `The 2012 Crosstrek was a more off-road version of the Impreza, and buyers could choose a standard model or a plug-in hybrid.`],
     ],
   },
   {
@@ -627,14 +627,14 @@ export const asianArticles: VehicleArticle[] = [
   },
   {
     slug: 'toyota',
-    summary: `Toyota grew into the world’s second-largest automaker, and hybrids run through much of the lineup. A RAV4 and a Camry can wear very different powertrains, and the Prius name also covered a Prius C and a Prius V. Tacoma and Tundra pickups sit on the truck side of the same list.`,
+    summary: `Toyota grew into the world’s second-largest automaker, and hybrids show up on many of the cars we see. A RAV4 and a Camry can wear very different powertrains. The Prius name also covered a Prius C and a Prius V, which used to be sold. Tacoma and Tundra pickups sit on the truck side.`,
     meta: `Toyota repair in Wheat Ridge, CO, for RAV4, Camry, Prius, Tacoma, and Tundra models, hybrids included.`,
     sections: [
       {
         heading: `From a small firm to second in the world`,
         paragraphs: [
-          `Toyota grew from a small company into the world’s second-largest car manufacturer, with a reputation for dependable, safe, practical, well-designed vehicles. A hybrid powertrain was offered on most of the lineup this shop describes, across sedans of several sizes, SUVs, pickup trucks, and a minivan. The Prius arrival in the United States in 2000 is the date used here for the start of that hybrid era. Toyotas have been in this Wheat Ridge shop since 1974.`,
-          `Repairs and regularly scheduled maintenance are how a Toyota stays in that shape. The model list below is the one this shop has used, including powertrains that later narrowed on some nameplates.`,
+          `Toyota grew from a small company into the world’s second-largest car manufacturer, with a reputation for dependable, safe, practical, well-designed vehicles. Most of the Toyotas we see were offered with a hybrid, across sedans of several sizes, SUVs, pickup trucks, and a minivan. The Prius arrived in the United States in 2000, and that is the start of the hybrid era on these cars. We have worked on Toyotas in Wheat Ridge since 1974.`,
+          `Repairs and regularly scheduled maintenance keep a Toyota in that shape. We still work on these models, including powertrains that later narrowed on some nameplates.`,
         ],
       },
       {
@@ -654,11 +654,11 @@ export const asianArticles: VehicleArticle[] = [
           },
           {
             name: `Camry`,
-            text: `The Camry in this lineup was one of the country’s most popular mid-size sedans, powered by a standard four-cylinder, a hybrid, or a six-cylinder. Those three choices are the powertrain story this shop recorded.`,
+            text: `The Camry was one of the country’s most popular mid-size sedans. We see them with a standard four-cylinder, a hybrid, or a six-cylinder.`,
           },
           {
             name: `Prius`,
-            text: `Toyota introduced the Prius to buyers in the United States in 2000, and the car became the quintessential hybrid on the market. The name also covered the subcompact Prius C and the larger Prius V, alongside the regular Prius.`,
+            text: `Toyota introduced the Prius to buyers in the United States in 2000, and the car became the quintessential hybrid on the market. The name also covered the subcompact Prius C and the larger Prius V. Those two used to be sold alongside the regular Prius, and we still see both.`,
           },
           {
             name: `Corolla`,
@@ -666,24 +666,24 @@ export const asianArticles: VehicleArticle[] = [
           },
           {
             name: `Tacoma`,
-            text: `The Tacoma is the practical mid-size pickup. This shop’s account calls it America’s bestselling mid-size pickup across a fifteen-year stretch.`,
+            text: `The Tacoma is the practical mid-size pickup. It has been America’s bestselling mid-size pickup across a fifteen-year stretch.`,
           },
           {
             name: `Tundra`,
-            text: `The Tundra in this lineup carried Kelley Blue Book’s Best Truck Brand award for 2020. The standard engine in that account is a 5.7-liter V-8 good for 381 horsepower and 401 lb-ft of torque.`,
+            text: `The Tundra carried Kelley Blue Book’s Best Truck Brand award for 2020. The standard engine is a 5.7-liter V-8 good for 381 horsepower and 401 lb-ft of torque.`,
           },
         ],
       },
     ],
     serviceHeading: `Routine and scheduled Toyota maintenance`,
     services: ['routine-maintenance', 'scheduled-maintenance'],
-    townHeading: `Toyota drivers in the four cities named with Wheat Ridge`,
-    townNote: `RAV4 crossovers and Tacoma pickups from Wheat Ridge, Arvada, Edgewater, and Lakewood are the local mix the Toyota page named.`,
+    townHeading: `Toyota drivers in Wheat Ridge and three nearby cities`,
+    townNote: `RAV4 crossovers and Tacoma pickups fill the local mix from Wheat Ridge, Arvada, Edgewater, and Lakewood.`,
     towns: ['wheat-ridge', 'arvada', 'edgewater', 'lakewood'],
     faqs: [
-      [`When did the Prius reach the United States, and which extra bodies did the name cover?`, `2000. The name also covered a subcompact Prius C and a larger Prius V beside the regular Prius.`],
+      [`When did the Prius reach the United States, and which extra bodies did the name cover?`, `2000. The name also covered a subcompact Prius C and a larger Prius V, which used to be sold beside the regular Prius.`],
       [`What changed on the Sienna for 2021?`, `The redesigned minivan seats up to eight and came only as a hybrid. The 2019 model had a five-star overall NHTSA rating and a Kelley Blue Book Best Resale Value award.`],
-      [`What was the Tundra’s standard engine in this lineup?`, `A 5.7-liter V-8 with 381 horsepower and 401 lb-ft of torque. Kelley Blue Book named Toyota Best Truck Brand for 2020.`],
+      [`What was the Tundra’s standard engine?`, `A 5.7-liter V-8 with 381 horsepower and 401 lb-ft of torque. Kelley Blue Book named Toyota Best Truck Brand for 2020.`],
     ],
   },
 ];
