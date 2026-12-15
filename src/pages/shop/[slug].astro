@@ -7,7 +7,7 @@ import { shop } from '../../data/site';
 import { shopPagePath, shopPages } from '../../data/shop-pages';
 
 export function getStaticPaths() {
-  return shopPages.map(page => ({ params: { slug: page.slug }, props: { page } }));
+  return shopPages.filter(page => page.slug !== 'specials').map(page => ({ params: { slug: page.slug }, props: { page } }));
 }
 
 const { page } = Astro.props;
