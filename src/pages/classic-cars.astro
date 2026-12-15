@@ -1,9 +1,682 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import { shop } from '../data/site';
+
+const title = 'Classic Car Repair in Wheat Ridge, CO';
+const description = 'Looking for classic car repair in Wheat Ridge, CO? Discuss carburetor adjustments, drivability concerns, maintenance, and repair planning with Nichols Auto Repair. Call 303-421-1414.';
+const pageUrl = new URL('/classic-cars/', shop.url).href;
+const shopId = `${shop.url}/#shop`;
+
+const heroImage = '/images/classic/technician-clipboard.webp';
+const heroAlt = 'James of Nichols Auto Repair holding a clipboard beside a vehicle in the Wheat Ridge shop. The vehicle in this photo is not a classic car.';
+const bayImage = '/images/classic/engine-bay.webp';
+const bayAlt = 'Open engine bay of a vehicle inside the Nichols Auto Repair shop in Wheat Ridge. This photo does not show a classic car.';
+
+const intro = "Your classic may be the car you grew up with, a project you finally brought home, or the one you plan to keep for years. Nichols Auto Repair in Wheat Ridge provides thoughtful mechanical service for classic vehicles, including carburetor adjustments and repair planning. Older systems, previous repairs or modifications, and parts availability can affect the work a vehicle needs. Tell us about your car and your goals, and we'll discuss what fits our shop's current capabilities before scheduling.";
+
+const topics = [
+  {
+    title: 'Mechanical diagnostics and drivability',
+    text: 'How the car runs, what changed, and what a closer look might involve.',
+    href: '/services/drivability/',
+    icon: 'engine',
+  },
+  {
+    title: 'Carburetor and fuel-system concerns',
+    text: 'Carburetor adjustments and other fuel-system concerns we can talk through.',
+    href: '/services/fuel-ignition/',
+    icon: 'wrench',
+  },
+  {
+    title: 'Brakes, steering, and suspension',
+    text: 'Stopping, steering, and the way the car rides.',
+    href: '/services/brake-repair/',
+    icon: 'brakes',
+  },
+  {
+    title: 'Cooling and electrical concerns',
+    text: 'Temperature, charging, and other cooling or electrical concerns.',
+    href: '/services/cooling-system/',
+    icon: 'temperature',
+  },
+  {
+    title: 'Routine maintenance',
+    text: 'The ordinary care that keeps an older car ready for the road.',
+    href: '/services/routine-maintenance/',
+    icon: 'oil',
+  },
+  {
+    title: 'Parts availability and repair planning',
+    text: 'How suitable parts can change the options and the timing.',
+    href: '/services/',
+    icon: 'chat',
+  },
+];
+
+const steps = [
+  'Tell us about the car: year, make, model, condition, and any prior work or modifications.',
+  "Describe what you've noticed: how it runs, what changed, and what you hope to do with it.",
+  "Discuss the next step: we'll talk through the concern, parts availability, and whether the requested work fits the shop's current scope.",
+];
+
+const note = 'If the car has been stored for a long time, its needs may extend beyond the reason it was parked. Depending on its condition, a technician may recommend checking items such as brakes, tires, fluids, battery and electrical systems, cooling, or leaks before regular driving.';
+
+const checks: [string, string][] = [
+  ['brakes', 'Brakes'],
+  ['wheel', 'Tires'],
+  ['oil', 'Fluids'],
+  ['engine', 'Battery and electrical'],
+  ['temperature', 'Cooling'],
+  ['check', 'Leaks'],
+];
+
+const faqs = [
+  {
+    question: 'Do you take on full restorations?',
+    answer: 'Every project is different. Call with the vehicle details and your goals so we can discuss the scope and confirm what the shop can take on.',
+  },
+  {
+    question: 'Can you work on my specific classic car?',
+    answer: "Tell us the year, make, model, condition, and what work you're considering. We'll discuss whether it fits our current capabilities before scheduling.",
+  },
+  {
+    question: 'Do you perform carburetor adjustments?',
+    answer: 'Carburetor adjustments are among the classic-car services we can discuss. Contact us with the vehicle details and symptoms so we can understand what may be needed.',
+  },
+  {
+    question: 'Can parts availability affect the repair?',
+    answer: "Yes. The availability of suitable parts can affect repair options and timing. We'll discuss parts needs as we plan the work.",
+  },
+];
+
+const localLine = 'Nichols Auto Repair is located at 5030 Kipling Street in Wheat Ridge, Colorado. We welcome classic-car owners from Wheat Ridge, Arvada, Lakewood, Golden, Edgewater, and nearby Denver communities.';
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${pageUrl}#page`,
+        url: pageUrl,
+        name: `${title} | ${shop.name}`,
+        description,
+        about: { '@id': `${pageUrl}#service` },
+        mainEntity: { '@id': `${pageUrl}#service` },
+        primaryImageOfPage: { '@id': `${pageUrl}#hero-photo` },
+        breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+      },
+      {
+        '@type': 'Service',
+        '@id': `${pageUrl}#service`,
+        name: 'Classic car repair',
+        serviceType: 'Classic car repair',
+        url: pageUrl,
+        description,
+        provider: { '@id': shopId },
+        areaServed: ['Wheat Ridge', 'Arvada', 'Lakewood', 'Golden', 'Edgewater', 'Denver'].map(name => ({ '@type': 'City', name })),
+      },
+      {
+        '@type': 'ImageObject',
+        '@id': `${pageUrl}#hero-photo`,
+        url: new URL(heroImage, shop.url).href,
+        contentUrl: new URL(heroImage, shop.url).href,
+        caption: heroAlt,
+        width: 700,
+        height: 840,
+      },
+      {
+        '@type': 'ImageObject',
+        '@id': `${pageUrl}#bay-photo`,
+        url: new URL(bayImage, shop.url).href,
+        contentUrl: new URL(bayImage, shop.url).href,
+        caption: bayAlt,
+        width: 900,
+        height: 950,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${shop.url}/` },
+          { '@type': 'ListItem', position: 2, name: 'Classic car repair', item: pageUrl },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${pageUrl}#faq`,
+        url: pageUrl,
+        mainEntity: faqs.map(faq => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+        })),
+      },
+    ],
+  },
+];
 ---
-<Base title="Classic car mechanical repair in Wheat Ridge" description="Keep your classic car’s next chapter moving. Talk to Nichols Auto Repair in Wheat Ridge about mechanical repairs, carburetor adjustments, and restoration plans.">
- <section class="page-intro wrap"><span class="eyebrow">OLD SOULS WELCOME HERE</span><h1>More than a car.<br/><em>A story on wheels.</em></h1><p>The one you grew up with. The project you finally brought home. The car you plan to keep forever.</p></section>
- <section class="wrap split-section"><div class="classic-poster"><span>NICHOLS AUTO REPAIR</span><strong>BUILT TO<br/>BE KEPT.</strong><svg viewBox="0 0 600 200" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="m55 115 56-55h221l85 60 104 18v39H33v-48Zm64-54-20 56h291l-64-56M232 63v55M36 148h44m410 0h32"/><circle cx="135" cy="171" r="30" fill="#182d4a"/><circle cx="425" cy="171" r="30" fill="#182d4a"/><circle cx="135" cy="171" r="13"/><circle cx="425" cy="171" r="13"/></svg><span>WHEAT RIDGE, COLORADO · SINCE 1974</span></div><div><span class="eyebrow">LET’S KEEP ITS STORY GOING</span><h2>A little patience.<br/><em>A lot of care.</em></h2><p>Classic vehicles have their own character—and their own mechanical needs. From carburetor adjustments to mechanical restoration plans, let’s talk about what your vehicle needs.</p><p>Bring us your ideas and tell us about the vehicle. We’ll discuss the project, parts availability, and what our shop can take on. Call to confirm the current scope of restoration services before planning your visit.</p><a class="button" href="/contact/">Tell us about your classic <Icon/></a></div></section>
- <section class="section wrap"><div class="values-grid"><article><span>THE STARTING POINT</span><h3>Your plans. Your pace.</h3><p>A weekend driver or a long-term project? Tell us what you want from your classic so we can talk through priorities.</p></article><article><span>UNDER THE HOOD</span><h3>Mechanical care.</h3><p>Discuss engine performance, fuel systems, brakes, cooling, and the work needed to enjoy the road ahead.</p></article><article><span>BEFORE WE BEGIN</span><h3>A conversation first.</h3><p>Every project is different. We’ll need to understand the vehicle and your goals before discussing a repair plan.</p></article></div></section>
+<Base title={title} description={description} image={heroImage} imageAlt={heroAlt} schemas={schemas}>
+  <section class="classic-hero">
+    <div class="wrap classic-hero-grid">
+      <div class="classic-hero-copy">
+        <p class="eyebrow">CLASSIC CAR REPAIR · WHEAT RIDGE, CO</p>
+        <h1>Classic Car Repair in Wheat Ridge, CO</h1>
+        <h2>More than a car. A story on wheels.</h2>
+        <p>{intro}</p>
+        <div class="classic-actions">
+          <a class="button" href="/contact/">Talk with us about your classic <Icon /></a>
+          <a class="classic-call" href={shop.phoneHref}><Icon name="phone" /> Call {shop.phone}</a>
+        </div>
+      </div>
+      <div class="classic-frame">
+        <img src={heroImage} alt={heroAlt} width="700" height="840" fetchpriority="high" decoding="async" />
+      </div>
+    </div>
+  </section>
+
+  <div class="classic-mark">
+    <div class="wrap classic-mark-inner">
+      <span class="bar" aria-hidden="true"></span>
+      <p>NICHOLS AUTO REPAIR · WHEAT RIDGE SINCE 1974</p>
+      <span class="bar" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <section class="classic-services wrap">
+    <h2 class="classic-heading">Start with what your classic needs</h2>
+    <div class="classic-cards">
+      {topics.map(topic => (
+        <a class="classic-card" href={topic.href}>
+          <Icon name={topic.icon} />
+          <h3>{topic.title}</h3>
+          <p>{topic.text}</p>
+          <span class="classic-card-go" aria-hidden="true"><Icon /></span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="classic-approach wrap">
+    <div class="classic-frame">
+      <img src={bayImage} alt={bayAlt} width="900" height="950" decoding="async" />
+    </div>
+    <div>
+      <h2 class="classic-heading">How we approach a classic</h2>
+      <ol class="classic-steps">
+        {steps.map((step, index) => (
+          <li>
+            <span>{index + 1}</span>
+            <p>{step}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="classic-before wrap">
+    <div>
+      <h2 class="classic-heading">Before you call or visit</h2>
+      <div class="classic-note">
+        <p class="eyebrow">Helpful note</p>
+        <p>{note}</p>
+      </div>
+      <ul class="classic-checks">
+        {checks.map(([icon, label]) => (
+          <li><Icon name={icon} /><span>{label}</span></li>
+        ))}
+      </ul>
+    </div>
+    <div class="classic-faq">
+      {faqs.map(faq => (
+        <article>
+          <h3>{faq.question}</h3>
+          <p>{faq.answer}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="classic-contact">
+    <div class="wrap">
+      <h2 class="classic-heading">Call or ask about a time</h2>
+      <p>Asking about an appointment sends a request. It is not a confirmed appointment until the shop agrees on a time.</p>
+      <div class="classic-actions">
+        <a class="button" href={shop.phoneHref}><Icon name="phone" /> Call {shop.phone}</a>
+        <a class="button button-light" href="/appointments/">Ask about an appointment <Icon name="calendar" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="classic-local" aria-label="Shop location">
+    <div class="wrap">
+      <span class="bar" aria-hidden="true"></span>
+      <p>{localLine}</p>
+      <span class="bar" aria-hidden="true"></span>
+    </div>
+  </section>
 </Base>
+
+<style>
+  .classic-hero {
+    background: var(--ink);
+    color: #f8f5ed;
+  }
+
+  .classic-hero-grid,
+  .classic-approach,
+  .classic-before {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: 56px;
+    align-items: center;
+  }
+
+  .classic-hero-grid {
+    padding: 64px 0 72px;
+  }
+
+  .classic-hero .eyebrow,
+  .classic-contact .eyebrow {
+    color: #f4c951;
+  }
+
+  .classic-hero h1 {
+    color: #f8f5ed;
+    font-size: clamp(36px, 4.2vw, 62px);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+    max-width: 11em;
+  }
+
+  .classic-hero h2 {
+    color: #f4c951;
+    font-size: clamp(26px, 2.5vw, 36px);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    margin-bottom: 18px;
+  }
+
+  .classic-hero-copy > p,
+  .classic-contact p {
+    color: #f7f3ea;
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 40rem;
+  }
+
+  .classic-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 22px;
+    margin-top: 28px;
+  }
+
+  .classic-actions :global(.button),
+  .classic-call {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+    height: auto;
+  }
+
+  .classic-call {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 8px 2px 6px;
+    color: #f8f5ed;
+    font-size: 15px;
+    font-weight: 800;
+    border-bottom: 3px solid #f4c951;
+  }
+
+  .classic-call:hover {
+    color: #f4c951;
+  }
+
+  .classic-call :global(svg),
+  .classic-actions :global(.button svg) {
+    width: 18px;
+    height: 18px;
+  }
+
+  .classic-frame {
+    min-width: 0;
+    padding: 8px;
+    background: #f4c951;
+  }
+
+  .classic-frame img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 18%;
+  }
+
+  .classic-approach .classic-frame img {
+    aspect-ratio: 1 / 1;
+    object-position: center;
+  }
+
+  .classic-mark {
+    background: var(--cream);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .classic-mark-inner {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-height: 64px;
+    padding-block: 16px;
+  }
+
+  .bar {
+    flex: 1 1 24px;
+    height: 3px;
+    min-width: 16px;
+    background: #f4c951;
+  }
+
+  .classic-mark p {
+    flex: 0 1 auto;
+    min-width: 0;
+    margin: 0;
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    line-height: 1.45;
+    text-align: center;
+  }
+
+  .classic-services,
+  .classic-approach,
+  .classic-before {
+    padding-block: 80px;
+  }
+
+  .classic-heading {
+    margin-bottom: 28px;
+  }
+
+  .classic-heading::after {
+    content: '';
+    display: block;
+    width: 72px;
+    height: 3px;
+    margin-top: 16px;
+    background: #f4c951;
+  }
+
+  .classic-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .classic-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    min-height: 100%;
+    padding: 26px 22px 18px;
+    background: #fffdf8;
+    border: 1px solid var(--line);
+    border-top: 3px solid #f4c951;
+    color: var(--ink);
+  }
+
+  .classic-card:hover {
+    background: #f3ecda;
+  }
+
+  .classic-card :global(svg) {
+    width: 28px;
+    height: 28px;
+    color: #9a7420;
+  }
+
+  .classic-card h3 {
+    font-size: 20px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  .classic-card p,
+  .classic-steps p,
+  .classic-note p,
+  .classic-faq p {
+    margin: 0;
+    color: #3c4a5c;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .classic-card-go {
+    display: flex;
+    align-self: flex-end;
+    margin-top: auto;
+    padding-top: 8px;
+  }
+
+  .classic-card-go :global(svg) {
+    width: 18px;
+    height: 18px;
+    color: var(--ink);
+  }
+
+  .classic-approach {
+    align-items: center;
+  }
+
+  .classic-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .classic-steps li {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+    padding: 16px 0;
+    border-top: 3px solid #f4c951;
+  }
+
+  .classic-steps li:last-child {
+    border-bottom: 3px solid #f4c951;
+  }
+
+  .classic-steps span {
+    color: #9a7420;
+    font-family: LocalSerif, Georgia, serif;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .classic-before {
+    align-items: start;
+  }
+
+  .classic-note {
+    padding: 22px 22px 20px;
+    background: var(--paper);
+    border-left: 3px solid #f4c951;
+  }
+
+  .classic-note .eyebrow {
+    margin-bottom: 10px;
+    color: var(--ink);
+  }
+
+  .classic-checks {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+  }
+
+  .classic-checks li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-top: 3px solid #f4c951;
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .classic-checks li:last-child {
+    border-bottom: 3px solid #f4c951;
+  }
+
+  .classic-checks :global(svg) {
+    width: 22px;
+    height: 22px;
+    color: #9a7420;
+  }
+
+  .classic-faq article {
+    padding: 18px 0 16px;
+    border-top: 3px solid #f4c951;
+  }
+
+  .classic-faq article:last-child {
+    border-bottom: 3px solid #f4c951;
+  }
+
+  .classic-faq h3 {
+    margin-bottom: 8px;
+    font-family: LocalSerif, Georgia, serif;
+    font-size: clamp(22px, 2vw, 28px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+
+  .classic-contact {
+    background: var(--ink);
+    padding: 72px 0;
+  }
+
+  .classic-contact h2 {
+    color: #f8f5ed;
+    max-width: 12em;
+  }
+
+  .classic-local {
+    padding: 56px 0 72px;
+  }
+
+  .classic-local .bar {
+    display: block;
+    width: 100%;
+    flex: none;
+  }
+
+  .classic-local p {
+    margin: 22px auto;
+    max-width: 46rem;
+    color: var(--ink);
+    font-family: LocalSerif, Georgia, serif;
+    font-style: italic;
+    font-size: clamp(22px, 2.5vw, 32px);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1.35;
+    text-align: center;
+  }
+
+  @media (max-width: 1024px) {
+    .classic-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 900px) {
+    .classic-hero-grid,
+    .classic-approach,
+    .classic-before {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .classic-hero-grid {
+      padding: 40px 0 48px;
+    }
+
+    .classic-hero h1 {
+      max-width: none;
+    }
+
+    .classic-frame img,
+    .classic-approach .classic-frame img {
+      aspect-ratio: 16 / 10;
+      max-height: 460px;
+    }
+
+    .classic-services,
+    .classic-approach,
+    .classic-before,
+    .classic-contact {
+      padding-block: 56px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .classic-cards {
+      grid-template-columns: 1fr;
+    }
+
+    .classic-hero h1 {
+      font-size: 36px;
+    }
+
+    .classic-hero h2,
+    .classic-heading {
+      font-size: 32px;
+    }
+
+    .classic-mark-inner {
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .classic-mark .bar {
+      width: 100%;
+      flex: none;
+    }
+
+    .classic-mark p {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+    }
+
+    .classic-actions :global(.button),
+    .classic-call {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .classic-faq h3 {
+      font-size: 22px;
+    }
+
+    .classic-local p {
+      font-size: 22px;
+    }
+  }
+</style>
