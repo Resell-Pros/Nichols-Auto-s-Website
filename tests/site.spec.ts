@@ -93,6 +93,37 @@ test('preview indexing controls and sitemap are valid',async({request})=>{
  expect((await request.get('/this-page-does-not-exist/')).status()).toBe(404);
 });
 
+test('classic car page uses the confirmed copy', async ({ page }) => {
+  await page.goto('/classic-cars/');
+  await expect(page).toHaveTitle('Classic Car Repair in Wheat Ridge, CO | Nichols Auto Repair');
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', 'Looking for classic car repair in Wheat Ridge, CO? Discuss carburetor adjustments, drivability concerns, maintenance, and repair planning with Nichols Auto Repair. Call 303-421-1414.');
+  await expect(page.locator('#main h1')).toHaveText('Classic Car Repair in Wheat Ridge, CO');
+  const mainText = await page.locator('#main').innerText();
+  expect(mainText.match(/5030 Kipling/g)).toHaveLength(1);
+  expect(mainText.match(/303-421-1414/g)).toHaveLength(2);
+  expect(mainText).not.toMatch(/warranty|family-owned|aggregate/i);
+  expect(mainText).not.toMatch(/\bhours\b|8:30|5:30/i);
+  const calls = page.locator('#main').getByRole('link', { name: 'Call 303-421-1414' });
+  await expect(calls).toHaveCount(2);
+  await expect(calls.nth(0)).toHaveAttribute('href', 'tel:+13034211414');
+  await expect(calls.nth(1)).toHaveAttribute('href', 'tel:+13034211414');
+  await expect(page.locator('#main').getByRole('link', { name: 'Ask about an appointment' })).toHaveAttribute('href', '/appointments/');
+  const nodes = (await page.locator('script[type="application/ld+json"]').allTextContents()).flatMap(text => {
+    const data = JSON.parse(text);
+    return data['@graph'] ?? [data];
+  });
+  const faq = nodes.find(node => node['@type'] === 'FAQPage');
+  const questions = await page.locator('.classic-faq h3').allTextContents();
+  const answers = await page.locator('.classic-faq p').allTextContents();
+  expect(faq.mainEntity.map((item: { name: string }) => item.name)).toEqual(questions);
+  expect(faq.mainEntity.map((item: { acceptedAnswer: { text: string } }) => item.acceptedAnswer.text)).toEqual(answers);
+  expect(nodes.find(node => node['@type'] === 'Service').provider['@id']).toBe('https://nicholsautorepair.net/#shop');
+  expect(nodes.find(node => node['@type'] === 'BreadcrumbList').itemListElement.map((item: { name: string }) => item.name)).toEqual(['Home', 'Classic car repair']);
+  const guide = await (await page.request.get('/llms.txt')).text();
+  expect(guide).toContain('https://nicholsautorepair.net/classic-cars/');
+  expect(guide).toContain('carburetor adjustments and repair planning');
+});
+
 test('desktop and small-screen layouts fit without horizontal scrolling',async({page})=>{
  for(const width of [1440,901,851,768,390,320]){
   await page.setViewportSize({width,height:900});

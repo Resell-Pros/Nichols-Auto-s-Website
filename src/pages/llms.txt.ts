@@ -68,7 +68,7 @@ export const GET: APIRoute = async () => {
   for (const service of services) {
     lines.push(`- [${service.title}](${abs(`/services/${service.slug}/`)}): ${service.short}`);
   }
-  lines.push(`- [Classic cars](${abs('/classic-cars/')})`);
+  lines.push(`- [Classic car repair](${abs('/classic-cars/')}): Thoughtful mechanical service for classic vehicles in Wheat Ridge, including carburetor adjustments and repair planning. The shop discusses the car, the symptoms, parts availability, and whether the work fits its current scope.`);
   lines.push(`- [Repair stories](${abs('/repair-stories/')})`);
   for (const guide of guides) {
     lines.push(`- [${guide.title}](${abs(`/guides/${guide.slug}/`)}): ${guide.description}`);
