@@ -128,7 +128,7 @@ const schemas = [
     <img src={image} alt={imageAlt} width="1200" height="900" fetchpriority="high" decoding="async" />
     <div>
       <p class="eyebrow">Nichols Auto Repair · Wheat Ridge, Colorado · Est. 1974</p>
-      <h1>A neighborhood shop. <span class="about-heart">A whole lot of heart.<svg viewBox="0 0 220 14" aria-hidden="true" focusable="false"><path d="M3 9C28 4 48 12 78 7s52 6 78-1 40 6 58 1" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span></h1>
+      <h1>A neighborhood shop. <span class="about-heart">A whole lot of heart.</span></h1>
       <p class="about-lead">Good auto repair starts with listening.</p>
       <p>Nichols Auto Repair has served Wheat Ridge since 1974. Today, James and Melissa Block carry on a neighborhood-shop approach: listen first, explain what we find, and help you choose the next step for your vehicle.</p>
       <p class="about-by">James Block · Co-owner</p>
@@ -267,12 +267,14 @@ const schemas = [
     font-weight: 500;
   }
 
-  .about-heart svg {
+  .about-heart::after {
+    content: '';
     display: block;
-    width: min(280px, 78%);
-    height: 14px;
-    margin-top: 2px;
-    color: #c6a15a;
+    width: 88px;
+    height: 4px;
+    margin-top: 12px;
+    border-radius: 4px;
+    background: #c6a15a;
   }
 
   .about-lead {
