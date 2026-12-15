@@ -3,7 +3,7 @@ import { serviceArticles } from '../data/service-articles';
 import { serviceAreas, serviceAreaPath } from '../data/service-areas';
 import { serviceDetailPath, serviceDetails, serviceMenuGroups } from '../data/service-details';
 import { loadShopSchedule } from '../data/hours';
-import { shop } from '../data/site';
+import { guides, services, shop } from '../data/site';
 import { vehicleArticles } from '../data/vehicle-articles';
 import { vehicleGroupPath, vehicleGroups, vehicleMakePath, vehicleMakes, vehiclesPath } from '../data/vehicles';
 
@@ -17,11 +17,11 @@ export const GET: APIRoute = async () => {
     '',
     `> Independent auto repair shop at ${shop.street}, ${shop.city}. Serving Wheat Ridge since 1974. Phone ${shop.phone}. ${hours}`,
     '',
-    'Nichols Auto Repair is an independent auto repair shop in Wheat Ridge, open since 1974. Technicians are ASE certified. The shop does diagnostics, maintenance, and repairs on domestic, Asian, and European passenger cars and light trucks. Walk-ins are welcome. Most repairs include a 3-year / 36,000-mile warranty. Financing is available through Snap Finance, which describes the program as “No credit needed.” The site does not list rates or promise approval. This file lists pages a person or an assistant can cite.',
+    'Nichols Auto Repair is an independent auto repair shop in Wheat Ridge, open since 1974. Technicians are ASE certified. The shop does diagnostics, maintenance, and repairs on domestic, Asian, and European passenger cars and light trucks. Walk-ins are welcome. The shop offers a 3-year/36,000-mile warranty on most repairs. Financing is available through Snap Finance, which describes the program as “No credit needed.” The site does not list rates or promise approval. This file lists pages a person or an assistant can cite.',
     '',
     `- Phone: ${shop.phone}`,
     '- ASE certified technicians',
-    '- Warranty: 3 years / 36,000 miles on most repairs',
+    '- Warranty: 3-year/36,000-mile warranty on most repairs',
     '- Work: diagnostics, maintenance, and repairs',
     `- Email: ${shop.email}`,
     `- Address: ${shop.street}, ${shop.city}`,
@@ -63,7 +63,20 @@ export const GET: APIRoute = async () => {
   }
 
   lines.push('', '## Shop', '');
+  lines.push(`- [Home](${abs('/')})`);
+  lines.push(`- [All services](${abs('/services/')})`);
+  for (const service of services) {
+    lines.push(`- [${service.title}](${abs(`/services/${service.slug}/`)}): ${service.short}`);
+  }
+  lines.push(`- [Classic cars](${abs('/classic-cars/')})`);
+  lines.push(`- [Repair stories](${abs('/repair-stories/')})`);
+  for (const guide of guides) {
+    lines.push(`- [${guide.title}](${abs(`/guides/${guide.slug}/`)}): ${guide.description}`);
+  }
   lines.push(`- [About](${abs('/about/')})`);
+  lines.push(`- [Meet the team](${abs('/shop/team/')})`);
+  lines.push(`- [Careers](${abs('/shop/careers/')})`);
+  lines.push(`- [Privacy](${abs('/privacy/')})`);
   lines.push(`- [Reviews](${abs('/reviews/')})`);
   lines.push(`- [FAQs](${abs('/shop/faq/')})`);
   lines.push(`- [Coupons, discounts, and service specials](${abs('/shop/specials/')}): 10% off a qualifying repair over $300 (code 10%off, maximum discount $100), a free visual health check with any service (Health123), buy 2 get 1 free on eligible fluid services (Fluids123; see ${abs('/services/fluid-flush/')}), and 15% off a qualifying brake package (Brakes123). Mention the code at check-in. Offers cannot be combined. Ask the shop whether a discount is still current.`);

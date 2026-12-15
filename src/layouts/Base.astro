@@ -67,6 +67,8 @@ const schema={
  <meta property="og:locale" content="en_US"/>
  <meta property="og:image" content={new URL(shareImage, origin)}/>
  {shareAlt && <meta property="og:image:alt" content={shareAlt}/>}
+ <meta name="twitter:card" content="summary_large_image"/>
+ <meta name="twitter:image" content={new URL(shareImage, origin)}/>
  <script type="application/ld+json" set:html={JSON.stringify(schema)}/>
  {schemas?.map(item => <script type="application/ld+json" set:html={JSON.stringify(item)}/>)}
 </head>
