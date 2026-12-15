@@ -1,4 +1,7 @@
+import { loadShopSchedule } from './hours';
 import { shop } from './site';
+
+const hours = (await loadShopSchedule()).prose;
 
 export const shopPages = [
   {
@@ -8,7 +11,7 @@ export const shopPages = [
     sections: [
       {
         title: 'Where is the shop and when are you open?',
-        body: `We’re at ${shop.street}, ${shop.city}. Our weekday hours are 8:30 a.m. to 5:30 p.m. Call for Saturday availability.`,
+        body: `We’re at ${shop.street}, ${shop.city}. ${hours}`,
       },
       {
         title: 'Can I book online or call?',

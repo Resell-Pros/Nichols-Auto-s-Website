@@ -418,8 +418,9 @@ test('brake repair page is written for local search and answer engines', async (
   await expect.poll(() => hero.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
 
   const main = await page.locator('#main').innerText();
-  expect(main).toContain('Monday through Friday, 8:30 a.m. to 5:30 p.m.');
-  expect(main).toContain('Call for Saturday availability.');
+  expect(main).toContain('Monday–Friday, 8:30 AM–5:30 PM');
+  expect(main).toContain('Saturday, 9:00 AM–3:00 PM');
+  expect(main).not.toContain('Call for Saturday');
   expect(main).toContain('Walk-ins are welcome');
   expect(main).not.toMatch(/12,000|461 happy|Smooth Stops|cutting-edge|Reliable technicians/i);
 
@@ -441,7 +442,10 @@ test('brake repair page is written for local search and answer engines', async (
   expect(business.telephone).toBe('303-421-1414');
   expect(business.address.streetAddress).toBe('5030 Kipling Street');
   expect(business.address.postalCode).toBe('80033');
-  expect(business.openingHoursSpecification[0]).toMatchObject({ opens: '08:30', closes: '17:30' });
+  expect(business.openingHoursSpecification).toEqual(expect.arrayContaining([
+    expect.objectContaining({ opens: '08:30', closes: '17:30' }),
+    expect.objectContaining({ dayOfWeek: 'Saturday', opens: '09:00', closes: '15:00' }),
+  ]));
   expect(business.geo).toBeUndefined();
   const faq = typed.find(node => node['@type'] === 'FAQPage');
   expect(faq.mainEntity.length).toBeGreaterThanOrEqual(8);

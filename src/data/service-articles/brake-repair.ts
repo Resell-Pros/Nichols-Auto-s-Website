@@ -1,11 +1,12 @@
-import { shop, publishedHours } from '../site';
+import { loadShopSchedule } from '../hours';
+import { shop } from '../site';
 import type { ServiceArticle } from './types';
 
-const hours = `${publishedHours.weekdayLabel} ${publishedHours.saturdayLabel}`;
+const hours = (await loadShopSchedule()).prose;
 
 /**
  * Original Brake Repair copy for /services/brake-repair/.
- * Facts match this website (phone, weekday hours, Saturday confirmed by phone).
+ * Hours in the FAQ come from the Resell Pros appointment feed. The phone number is the site number.
  * Do not paste sentences from the retired vendor page.
  */
 const brakeRepair: ServiceArticle = {

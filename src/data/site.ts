@@ -5,14 +5,6 @@ export const shop = {
   url: 'https://nicholsautorepair.net',
 };
 
-/** Hours stated on this website. Saturday is confirmed by phone until one schedule is settled. */
-export const publishedHours = {
-  weekdayLabel: 'Monday through Friday, 8:30 a.m. to 5:30 p.m.',
-  saturdayLabel: 'Call for Saturday availability.',
-  dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-  opens: '08:30',
-  closes: '17:30',
-};
 export const services = [
   {slug:'brakes', number:'01', title:'Brakes & stopping power', short:'Brake inspections, pads, rotors, and the confidence to stop.', icon:'brakes', intro:'A reassuring drive starts with brakes you can count on.', body:'Squealing, shaking, a soft pedal, or a change in stopping distance all deserve attention. We can inspect your braking system, explain what we find, and help you understand the next step.', items:['Brake system inspections','Disc and drum brakes','Pads and rotors','Brake fluid service'], signs:'Grinding, a brake warning light, or a pedal that suddenly feels different are reasons to stop driving and arrange help.'},
   {slug:'diagnostics', number:'02', title:'Diagnostics & engine repair', short:'Find the cause of the problem. Make a plan that makes sense.', icon:'engine', intro:'That warning light is a starting point, not a diagnosis.', body:'We look beyond a trouble code to understand what your vehicle is telling us. Tell us when the problem happens, what you hear, and how the car feels. Those details help us investigate the cause.', items:['Check engine light diagnosis','Drivability concerns','Engine performance','Electrical troubleshooting'], signs:'A flashing check engine light, overheating, or an oil pressure warning needs immediate attention. Stop safely and call for advice.'},

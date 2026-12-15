@@ -1,72 +1,69 @@
 ---
-import { shop } from '../data/site';
+import { formatDayLabel, formatDayValue, hoursUrl, loadShopSchedule } from '../data/hours';
 
-const endpoint = import.meta.env.PUBLIC_BOOKING_API || 'https://resellpros.com/api/appointments/online';
+const schedule = await loadShopSchedule();
+const week = schedule.days.slice(0, 7);
+const specials = schedule.days.slice(7).filter(day => day.special);
+const endpoint = hoursUrl().href;
 ---
 <div class="shop-hours" data-shop-hours={endpoint}>
-  <p data-hours-status role="status">Checking shop hours…</p>
-  <div data-hours-content hidden>
+  <div data-hours-content>
     <h3>Next 7 days</h3>
-    <dl data-week-hours></dl>
-    <div data-special-hours hidden>
+    <dl data-week-hours>
+      {week.map(day => (
+        <div>
+          <dt>{formatDayLabel(day)}</dt>
+          <dd>{formatDayValue(day)}</dd>
+        </div>
+      ))}
+    </dl>
+    <div data-special-hours hidden={specials.length === 0}>
       <h3>Upcoming holiday and special hours</h3>
-      <dl data-exception-hours></dl>
+      <dl data-exception-hours>
+        {specials.map(day => (
+          <div>
+            <dt>{formatDayLabel(day)}</dt>
+            <dd>{formatDayValue(day)}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
+    {week.length === 0 && <p>{schedule.prose}</p>}
   </div>
-  <p data-hours-fallback hidden>Call <a href={shop.phoneHref}>{shop.phone}</a> to confirm shop hours.</p>
-  <noscript><p>Call <a href={shop.phoneHref}>{shop.phone}</a> to confirm shop hours.</p></noscript>
 </div>
 
 <script>
-  type ShopDay = {
-    local_date: string;
-    opens: string | null;
-    closes: string | null;
-    special: boolean;
-    closed: boolean | null;
-  };
+  import { formatDayLabel, formatDayValue, isShopDayList, type ShopDay } from '../data/hours';
 
-  const formatDate = new Intl.DateTimeFormat('en-US', {
-    weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC',
-  });
-  const formatClock = new Intl.DateTimeFormat('en-US', {
-    hour: 'numeric', minute: '2-digit', timeZone: 'UTC',
-  });
-  const formatTime = (value: string) => formatClock.format(new Date('2000-01-01T' + value + 'Z'));
-
-  function addDay(list: HTMLElement, day: ShopDay) {
-    const label = document.createElement('dt');
-    label.textContent = formatDate.format(new Date(day.local_date + 'T00:00:00Z'));
-    const value = document.createElement('dd');
-    if (day.closed) value.textContent = 'Closed';
-    else if (day.opens && day.closes) value.textContent = formatTime(day.opens) + '–' + formatTime(day.closes);
-    else value.textContent = 'Call to confirm';
-    if (day.special) label.textContent += ' · Special hours';
-    const row = document.createElement('div');
-    row.append(label, value);
-    list.append(row);
+  function fill(list: HTMLElement, days: ShopDay[]) {
+    list.replaceChildren();
+    for (const day of days) {
+      const label = document.createElement('dt');
+      label.textContent = formatDayLabel(day);
+      const value = document.createElement('dd');
+      value.textContent = formatDayValue(day);
+      const row = document.createElement('div');
+      row.append(label, value);
+      list.append(row);
+    }
   }
 
   async function loadHours(section: HTMLElement) {
-    const status = section.querySelector<HTMLElement>('[data-hours-status]')!;
+    const week = section.querySelector<HTMLElement>('[data-week-hours]');
+    const exceptions = section.querySelector<HTMLElement>('[data-exception-hours]');
+    const specials = section.querySelector<HTMLElement>('[data-special-hours]');
+    if (!week || !exceptions || !specials) return;
     try {
-      const url = new URL(section.dataset.shopHours!, window.location.href);
-      url.searchParams.set('view', 'hours');
-      const response = await fetch(url, { credentials: 'omit', signal: AbortSignal.timeout(8000) });
+      const response = await fetch(section.dataset.shopHours!, { credentials: 'omit', signal: AbortSignal.timeout(8000) });
       if (!response.ok) throw new Error('Hours unavailable');
-      const { hours }: { hours: ShopDay[] } = await response.json();
-      if (!Array.isArray(hours) || !hours.some(day => day.closed !== null)) throw new Error('Hours unavailable');
-      for (const day of hours.slice(0, 7)) addDay(section.querySelector('[data-week-hours]')!, day);
-      const upcoming = hours.slice(7).filter(day => day.special);
-      if (upcoming.length) {
-        for (const day of upcoming) addDay(section.querySelector('[data-exception-hours]')!, day);
-        section.querySelector<HTMLElement>('[data-special-hours]')!.hidden = false;
-      }
-      section.querySelector<HTMLElement>('[data-hours-content]')!.hidden = false;
+      const body = await response.json() as { hours?: unknown };
+      if (!isShopDayList(body.hours)) throw new Error('Hours unavailable');
+      fill(week, body.hours.slice(0, 7));
+      const upcoming = body.hours.slice(7).filter(day => day.special);
+      fill(exceptions, upcoming);
+      specials.hidden = upcoming.length === 0;
     } catch {
-      section.querySelector<HTMLElement>('[data-hours-fallback]')!.hidden = false;
-    } finally {
-      status.hidden = true;
+      // Keep the hours rendered at build time from the same feed.
     }
   }
 

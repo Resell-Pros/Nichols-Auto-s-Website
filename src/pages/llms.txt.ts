@@ -2,24 +2,26 @@ import type { APIRoute } from 'astro';
 import { serviceArticles } from '../data/service-articles';
 import { serviceAreas, serviceAreaPath } from '../data/service-areas';
 import { serviceDetailPath, serviceDetails, serviceMenuGroups } from '../data/service-details';
-import { publishedHours, shop } from '../data/site';
+import { loadShopSchedule } from '../data/hours';
+import { shop } from '../data/site';
 import { vehicleGroupPath, vehicleGroups, vehiclesPath } from '../data/vehicles';
 
 const abs = (path: string) => new URL(path, shop.url).href;
 
-export const GET: APIRoute = () => {
+export const GET: APIRoute = async () => {
+  const hours = (await loadShopSchedule()).prose;
   const detailed = new Set(serviceArticles.map(article => article.slug));
   const lines = [
     `# ${shop.name}`,
     '',
-    `> Independent auto repair shop at ${shop.street}, ${shop.city}. Serving Wheat Ridge since 1974. Phone ${shop.phone}. ${publishedHours.weekdayLabel} ${publishedHours.saturdayLabel}`,
+    `> Independent auto repair shop at ${shop.street}, ${shop.city}. Serving Wheat Ridge since 1974. Phone ${shop.phone}. ${hours}`,
     '',
     'Nichols Auto Repair inspects and repairs passenger cars and light trucks. Walk-ins are welcome. Appointments can be requested online. Financing questions are answered by phone. This file lists pages a person or an assistant can cite. Service pages without a longer article are short summaries.',
     '',
     `- Phone: ${shop.phone}`,
     `- Email: ${shop.email}`,
     `- Address: ${shop.street}, ${shop.city}`,
-    `- Hours: ${publishedHours.weekdayLabel} ${publishedHours.saturdayLabel}`,
+    `- Hours: ${hours}`,
     `- Map: ${shop.maps}`,
     `- Appointments: ${abs('/appointments/')}`,
     `- Contact: ${abs('/contact/')}`,
