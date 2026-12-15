@@ -2,17 +2,68 @@
 import Base from '../../layouts/Base.astro';
 import EditorialHero from '../../components/EditorialHero.astro';
 import Icon from '../../components/Icon.astro';
+import ShopHours from '../../components/ShopHours.astro';
 import { shop } from '../../data/site';
-import { shopPages } from '../../data/shop-pages';
+import { shopPagePath, shopPages } from '../../data/shop-pages';
 
 export function getStaticPaths() {
   return shopPages.map(page => ({ params: { slug: page.slug }, props: { page } }));
 }
 
 const { page } = Astro.props;
+const image = `/images/shop/${page.slug}.webp`;
+const pageUrl = new URL(shopPagePath(page.slug), shop.url).href;
+const shopId = `${shop.url}/#shop`;
+const description = page.meta ?? page.intro;
+const schemas = page.slug === 'team' ? [{
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'AboutPage',
+      '@id': `${pageUrl}#page`,
+      url: pageUrl,
+      name: page.seoTitle ?? page.title,
+      description,
+      mainEntity: { '@id': shopId },
+      primaryImageOfPage: {
+        '@type': 'ImageObject',
+        url: new URL(image, shop.url).href,
+        caption: page.imageAlt,
+      },
+    },
+    {
+      '@type': 'AutoRepair',
+      '@id': shopId,
+      name: shop.name,
+      image: new URL(image, shop.url).href,
+      founder: {
+        '@type': 'Person',
+        '@id': `${shop.url}/#harvey-nichols`,
+        name: 'Harvey Nichols',
+        jobTitle: 'Founder',
+      },
+      employee: [
+        {
+          '@type': 'Person',
+          '@id': `${shop.url}/#james-block`,
+          name: 'James Block',
+          jobTitle: 'Owner',
+          worksFor: { '@id': shopId },
+        },
+        {
+          '@type': 'Person',
+          '@id': `${shop.url}/#melissa-block`,
+          name: 'Melissa Block',
+          jobTitle: 'Owner',
+          worksFor: { '@id': shopId },
+        },
+      ],
+    },
+  ],
+}] : undefined;
 ---
-<Base title={page.title} description={page.intro}>
-  <EditorialHero title={page.title} intro={page.intro} image={`/images/shop/${page.slug}.webp`} />
+<Base title={page.seoTitle ?? page.title} description={description} image={page.slug === 'team' ? image : undefined} imageAlt={page.imageAlt} schemas={schemas}>
+  <EditorialHero title={page.title} intro={page.intro} image={image} imageAlt={page.imageAlt ?? ''} imagePosition={page.imagePosition} caption={page.caption} />
   <section class="wrap detail-grid section-bottom">
     <div class="prose">
       {page.sections.map(section => (
@@ -20,17 +71,32 @@ const { page } = Astro.props;
           <h2>{section.title}</h2>
           <p>{section.body}</p>
           {section.link && <a class="text-link" href={section.link.href}>{section.link.label} <Icon /></a>}
+          {'links' in section && section.links?.map(item => (
+            <a class="text-link" href={item.href} target={item.external ? '_blank' : undefined} rel={item.external ? 'noopener noreferrer' : undefined}>{item.label} <Icon /></a>
+          ))}
         </section>
       ))}
     </div>
-    <aside class="service-aside">
-      <Icon name="phone" />
-      <h3>Contact the shop</h3>
-      <p>{shop.street}<br />{shop.city}</p>
-      <a class="text-link" href={shop.phoneHref}>{shop.phone} <Icon name="phone" /></a>
-      <br />
-      <a class="text-link" href="/contact/">Send a message <Icon /></a>
-    </aside>
+    {page.visitCard ? (
+      <aside class="service-aside visit-aside">
+        <Icon name="pin" />
+        <h2>Visit the shop</h2>
+        <p><a href={shop.maps} target="_blank" rel="noopener noreferrer">{shop.street}<br />{shop.city}</a></p>
+        <ShopHours />
+        <p><a class="text-link" href={shop.phoneHref}>{shop.phone} <Icon name="phone" /></a></p>
+        <p>Walk-ins are welcome.</p>
+        <a class="text-link" href="/appointments/">Book an appointment <Icon /></a>
+      </aside>
+    ) : (
+      <aside class="service-aside">
+        <Icon name="phone" />
+        <h3>Contact the shop</h3>
+        <p>{shop.street}<br />{shop.city}</p>
+        <a class="text-link" href={shop.phoneHref}>{shop.phone} <Icon name="phone" /></a>
+        <br />
+        <a class="text-link" href="/contact/">Send a message <Icon /></a>
+      </aside>
+    )}
   </section>
 </Base>
 
