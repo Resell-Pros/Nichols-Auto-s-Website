@@ -35,17 +35,24 @@ export const shopPages = [
   },
   {
     slug: 'team',
-    title: 'Meet the people behind Nichols',
-    intro: 'Nichols Auto Repair has served Wheat Ridge, Arvada and the Denver area since Harvey Nichols opened the shop in 1974.',
+    title: 'Meet the team',
+    seoTitle: 'Meet the team in Wheat Ridge, CO',
+    meta: 'James and Melissa Block own Nichols Auto Repair in Wheat Ridge. Harvey Nichols opened the shop in 1974. ASE-certified technicians. Most repairs include a 3-year, 36,000-mile warranty.',
+    imageAlt: 'James and Melissa Block, owners of Nichols Auto Repair, in the Wheat Ridge shop',
+    imagePosition: 'center 18%',
+    caption: 'James and Melissa Block',
+    visitCard: true,
+    intro: 'James and Melissa Block own Nichols Auto Repair in Wheat Ridge. Harvey Nichols opened the shop in 1974.',
     sections: [
       {
         title: 'James and Melissa Block',
-        body: 'Today, James and Melissa Block own the business and carry on the neighborhood-shop approach that Harvey started. Family time away from the shop often means tae kwon do, movie nights, mini golf or a trip to the bowling alley.',
+        body: 'Today, James and Melissa Block own the business and carry on the neighborhood-shop approach that Harvey started. Time away from the shop often means tae kwon do, movie nights, mini golf, or a trip to the bowling alley.',
       },
       {
         title: 'What to expect at the shop',
-        body: 'Tell us what brought you in and what you need from your vehicle. Our team will explain the work and talk through your options. If you plan to wait, there’s seating, coffee and Wi-Fi. Contact the shop ahead of time if you need to ask about pickup or drop-off arrangements.',
+        body: 'Tell us what brought you in and what you need from the vehicle. We explain the work and talk through your options before anything is replaced. Our technicians are ASE certified, and the visit can be diagnostics, maintenance, or a repair. Most repairs include a 3-year / 36,000-mile warranty. Financing is available through Snap Finance. Snap describes the program as “No credit needed.” We do not list rates or promise approval. If you plan to wait, there is seating, coffee, and Wi-Fi. Walk-ins are welcome, and you can also book a time. Ask ahead if you need pickup or drop-off.',
         link: { href: '/about/', label: 'Read about the shop' },
+        links: [{ href: shop.financingHref, label: 'Apply for financing', external: true }],
       },
     ],
   },
