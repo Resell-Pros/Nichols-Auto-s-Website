@@ -1,13 +1,23 @@
 import { serviceDetails } from '../service-details';
 import brakeRepair from './brake-repair';
+import { chassisArticles } from './chassis';
+import { coolingArticles } from './cooling';
+import { maintenanceArticles } from './maintenance';
+import { powertrainArticles } from './powertrain';
 import type { ServiceArticle } from './types';
 
 export type { Inline, ServiceArticle, ServiceSection } from './types';
 export { plain } from './types';
 export { servicePageSchemas } from './schema';
 
-/** Full articles. Every other service detail keeps the short layout until a file is added here. */
-export const serviceArticles: ServiceArticle[] = [brakeRepair];
+/** Full articles. A service detail without an entry here keeps the short layout. */
+export const serviceArticles: ServiceArticle[] = [
+  brakeRepair,
+  ...maintenanceArticles,
+  ...chassisArticles,
+  ...coolingArticles,
+  ...powertrainArticles,
+];
 
 const bySlug = new Map(serviceArticles.map(article => [article.slug, article]));
 
