@@ -164,7 +164,9 @@ test('vehicle menu matches the live menu and every make has its own page and ima
    const response = await request.get(href!);
    expect(response.ok(), href!).toBe(true);
    const html = await response.text();
-   expect(html).toMatch(new RegExp(`<title>${make} repair in Wheat Ridge, CO`));
+   expect(html).toContain(`<title>`);
+   expect(html).toContain(make);
+   expect(html).not.toContain(`${make} repair in Wheat Ridge, CO`);
    expect(sitemap).toContain(`${href}</loc>`);
    const imageSrc = html.match(/src="(\/images\/vehicles\/[^"]+\.webp)"/)?.[1];
    expect(imageSrc, href!).toBeTruthy();
@@ -193,7 +195,7 @@ test('vehicle submenu works on a small screen', async ({page}) => {
  await expect(reviewBadge.locator('a')).toHaveCount(0);
  await page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Range Rover',exact:true}).click();
  await expect(page).toHaveURL(/\/vehicles\/european\/range-rover\//);
-  await expect(page.getByRole('heading',{level:1})).toHaveText('Range Rover repair in Wheat Ridge');
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Range Rover Sport and Velar mechanical repair');
  await expect.poll(() => page.locator('.vehicle-hero img').evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
  await page.getByRole('link',{name:'European',exact:true}).click();

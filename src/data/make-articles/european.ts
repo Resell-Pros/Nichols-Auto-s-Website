@@ -3,8 +3,10 @@ import type { VehicleArticle } from '../vehicle-articles/types';
 export const europeanArticles: VehicleArticle[] = [
   {
     slug: 'audi',
+    seoTitle: `Audi alignment, brakes, and transmission repair`,
+    headline: `Audi A4 and Q5 mechanical repair in Wheat Ridge`,
     summary: `Audi is known for prestige, a stylish shape, and a luxurious drive, and the cars run from an A4 or A6 sedan to a Q5 or Q8. We have been taking cars in at our Wheat Ridge shop since 1974, and Audi is one of the makes we focus on. We do wheel alignment, steering, suspension, transmission repair, and brake repair.`,
-    meta: `We service the Audi A4 and Q5 in Wheat Ridge, including alignment, brakes, and transmission work.`,
+    meta: `Mechanical Audi repair in Wheat Ridge for the A4 and Q5: wheel alignment, steering, suspension, transmission, and brakes.`,
     sections: [
       {
         heading: `A 1900s name that stayed in popular culture`,
@@ -106,13 +108,15 @@ export const europeanArticles: VehicleArticle[] = [
   },
   {
     slug: 'bentley',
-    summary: `Flying Spur, Bentayga, and Continental owners are driving the high-performance luxury cars Bentley has been known for across decades. We have repaired Bentleys in Wheat Ridge since 1974, as an alternative to the dealer, and the upkeep is fluid changes plus the manufacturer's service list. We replace a belt on Continental models, diagnose a check-engine light on a Mulsanne, and repair brakes on a Bentayga. We service the Continental GT Speed in that same group.`,
-    meta: `Bentley service in Wheat Ridge for the Flying Spur, Bentayga, and Continental covers fluids, belts, and brakes.`,
+    seoTitle: `Bentley mechanical repair and maintenance`,
+    headline: `Bentley diagnostics, fluids, and brake repair`,
+    summary: `Mechanical work on a Bentley here is fluid service, belts, brakes, and check-engine diagnosis. We have repaired Bentleys in Wheat Ridge since 1974, as an alternative to the dealer, and the upkeep is fluid changes plus the manufacturer's service list. We replace a belt on Continental models, diagnose a check-engine light on a Mulsanne, and repair brakes on a Bentayga. We service the Continental GT Speed in that same group.`,
+    meta: `Mechanical Bentley service in Wheat Ridge for Flying Spur, Bentayga, and Continental: fluids, belts, brakes, and check-engine diagnosis. Call 303-421-1414.`,
     sections: [
       {
         heading: `Decades of high-performance luxury, serviced here since 1974`,
         paragraphs: [
-          `Bentley has spent decades as a benchmark among high-performance luxury cars. If you drive a Flying Spur, a Bentayga, or a Continental, you already live with that character. Repairs keep it there, and so does routine maintenance, which can keep a small need from growing into a larger one.`,
+          `A Flying Spur, Bentayga, or Continental comes here for mechanical work: diagnostics, maintenance, and repairs. That is fluid service, belts, brakes, and a check-engine light. We do not repair collision damage, body panels, or paint.`,
           `The upkeep we do is fluid changes, plus the service the manufacturer recommends. Bentley repairs have been part of our Wheat Ridge work since 1974, and we are the alternative to the dealer for that work. We service the Mulsanne and the Continental GT Speed along with the others.`,
         ],
       },
@@ -121,7 +125,7 @@ export const europeanArticles: VehicleArticle[] = [
         models: [
           {
             name: `Flying Spur`,
-            text: `Flying Spur drivers come in when they want the car kept sharp, the same as people who drive a Bentayga or a Continental.`,
+            text: `Flying Spur visits are for fluid service and the manufacturer's maintenance list, the same mechanical upkeep as on a Bentayga or a Continental.`,
           },
           {
             name: `Bentayga`,
@@ -164,8 +168,10 @@ export const europeanArticles: VehicleArticle[] = [
   },
   {
     slug: 'bmw',
+    seoTitle: `BMW brake, transmission, and engine service`,
+    headline: `BMW 3 Series and X5 mechanical repair`,
     summary: `In 1922 the company received the name Bayerische Motoren Werke, then bought Fahrzeugfabrik Eisenach and launched the 3/15 as its first automobile. More than 15 models are sold now, including the X5, the first BMW SUV, and the 3 Series, which has been built since May 1975. Our Wheat Ridge work on these cars is brake repair, transmission repair, scheduled maintenance, and engine service.`,
-    meta: `BMW repair in Wheat Ridge covers the 3 Series and X5, including brakes, transmissions, and scheduled maintenance.`,
+    meta: `Mechanical BMW repair in Wheat Ridge for the 3 Series and X5: brakes, transmissions, scheduled maintenance, and engine service.`,
     sections: [
       {
         heading: `From the 1922 name and the 3/15 to the postwar 501`,
@@ -243,8 +249,10 @@ export const europeanArticles: VehicleArticle[] = [
   },
   {
     slug: 'land-rover',
+    seoTitle: `Land Rover brake and transmission repair`,
+    headline: `Land Rover Defender and Discovery repair`,
     summary: `Land Rover was conceived in 1947 and builds opulent SUVs meant for difficult ground. Range Rover, Discovery, and Defender are the three families, among them a Velar with Touch Pro Duo and a Discovery that seats seven. We repair transmissions and brakes on new and older Land Rovers at our Wheat Ridge shop.`,
-    meta: `Land Rover repair in Wheat Ridge covers the Defender and Discovery, including brakes and transmission work.`,
+    meta: `Mechanical Land Rover repair in Wheat Ridge for Defender and Discovery: brake repair and transmission work on new and older SUVs.`,
     sections: [
       {
         heading: `Conceived in 1947 for comfort on rough ground`,
@@ -311,8 +319,10 @@ export const europeanArticles: VehicleArticle[] = [
   },
   {
     slug: 'mercedes-benz',
+    seoTitle: `Mercedes-Benz brake and maintenance service`,
+    headline: `Mercedes-Benz C-Class and S-Class repair`,
     summary: `Mercedes-Benz starts with Karl Benz's Benz Patent Motorwagen, patented in January 1886. Emil Jellinek named the car after his daughter. The C-Class has been produced since 1994, and SL-Class roadsters go back to 1954. Our Wheat Ridge shop has been open since 1974, and we do Mercedes brake repair, transmission repair, scheduled maintenance, and engine service. An E-Class is already part of the street picture in Arvada, Edgewater, Lakewood, Golden, and Wheat Ridge.`,
-    meta: `Mercedes-Benz repair in Wheat Ridge covers the C-Class and S-Class, including brakes and scheduled maintenance.`,
+    meta: `Mechanical Mercedes-Benz repair in Wheat Ridge for the C-Class and S-Class, including brakes and scheduled maintenance.`,
     sections: [
       {
         heading: `Benz, Jellinek, and the cars that followed the Motorwagen`,
@@ -370,8 +380,10 @@ export const europeanArticles: VehicleArticle[] = [
   },
   {
     slug: 'mini-cooper',
+    seoTitle: `MINI Cooper brakes, oil, and electrical repair`,
+    headline: `MINI Cooper mechanical repair in Wheat Ridge`,
     summary: `The MINI Cooper reaches back to the classic MINI, compact in shape and sporty in its features, and BMW is the parent company. We have repaired these cars in Wheat Ridge since 1974, newer ones and older ones. The work covers brakes, suspension, steering, oil changes, check-engine diagnosis, clutch replacement, and electrical repairs, and we use factory diagnostic equipment.`,
-    meta: `MINI Cooper repair in Wheat Ridge covers classic and current Coopers, including brakes, oil changes, and electrical work.`,
+    meta: `Mechanical MINI Cooper repair in Wheat Ridge for classic and current Coopers: brakes, oil changes, and electrical diagnosis.`,
     sections: [
       {
         heading: `A classic MINI shape, with BMW as the parent company`,
@@ -416,8 +428,10 @@ export const europeanArticles: VehicleArticle[] = [
   },
   {
     slug: 'porsche',
+    seoTitle: `Porsche maintenance and engine service`,
+    headline: `Porsche 911 and Cayenne mechanical service`,
     summary: `Ferdinand Porsche opened the firm in Stuttgart in 1931, and on June 8, 1948, the 356/1 Roadster became the first car allowed to wear the name. Around Wheat Ridge, drivers now arrive in a 718 Boxster or Cayman, a 911, a Panamera, or a Cayenne. We do scheduled maintenance, engine service, and tune-ups.`,
-    meta: `Porsche repair in Wheat Ridge covers the 911 and Cayenne, including scheduled maintenance and engine service.`,
+    meta: `Mechanical Porsche service in Wheat Ridge for the 911 and Cayenne: scheduled maintenance and engine service.`,
     sections: [
       {
         heading: `Stuttgart in 1931, then the first car to wear the name`,
@@ -494,8 +508,10 @@ export const europeanArticles: VehicleArticle[] = [
   },
   {
     slug: 'range-rover',
+    seoTitle: `Range Rover brake and transmission repair`,
+    headline: `Range Rover Sport and Velar mechanical repair`,
     summary: `Maurice Wilks and the Rover Company launched the Land Rover series in 1951, and the first Range Rover arrived in 1970. Ownership later ran through British Leyland, BMW in 1994, Ford in 2000, and the Tata Group in 2008. A Range Rover and a Range Rover Sport offer plug-in hybrid (PHEV) versions, the Velar carries two 10-inch screens, and the Defender was redrawn from the 1950 original. In Wheat Ridge, we repair brakes and transmissions on these SUVs.`,
-    meta: `Range Rover repair in Wheat Ridge covers the Sport and Velar, including brake and transmission work.`,
+    meta: `Mechanical Range Rover repair in Wheat Ridge for the Sport and Velar: brake repair and transmission work.`,
     sections: [
       {
         heading: `Wilks, Leyland, then BMW, Ford, and Tata`,
@@ -561,8 +577,10 @@ export const europeanArticles: VehicleArticle[] = [
   },
   {
     slug: 'saab',
+    seoTitle: `Saab oil changes and electrical diagnosis`,
+    headline: `Saab 9-4X and 9000 mechanical repair`,
     summary: `For decades Saab, the Swedish maker, built luxury cars around safety and efficiency, and plenty are still driven after production ended. We have repaired them in Wheat Ridge since 1974, including an alternator on a 2011 9-4X and electrical fine-tuning on a 1998 9000. Oil changes, major overhauls, Saab parts we keep in stock, and the factory scan tool are all part of that work.`,
-    meta: `Saab repair in Wheat Ridge covers the 2011 9-4X and the 1998 9000, including oil changes and electrical diagnosis.`,
+    meta: `Mechanical Saab repair in Wheat Ridge for the 2011 9-4X and the 1998 9000: oil changes and electrical diagnosis.`,
     sections: [
       {
         heading: `Swedish safety cars, repaired in Wheat Ridge since 1974`,
@@ -610,8 +628,10 @@ export const europeanArticles: VehicleArticle[] = [
   },
   {
     slug: 'volkswagen',
+    seoTitle: `Volkswagen brake and transmission repair`,
+    headline: `Volkswagen Jetta and Atlas mechanical repair`,
     summary: `Volkswagen's company story starts in the 1930s, and the Beetle is still recognized by its shape and by the cover of the Beatles' Abbey Road. A Jetta or a Golf covers the car side, and an Atlas or a Tiguan covers the SUV side. In Wheat Ridge we repair transmissions and brakes, including on a Touareg after new sales of that SUV stopped in 2017.`,
-    meta: `Volkswagen repair in Wheat Ridge covers the Jetta and Atlas, including brake and transmission work.`,
+    meta: `Mechanical Volkswagen repair in Wheat Ridge for the Jetta and Atlas: brake repair and transmission work.`,
     sections: [
       {
         heading: `A 1930s company, and a Beetle on Abbey Road`,
@@ -679,8 +699,10 @@ export const europeanArticles: VehicleArticle[] = [
   },
   {
     slug: 'volvo',
+    seoTitle: `Volvo maintenance, brakes, and engine service`,
+    headline: `Volvo S80 and XC60 mechanical repair`,
     summary: `SKF created Volvo as a subsidiary, and the OV 4, the first car, was finished on April 14, 1927. Ford bought the car company in 1999, and Geely Group Holdings took it after the 2008 crisis. The S80 and the XC60 are the upmarket models from the Ford years. At our shop in the 80033 area, we do scheduled maintenance, brake repair, transmission repair, and engine service.`,
-    meta: `Volvo repair in Wheat Ridge covers the S80 and XC60, including scheduled maintenance, brakes, and engine work.`,
+    meta: `Mechanical Volvo repair in Wheat Ridge for the S80 and XC60: scheduled maintenance, brakes, and engine work.`,
     sections: [
       {
         heading: `From the 1927 OV 4 through Ford and on to Geely`,

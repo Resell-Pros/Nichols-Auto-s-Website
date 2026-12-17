@@ -3,8 +3,10 @@ import type { VehicleArticle } from '../vehicle-articles/types';
 export const domesticArticles: VehicleArticle[] = [
   {
     slug: 'cadillac',
+    seoTitle: `Cadillac XT5 and Escalade brake service`,
+    headline: `Cadillac mechanical repair and scheduled service`,
     summary: `Cadillac began in 1902 with the Runabout and the Tonneau, then passed into General Motors and a sedan line that includes the CTS and the XTS. The current range also takes in the Escalade, a three-row body-on-frame SUV with room for eight, plus crossovers from the XT4 to the XT6. We repair brakes and transmissions, service engines, and keep these cars on scheduled maintenance.`,
-    meta: `Cadillac repair in Wheat Ridge for the XT5, Escalade, CTS, and V-Series, including brakes and scheduled service.`,
+    meta: `Mechanical Cadillac repair in Wheat Ridge for the XT5, Escalade, CTS, and V-Series: brakes and scheduled service.`,
     sections: [
       {
         heading: `A 1902 company that became GM's luxury division`,
@@ -78,8 +80,10 @@ export const domesticArticles: VehicleArticle[] = [
   },
   {
     slug: 'chevrolet',
+    seoTitle: `Chevrolet Silverado and Equinox repair`,
+    headline: `Chevrolet brakes and check-engine diagnosis`,
     summary: `Chevrolet has carried the bowtie since 1911, on affordable pickups, SUVs, and sedans that sell by the million. A Silverado with a 6.2-liter V8 is a different machine from an Equinox, and a Malibu is the mid-size sedan in that same showroom. We do brake work on a Tahoe and a check-engine inspection on a Malibu.`,
-    meta: `Chevrolet repair in Wheat Ridge for the Silverado, Tahoe, Equinox, and Colorado, including brakes and engine lights.`,
+    meta: `Mechanical Chevrolet repair in Wheat Ridge for Silverado, Tahoe, Equinox, and Colorado: brakes and check-engine diagnosis.`,
     sections: [
       {
         heading: `Bowtie trucks, SUVs, and sedans since 1911`,
@@ -140,8 +144,10 @@ export const domesticArticles: VehicleArticle[] = [
   },
   {
     slug: 'chrysler',
+    seoTitle: `Chrysler 300 and Pacifica service`,
+    headline: `Chrysler 300 and Pacifica mechanical repair`,
     summary: `Chrysler sits in the Big Three of U.S. automakers, and the vehicles people actually keep are sedans and minivans. The 300 is the mid-size sedan still tied to the brand's look, while the Pacifica seats seven and can be ordered as a plug-in hybrid. The 200, sold as a sedan or a convertible, left production in 2017 and still needs service.`,
-    meta: `Chrysler repair in Wheat Ridge for the 300, the 200 discontinued in 2017, and the seven-seat Pacifica.`,
+    meta: `Mechanical Chrysler repair in Wheat Ridge for the 300 and the seven-seat Pacifica, including the 200 discontinued in 2017.`,
     sections: [
       {
         heading: `A Big Three company built around sedans and minivans`,
@@ -190,8 +196,10 @@ export const domesticArticles: VehicleArticle[] = [
   },
   {
     slug: 'dodge',
+    seoTitle: `Dodge Durango and Journey service`,
+    headline: `Dodge mechanical repair in Wheat Ridge`,
     summary: `Horace and John Dodge were building engines for other makers in 1900, and by the 1960s the Charger and the Coronet R/T had pulled the brand into muscle cars. The later household list is the Journey crossover, the three-row Durango, and the Grand Caravan minivan. The Ram pickup left Dodge in 2010 and became its own brand, though drivers still link the two names.`,
-    meta: `Dodge repair in Wheat Ridge for the Journey, Durango, Grand Caravan, and the Ram spun off in 2010.`,
+    meta: `Mechanical Dodge repair in Wheat Ridge for Journey, Durango, and Grand Caravan. Ram trucks spun off in 2010.`,
     sections: [
       {
         heading: `From the brothers' machine shop to the freeway muscle cars`,
@@ -245,8 +253,10 @@ export const domesticArticles: VehicleArticle[] = [
   },
   {
     slug: 'ford',
+    seoTitle: `Ford F-Series, Mustang, and Explorer service`,
+    headline: `Ford scheduled service and mechanical repair`,
     summary: `Henry Ford founded the company in 1903, and the Model T that followed was built on an assembly line, which Ford took as an industry first and still uses. A household can split its Fords among a Fusion sedan, a Mustang, an Explorer, and an F-150. Scheduled maintenance is how we look after these Fords. The engine choices are what separate those models.`,
-    meta: `Ford repair in Wheat Ridge for the Mustang, F-Series, Explorer, and Expedition, including scheduled service.`,
+    meta: `Mechanical Ford repair in Wheat Ridge for Mustang, F-Series, Explorer, and Expedition, including scheduled service.`,
     sections: [
       {
         heading: `Henry Ford's 1903 company and the Model T line`,
@@ -311,8 +321,10 @@ export const domesticArticles: VehicleArticle[] = [
   },
   {
     slug: 'gm',
+    seoTitle: `GM Buick, GMC, and Chevrolet service`,
+    headline: `GM mechanical repair across its divisions`,
     summary: `GM work here covers more than one badge. A Cadillac and a Hummer sit at opposite ends of the range we service, with Buick, Chevrolet, and GMC between them, plus Pontiacs and Oldsmobiles that are still being driven. Factory-recommended service on those vehicles runs from an oil change and a four-wheel brake inspection to exhaust work and a battery.`,
-    meta: `GM repair in Wheat Ridge for Cadillac, Buick, Chevrolet, GMC, Hummer, and older Pontiacs and Oldsmobiles.`,
+    meta: `Mechanical GM repair in Wheat Ridge for Cadillac, Buick, Chevrolet, GMC, Hummer, and older Pontiacs and Oldsmobiles.`,
     sections: [
       {
         heading: `American-built badges sharing one service habit`,
@@ -397,8 +409,10 @@ export const domesticArticles: VehicleArticle[] = [
   },
   {
     slug: 'jeep',
+    seoTitle: `Jeep Wrangler and Grand Cherokee service`,
+    headline: `Jeep mechanical repair in Wheat Ridge`,
     summary: `Jeep's civilian story starts with the CJ farm vehicle, and the Wrangler is the body-on-frame SUV people still picture, sold as a two-door or a more popular four-door. Beside it, the Grand Cherokee has collected more than 30 awards, and the Gladiator adds a mid-size pickup. The Cherokee, Compass, and Renegade cover the smaller crossovers, with a 2019 update on both the Cherokee and the Renegade.`,
-    meta: `Jeep repair in Wheat Ridge for the Wrangler, Cherokee, Grand Cherokee, Compass, Renegade, and Gladiator.`,
+    meta: `Mechanical Jeep repair in Wheat Ridge for Wrangler, Cherokee, Grand Cherokee, Compass, Renegade, and Gladiator.`,
     sections: [
       {
         heading: `Wartime 4x4s, a 28-year Wagoneer, and a Toledo headquarters`,
@@ -460,8 +474,10 @@ export const domesticArticles: VehicleArticle[] = [
   },
   {
     slug: 'lincoln',
+    seoTitle: `Lincoln Navigator brake and transmission work`,
+    headline: `Lincoln Navigator and Continental repair`,
     summary: `Lincoln is Ford's luxury division, started by Henry Leland in 1917 and sold to Ford in 1922. Sedans people ask about include the Continental, with its twin-turbo 3.0-liter V6, and the MKZ. The Navigator is the large SUV, rated at 450 horsepower from a twin-turbo 3.5-liter engine. We handle scheduled maintenance, brake repair on a Continental, and transmission repair on a Navigator.`,
-    meta: `Lincoln repair in Wheat Ridge for the Navigator, Continental, Aviator, and MKT, including brakes and transmissions.`,
+    meta: `Mechanical Lincoln repair in Wheat Ridge for Navigator, Continental, Aviator, and MKT: brakes and transmissions.`,
     sections: [
       {
         heading: `Leland's 1917 luxury house, inside Ford since 1922`,
@@ -526,8 +542,10 @@ export const domesticArticles: VehicleArticle[] = [
   },
   {
     slug: 'mercury',
+    seoTitle: `Mercury Grand Marquis and Milan service`,
+    headline: `Mercury mechanical repair in Wheat Ridge`,
     summary: `Ford built Mercury from 1938 to 2011 as the step between a Ford and a Lincoln, with more dress than the cheaper brand and a price under the luxury division. The Grand Marquis carried that idea as a full-size sedan through 2011, and the Cougar ran even longer, from 1967 to 2002. Collectors and daily drivers still keep them, Mountaineer SUVs included.`,
-    meta: `Mercury repair in Wheat Ridge for the Grand Marquis, Milan, Mountaineer, Sable, Cougar, and Monterey.`,
+    meta: `Mechanical Mercury repair in Wheat Ridge for Grand Marquis, Milan, Mountaineer, Sable, Cougar, and Monterey.`,
     sections: [
       {
         heading: `The Ford brand that stood between Ford and Lincoln`,
@@ -588,8 +606,10 @@ export const domesticArticles: VehicleArticle[] = [
   },
   {
     slug: 'oldsmobile',
+    seoTitle: `Oldsmobile engine and cooling repair`,
+    headline: `Oldsmobile Cutlass and Aurora repair`,
     summary: `Oldsmobile began in Lansing in 1897, put a 303-cubic-inch Rocket V8 in the 88 for 1949, and stopped when the last Alero left the line on April 29, 2004. The cars we still see are the Cutlass, the full-size 88, the front-drive Toronado, and the Aurora sedan. Those four do not share one engine family or one way of sending power to the wheels.`,
-    meta: `Oldsmobile repair in Wheat Ridge for the Cutlass, 88, Toronado, and Aurora, including engines and cooling.`,
+    meta: `Mechanical Oldsmobile repair in Wheat Ridge for Cutlass, 88, Toronado, and Aurora: engines and cooling.`,
     newWriteup: true,
     sections: [
       {
@@ -644,8 +664,10 @@ export const domesticArticles: VehicleArticle[] = [
   },
   {
     slug: 'plymouth',
+    seoTitle: `Plymouth Barracuda and Voyager service`,
+    headline: `Plymouth mechanical repair in Wheat Ridge`,
     summary: `Walter Chrysler opened Plymouth in 1928 as the low-priced brand pointed at Ford and Chevrolet buyers, and the name lasted through the 2001 Neon. Cars we still see split into a performance group, the Barracuda, Road Runner, and Duster, and a later people-hauler, the Voyager. A 426 Hemi and the Neon's 2.0-liter four-cylinder share the badge and little else.`,
-    meta: `Plymouth repair in Wheat Ridge for the Barracuda, Road Runner, Duster, Voyager, and Neon.`,
+    meta: `Mechanical Plymouth repair in Wheat Ridge for Barracuda, Road Runner, Duster, Voyager, and Neon.`,
     newWriteup: true,
     sections: [
       {
@@ -704,8 +726,10 @@ export const domesticArticles: VehicleArticle[] = [
   },
   {
     slug: 'pontiac',
+    seoTitle: `Pontiac GTO, Firebird, and Grand Prix service`,
+    headline: `Pontiac mechanical repair in Wheat Ridge`,
     summary: `Pontiac's lasting picture is the American muscle car, above all the GTO introduced in 1964 and the Firebird that arrived in 1967 to take on the Mustang and the Camaro. The same division sold ordinary cars for a long time: the Grand Am, the Grand Prix, the full-size Bonneville, and the Vibe it developed with Toyota. Production has ended, and the cars are still registered and still driven.`,
-    meta: `Pontiac repair in Wheat Ridge for the GTO, Firebird, Grand Prix, Bonneville, Grand Am, and Vibe.`,
+    meta: `Mechanical Pontiac repair in Wheat Ridge for GTO, Firebird, Grand Prix, Bonneville, Grand Am, and Vibe.`,
     sections: [
       {
         heading: `Muscle-car years, and the practical cars sold alongside them`,
