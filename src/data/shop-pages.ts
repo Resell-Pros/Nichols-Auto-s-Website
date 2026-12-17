@@ -37,12 +37,12 @@ export const shopPages = [
     slug: 'team',
     title: 'Meet the team',
     seoTitle: 'Meet the team in Wheat Ridge, CO',
-    meta: 'James and Melissa Block own Nichols Auto Repair in Wheat Ridge. Harvey Nichols opened the shop in 1974. ASE-certified technicians. Most repairs include a 3-year, 36,000-mile warranty.',
+    meta: 'James and Melissa Block own this independent, family-owned auto repair shop in Wheat Ridge. Harvey Nichols opened the shop in 1974.',
     imageAlt: 'James and Melissa Block, owners of Nichols Auto Repair, in the Wheat Ridge shop',
     imagePosition: 'center 18%',
     caption: 'James and Melissa Block',
     visitCard: true,
-    intro: 'James and Melissa Block own Nichols Auto Repair in Wheat Ridge. Harvey Nichols opened the shop in 1974.',
+    intro: 'James and Melissa Block own this independent, family-owned auto repair shop in Wheat Ridge. Harvey Nichols opened the shop in 1974.',
     sections: [
       {
         title: 'James and Melissa Block',

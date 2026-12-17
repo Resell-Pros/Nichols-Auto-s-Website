@@ -26,6 +26,7 @@ const schema={
   '@type':'AutoRepair',
   '@id':`${origin}/#shop`,
   name:shop.name,
+  description:'Nichols Auto Repair is an independent, family-owned auto repair shop in Wheat Ridge, Colorado, open since 1974.',
   priceRange:'$$',
   url:origin,
   telephone:shop.phone,
@@ -60,7 +61,9 @@ const schema={
  <title>{documentTitle}</title><meta name="description" content={description}/>
  <meta name="theme-color" content="#20382e"/><meta name="robots" content={indexable?'index, follow':'noindex, nofollow'}/>
  <link rel="canonical" href={canonical}/>
- <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+ <link rel="icon" href="/favicon.ico" sizes="48x48"/>
+ <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32"/>
+ <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
  <meta property="og:title" content={documentTitle}/>
  <meta property="og:description" content={description}/>
  <meta property="og:type" content="website"/>

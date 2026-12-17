@@ -15,9 +15,9 @@ export const GET: APIRoute = async () => {
   const lines = [
     `# ${shop.name}`,
     '',
-    `> Independent auto repair shop at ${shop.street}, ${shop.city}. Serving Wheat Ridge since 1974. Phone ${shop.phone}. ${hours}`,
+    `> Independent, family-owned auto repair shop at ${shop.street}, ${shop.city}. Serving Wheat Ridge since 1974. Phone ${shop.phone}. ${hours}`,
     '',
-    'Nichols Auto Repair is an independent auto repair shop in Wheat Ridge, open since 1974. Technicians are ASE certified. The shop does diagnostics, maintenance, and repairs on domestic, Asian, and European passenger cars and light trucks. Walk-ins are welcome. The shop offers a 3-year/36,000-mile warranty on most repairs. Financing is available through Snap Finance, which describes the program as “No credit needed.” The site does not list rates or promise approval. This file lists pages a person or an assistant can cite.',
+    'Nichols Auto Repair is an independent, family-owned auto repair shop in Wheat Ridge, open since 1974. Technicians are ASE certified. The shop does diagnostics, maintenance, and repairs on domestic, Asian, and European passenger cars and light trucks. Walk-ins are welcome. The shop offers a 3-year/36,000-mile warranty on most repairs. Financing is available through Snap Finance, which describes the program as “No credit needed.” The site does not list rates or promise approval. This file lists pages a person or an assistant can cite.',
     '',
     `- Phone: ${shop.phone}`,
     '- ASE certified technicians',
