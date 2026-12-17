@@ -9,8 +9,9 @@ import {shop} from '../data/site';
 import {serviceAreas, serviceAreaPath} from '../data/service-areas';
 import {serviceDetailPath, serviceDetails} from '../data/service-details';
 import {shopPagePath} from '../data/shop-pages';
-interface Props {title:string; description:string; image?:string; imageAlt?:string; schemas?:unknown[]; noindex?:boolean;}
-const {title,description,image,imageAlt,schemas,noindex}=Astro.props;
+interface Props {title:string; description:string; image?:string; imageAlt?:string; schemas?:unknown[]; noindex?:boolean; exactTitle?:boolean;}
+const {title,description,image,imageAlt,schemas,noindex,exactTitle}=Astro.props;
+const documentTitle = exactTitle ? title : `${title} | Nichols Auto Repair`;
 const path=Astro.url.pathname;
 const origin=shop.url;
 const canonical=new URL(path, origin);
@@ -56,11 +57,11 @@ const schema={
 <html lang="en">
 <head>
  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
- <title>{title} | Nichols Auto Repair</title><meta name="description" content={description}/>
+ <title>{documentTitle}</title><meta name="description" content={description}/>
  <meta name="theme-color" content="#20382e"/><meta name="robots" content={indexable?'index, follow':'noindex, nofollow'}/>
  <link rel="canonical" href={canonical}/>
  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
- <meta property="og:title" content={`${title} | Nichols Auto Repair`}/>
+ <meta property="og:title" content={documentTitle}/>
  <meta property="og:description" content={description}/>
  <meta property="og:type" content="website"/>
  <meta property="og:url" content={canonical}/>

@@ -425,7 +425,7 @@ test('booking calendar shows available Mountain times, validates notes, and hand
 
 test('home page answers local repair questions', async ({ page }) => {
   await page.goto('/');
-  await expect(page).toHaveTitle('Nichols Auto Repair in Wheat Ridge, CO | Nichols Auto Repair');
+  await expect(page).toHaveTitle('Nichols Auto Repair | Auto Repair in Wheat Ridge, CO');
   await expect(page.locator('main h1')).toHaveText('Nichols Auto Repair in Wheat Ridge');
   const main = page.locator('#main');
   await expect(main).toContainText('ASE certified');

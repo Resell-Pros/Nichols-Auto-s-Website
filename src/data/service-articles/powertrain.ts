@@ -167,9 +167,9 @@ export const powertrainArticles: ServiceArticle[] = [
   },
   {
     slug: 'check-engine',
-    seoTitle: 'Engine check light diagnosis in Wheat Ridge',
-    headline: 'Engine check light diagnosis in Wheat Ridge',
-    metaDescription: 'Engine check light diagnosis in Wheat Ridge at Nichols Auto Repair. A steady lamp and a flashing lamp are not the same urgency. Oxygen sensors, fuel caps, coils, and airflow.',
+    seoTitle: 'Check engine light diagnosis in Wheat Ridge',
+    headline: 'Check engine light diagnosis in Wheat Ridge',
+    metaDescription: 'Check engine light diagnosis in Wheat Ridge at Nichols Auto Repair. An engine check light can stay steady or flash. Oxygen sensors, fuel caps, coils, and airflow.',
     imageAlt: 'Instrument cluster with the check engine lamp illuminated',
     imageCaption: 'Check engine lamp on the instrument cluster',
     summary: 'Check engine light diagnosis in Wheat Ridge starts from a lamp that can involve drivability, the electrical system, or emissions. A steady lamp and a flashing lamp are not the same urgency.',
