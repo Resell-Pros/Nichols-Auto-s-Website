@@ -60,6 +60,12 @@ const brakeRepair: ServiceArticle = {
       ],
     },
     {
+      heading: 'Who drives in for brake repair',
+      paragraphs: [
+        ['The same inspection covers a car from ', { label: 'Wheat Ridge', href: '/service-areas/wheat-ridge/' }, ' and one that came south from ', { label: 'Arvada', href: '/service-areas/arvada/' }, ' or north from ', { label: 'Lakewood', href: '/service-areas/lakewood/' }, '. ', { label: 'Golden', href: '/service-areas/golden/' }, ' and ', { label: 'Edgewater', href: '/service-areas/edgewater/' }, ' drivers use this shop for a soft pedal, a pull, or a grind. Asking for a time is a request. We confirm the visit with you.'],
+      ],
+    },
+    {
       heading: 'Disc brakes, drums, fluid, and ABS',
       paragraphs: [
         ['Cars and light trucks do not all stop the same way. Many use a disc at every wheel. Others use discs in front and drums in back, plus a parking brake and anti-lock control. We inspect the combination fitted to your vehicle.'],

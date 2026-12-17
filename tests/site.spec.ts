@@ -233,7 +233,7 @@ test('service dropdown exposes all migrated service pages in the live menu categ
  await maintenance.click();
  await oilChange.click();
  await expect(page).toHaveURL(/\/services\/oil-change\//);
-  await expect(page.getByRole('heading', {level:1})).toHaveText('Oil change service in Wheat Ridge');
+  await expect(page.getByRole('heading', {level:1})).toHaveText('Oil change in Wheat Ridge');
 });
 
 test('mobile header reaches city and shop pages without using the footer', async ({page}) => {
@@ -425,8 +425,8 @@ test('booking calendar shows available Mountain times, validates notes, and hand
 
 test('home page answers local repair questions', async ({ page }) => {
   await page.goto('/');
-  await expect(page).toHaveTitle('Auto repair in Wheat Ridge, CO | Nichols Auto Repair');
-  await expect(page.locator('main h1')).toHaveText('Auto repair in Wheat Ridge, CO');
+  await expect(page).toHaveTitle('Nichols Auto Repair in Wheat Ridge, CO | Nichols Auto Repair');
+  await expect(page.locator('main h1')).toHaveText('Nichols Auto Repair in Wheat Ridge');
   const main = page.locator('#main');
   await expect(main).toContainText('ASE certified');
   await expect(main).toContainText('3-year / 36,000-mile warranty');

@@ -546,9 +546,9 @@ export const maintenanceArticles: ServiceArticle[] = [
   },
   {
     slug: 'oil-change',
-    seoTitle: 'Oil change service in Wheat Ridge, CO',
-    headline: 'Oil change service in Wheat Ridge',
-    metaDescription: 'Oil changes in Wheat Ridge at Nichols Auto Repair. We drain the old oil, replace the filter, and refill the correct type and weight, then check fluids, belts, and hoses.',
+    seoTitle: 'Oil change in Wheat Ridge, CO',
+    headline: 'Oil change in Wheat Ridge',
+    metaDescription: 'Oil changes in Wheat Ridge at Nichols Auto Repair. We drain the old oil, replace the filter, and refill the grade that engine specifies, then check fluids, belts, and hoses.',
     imageAlt: 'Drain pan and oil filter under a car during an oil change',
     imageCaption: 'Draining oil and replacing the filter',
     summary: `An oil change in Wheat Ridge keeps the engine's oil able to lubricate, carry heat, and hold contaminants. We use the grade the engine calls for, and the owner's manual still sets the schedule.`,
@@ -565,7 +565,7 @@ export const maintenanceArticles: ServiceArticle[] = [
         paragraphs: [
           ['Every oil change follows the same under-car and under-hood sequence. The oil that goes back in is the one that matches the make and model.'],
           ['We drain the old oil, replace the filter, and refill with the correct type and weight. We check the coolant, transmission fluid, brake fluid, power-steering fluid, and washer fluid. We look for leaks, worn belts, and cracked hoses, and we reset the oil reminder when the car has one.'],
-          ['Conventional, semi-synthetic, full synthetic, or Euro-spec oil goes in according to what that engine specifies. A daily commuter and a higher-performance engine often take different fills.'],
+          ['Conventional, semi-synthetic, full synthetic, or Euro-spec oil goes in according to what that engine specifies. A daily commuter and a higher-performance engine often take different fills. Drivers from ', { label: 'Wheat Ridge', href: '/service-areas/wheat-ridge/' }, ', ', { label: 'Arvada', href: '/service-areas/arvada/' }, ', and ', { label: 'Lakewood', href: '/service-areas/lakewood/' }, ' come in for this when the reminder is on. ', { label: 'Golden', href: '/service-areas/golden/' }, ' and ', { label: 'Edgewater', href: '/service-areas/edgewater/' }, ' use the same service.'],
         ],
         items: [
           ['We drain the old oil'],

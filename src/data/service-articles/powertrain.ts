@@ -167,9 +167,9 @@ export const powertrainArticles: ServiceArticle[] = [
   },
   {
     slug: 'check-engine',
-    seoTitle: 'Check engine light diagnosis in Wheat Ridge, CO',
-    headline: 'Check engine light diagnosis in Wheat Ridge',
-    metaDescription: 'Check engine light diagnosis in Wheat Ridge at Nichols Auto Repair. Steady and flashing lamps, oxygen sensors, fuel caps, converters, coils, and airflow.',
+    seoTitle: 'Engine check light diagnosis in Wheat Ridge',
+    headline: 'Engine check light diagnosis in Wheat Ridge',
+    metaDescription: 'Engine check light diagnosis in Wheat Ridge at Nichols Auto Repair. A steady lamp and a flashing lamp are not the same urgency. Oxygen sensors, fuel caps, coils, and airflow.',
     imageAlt: 'Instrument cluster with the check engine lamp illuminated',
     imageCaption: 'Check engine lamp on the instrument cluster',
     summary: 'Check engine light diagnosis in Wheat Ridge starts from a lamp that can involve drivability, the electrical system, or emissions. A steady lamp and a flashing lamp are not the same urgency.',
@@ -178,7 +178,7 @@ export const powertrainArticles: ServiceArticle[] = [
         heading: 'A steady lamp and a flashing lamp',
         paragraphs: [
           ['The check engine light reports a fault in drivability, electrical systems, or emissions, often before the car feels obviously wrong. Ford, Honda, and every other make use the same idea: the lamp comes on when the monitors see a problem.'],
-          ['A steady light is usually the less urgent of the two. It still needs a diagnosis soon, so a small fault does not grow. A flashing light means a serious problem that can lead to severe engine damage. Pull over and shut the engine down, then have the car brought in. Around Wheat Ridge, Arvada, Edgewater, Lakewood, and Golden, that flashing case is the one that should not wait for a convenient day.'],
+          ['A steady light is usually the less urgent of the two. It still needs a diagnosis soon, so a small fault does not grow. A flashing light means a serious problem that can lead to severe engine damage. Pull over and shut the engine down, then have the car brought in. Drivers from ', { label: 'Wheat Ridge', href: '/service-areas/wheat-ridge/' }, ', ', { label: 'Golden', href: '/service-areas/golden/' }, ', and ', { label: 'Edgewater', href: '/service-areas/edgewater/' }, ' should not wait on a flashing lamp. ', { label: 'Arvada', href: '/service-areas/arvada/' }, ' and ', { label: 'Lakewood', href: '/service-areas/lakewood/' }, ' are the same diagnosis.'],
         ],
       },
       {
@@ -542,9 +542,9 @@ export const powertrainArticles: ServiceArticle[] = [
   },
   {
     slug: 'exhaust',
-    seoTitle: 'Exhaust system repair in Wheat Ridge, CO',
-    headline: 'Exhaust system repair in Wheat Ridge',
-    metaDescription: 'Exhaust repair in Wheat Ridge at Nichols Auto Repair. Manifold leaks, the oxygen sensor, catalytic converter, muffler, hanging pipes, and exhaust fumes in the cabin.',
+    seoTitle: 'Exhaust and muffler repair in Wheat Ridge',
+    headline: 'Exhaust repair in Wheat Ridge',
+    metaDescription: 'Exhaust and muffler repair in Wheat Ridge at Nichols Auto Repair. Manifold leaks, the oxygen sensor, catalytic converter, hanging pipes, and fumes in the cabin.',
     imageAlt: 'Exhaust manifold, downpipe, and catalytic converter under a vehicle on a lift',
     imageCaption: 'Manifold, downpipe, and catalytic converter',
     summary: 'Exhaust system repair in Wheat Ridge follows the gases from the manifold through the oxygen sensor and catalytic converter to the muffler, and treats a leak into the cabin as urgent.',
@@ -553,7 +553,7 @@ export const powertrainArticles: ServiceArticle[] = [
         heading: 'What the engine sends into the pipe',
         paragraphs: [
           ['Each minute the engine makes thousands of combustion events. The gases include carbon dioxide, carbon monoxide, nitrogen oxides, and hydrocarbons. Left in the engine bay or the cabin, they are a health problem as well as a performance problem.'],
-          ['The exhaust system routes those gases away from the engine and the people in the car. Drivers from Wheat Ridge, Arvada, Edgewater, Lakewood, and Golden bring in noise, smell, and hanging pipes. A failed system also hurts how the engine runs.'],
+          ['The exhaust system routes those gases away from the engine and the people in the car. Drivers from ', { label: 'Wheat Ridge', href: '/service-areas/wheat-ridge/' }, ', ', { label: 'Golden', href: '/service-areas/golden/' }, ', and ', { label: 'Lakewood', href: '/service-areas/lakewood/' }, ' bring in noise, smell, and hanging pipes. A failed system also hurts how the engine runs. ', { label: 'Muffler repair', href: '/services/muffler-repair/' }, ' is the page for a shell that can still be saved.'],
         ],
       },
       {
@@ -632,7 +632,7 @@ export const powertrainArticles: ServiceArticle[] = [
       {
         heading: 'Small holes and loose hangers',
         paragraphs: [
-          ['We repair the muffler when the shell is still intact: a small hole that can be closed, or a hanger that has let the muffler bang on the floor. We can bend and fit pipe when a section needs to be formed to meet a sound joint. The shop has done this exhaust work in Wheat Ridge since 1974, including ordinary pipe repair and installations that need formed sections.'],
+          ['We repair the muffler when the shell is still intact: a small hole that can be closed, or a hanger that has let the muffler bang on the floor. We can bend and fit pipe when a section needs to be formed to meet a sound joint. A louder car on the way north from ', { label: 'Lakewood', href: '/service-areas/lakewood/' }, ', or around ', { label: 'Wheat Ridge', href: '/service-areas/wheat-ridge/' }, ', is often this job. ', { label: 'Golden', href: '/service-areas/golden/' }, ' climbs make an open exhaust easier to hear. The shop has done this exhaust work in Wheat Ridge since 1974, including ordinary pipe repair and installations that need formed sections.'],
           ['Replacement is the other outcome, and we describe it on the ', { label: 'muffler replacement', href: '/services/muffler-replacement/' }, ' page: a shell rusted through, welds that have failed, a muffler that no longer provides backpressure, or a move to a performance muffler. We inspect the rest of the ', { label: 'exhaust system', href: '/services/exhaust/' }, ' so a repaired muffler is not clamped to a rotten pipe.'],
         ],
       },
