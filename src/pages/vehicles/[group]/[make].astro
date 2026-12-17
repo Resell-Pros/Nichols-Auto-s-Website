@@ -31,7 +31,7 @@ const towns = article.towns.map(slug => {
 });
 ---
 <Base
-  title={`${make.name} repair in Wheat Ridge, CO`}
+  title={article.seoTitle}
   description={article.meta}
   image={`/images/vehicles/${make.slug}.webp`}
   imageAlt={`${make.featuredModel} serviced at Nichols Auto Repair in Wheat Ridge`}
@@ -50,7 +50,7 @@ const towns = article.towns.map(slug => {
     <div class="vehicle-hero editorial-hero">
       <div>
         <span class="eyebrow">NICHOLS AUTO REPAIR · WHEAT RIDGE, CO</span>
-        <h1>{make.name} repair in Wheat Ridge</h1>
+        <h1>{article.headline}</h1>
         <p>{article.summary}</p>
         <div class="article-actions">
           <a class="button" href="/appointments/">Book an appointment <Icon /></a>

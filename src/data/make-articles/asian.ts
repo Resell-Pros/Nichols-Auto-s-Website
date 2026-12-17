@@ -3,8 +3,10 @@ import type { VehicleArticle } from '../vehicle-articles/types';
 export const asianArticles: VehicleArticle[] = [
   {
     slug: 'acura',
+    seoTitle: `Acura maintenance for TSX, MDX, and ILX`,
+    headline: `Acura mechanical repair in Wheat Ridge`,
     summary: `We see Acuras in Wheat Ridge used as sport sedans and as three-row family crossovers. The Legend and Integra opened the brand, and later owners bring us a TSX, an RL, an ILX, or an MDX. We handle scheduled maintenance and we repair brakes, engines, and transmissions on those cars.`,
-    meta: `Acura repair in Wheat Ridge, CO, covering Legend and Integra history plus TSX, RL, ILX, and MDX service.`,
+    meta: `Mechanical Acura repair in Wheat Ridge for the TSX, RL, ILX, and MDX, plus older Legend and Integra models.`,
     sections: [
       {
         heading: `Legend, Integra, and the 1980s luxury launch`,
@@ -52,8 +54,10 @@ export const asianArticles: VehicleArticle[] = [
   },
   {
     slug: 'honda',
+    seoTitle: `Honda Civic, CR-V, and Accord repair`,
+    headline: `Honda Civic, CR-V, Accord, and Odyssey repair`,
     summary: `Honda’s story here runs from Soichiro Honda’s postwar workshop to the Civics, CR-Vs, Accords, and Odysseys people drive every day. Owners talk about safety, long life, fuel economy, and mixed terrain. We most often do engine service, scheduled maintenance, and transmission repair.`,
-    meta: `Honda repair in Wheat Ridge, CO, for Civic, CR-V, Accord, and Odyssey models from the 1946 workshop onward.`,
+    meta: `Mechanical Honda repair in Wheat Ridge for Civic, CR-V, Accord, and Odyssey: maintenance, diagnostics, and repairs.`,
     sections: [
       {
         heading: `From piston rings in 1941 to the Civic’s CVCC`,
@@ -97,8 +101,10 @@ export const asianArticles: VehicleArticle[] = [
   },
   {
     slug: 'hyundai',
+    seoTitle: `Hyundai Tucson, Sonata, and Palisade service`,
+    headline: `Hyundai mechanical repair in Wheat Ridge`,
     summary: `Hyundai’s path in Wheat Ridge starts in the 1960s and runs through Venue, Tucson, Sonata, and Palisade models. We see hybrids on the Elantra, the Sonata, and the three-version Ioniq. We repair brakes and transmissions on these Hyundais.`,
-    meta: `Hyundai repair in Wheat Ridge, CO, for Venue, Tucson, Sonata, Palisade, and hybrid Elantra or Ioniq models.`,
+    meta: `Mechanical Hyundai repair in Wheat Ridge for Venue, Tucson, Sonata, Palisade, and hybrid Elantra or Ioniq models.`,
     sections: [
       {
         heading: `What changed after the 1960s`,
@@ -169,8 +175,10 @@ export const asianArticles: VehicleArticle[] = [
   },
   {
     slug: 'infiniti',
+    seoTitle: `Infiniti Q50 and QX60 maintenance`,
+    headline: `Infiniti diagnostics and maintenance`,
     summary: `Infiniti is Nissan’s luxury line. We see the Q50, the QX60, the Q70, the G37, and the M45 for work that runs from brakes to diagnostics to transmission repair. Factory-schedule maintenance ties those visits together.`,
-    meta: `Infiniti repair in Wheat Ridge, CO, for Q50, QX60, Q70, G37, and M45 maintenance and diagnostics.`,
+    meta: `Mechanical Infiniti repair in Wheat Ridge for Q50, QX60, Q70, G37, and M45: maintenance and diagnostics.`,
     sections: [
       {
         heading: `Nissan luxury, measured in decades`,
@@ -222,8 +230,10 @@ export const asianArticles: VehicleArticle[] = [
   },
   {
     slug: 'kia',
+    seoTitle: `Kia Soul, Telluride, and K5 service`,
+    headline: `Kia mechanical repair in Wheat Ridge`,
     summary: `Kia has built vehicles since 1944, with a U.S. arm in Irvine since 1992. The utility side includes the Soul, the Niro, and the Telluride, and the minivan once called Sedona is the Carnival. Sedans run from the Forte to the K5, formerly the Optima.`,
-    meta: `Kia repair in Wheat Ridge, CO, for Soul, Telluride, Carnival, and K5 models from a company founded in 1944.`,
+    meta: `Mechanical Kia repair in Wheat Ridge for Soul, Telluride, Carnival, and K5: maintenance and diagnostics.`,
     sections: [
       {
         heading: `A 1944 company with a 1992 American start`,
@@ -305,8 +315,10 @@ export const asianArticles: VehicleArticle[] = [
   },
   {
     slug: 'lexus',
+    seoTitle: `Lexus LS, ES, RX, and GX service`,
+    headline: `Lexus mechanical repair in Wheat Ridge`,
     summary: `Lexus grew out of Toyota’s F1 project and the 1989 LS 400. Shoppers know the ES sedan and the RX crossover as volume models, and the GX as the body-on-frame SUV. Comfort and a long maintenance horizon are why these cars stay in local driveways.`,
-    meta: `Lexus repair in Wheat Ridge, CO, for LS, ES, RX, and GX models that followed the 1989 LS 400.`,
+    meta: `Mechanical Lexus repair in Wheat Ridge for LS, ES, RX, and GX models: maintenance, diagnostics, and repairs.`,
     sections: [
       {
         heading: `Project F1 and the years after the LS 400`,
@@ -375,8 +387,10 @@ export const asianArticles: VehicleArticle[] = [
   },
   {
     slug: 'mazda',
+    seoTitle: `Mazda MX-5, Mazda3, and CX-5 service`,
+    headline: `Mazda mechanical repair in Wheat Ridge`,
     summary: `Mazda’s Hiroshima roots go back to Toyo Cork Kogyo in 1920, and the Wankel rotary became its signature. The MX-5 Miata, Mazda3, and CX-5 are the models we see most from the later years. We still see the Mazda6 and the CX-3 from the years they were sold.`,
-    meta: `Mazda repair in Wheat Ridge, CO, for MX-5, Mazda3, Mazda6, CX-3, and CX-5 models from a 1920 Hiroshima firm.`,
+    meta: `Mechanical Mazda repair in Wheat Ridge for MX-5, Mazda3, Mazda6, CX-3, and CX-5: maintenance and repairs.`,
     sections: [
       {
         heading: `Toyo Cork Kogyo and the rotary years`,
@@ -425,8 +439,10 @@ export const asianArticles: VehicleArticle[] = [
   },
   {
     slug: 'mitsubishi',
+    seoTitle: `Mitsubishi Outlander and Mirage service`,
+    headline: `Mitsubishi mechanical repair in Wheat Ridge`,
     summary: `Mitsubishi dates to an 1870 shipyard. We see three nameplates. The Outlander covers family SUV duty with room for seven. The Eclipse Cross and the Mirage used to be sold as the other two, and the Mirage came as a hatch and as the G4 sedan.`,
-    meta: `Mitsubishi repair in Wheat Ridge, CO, for Outlander, Eclipse Cross, and Mirage models from an 1870 shipbuilder.`,
+    meta: `Mechanical Mitsubishi repair in Wheat Ridge for Outlander, Eclipse Cross, and Mirage: maintenance and diagnostics.`,
     sections: [
       {
         heading: `Shipbuilding in 1870, vehicles long after`,
@@ -466,8 +482,10 @@ export const asianArticles: VehicleArticle[] = [
   },
   {
     slug: 'nissan',
+    seoTitle: `Nissan Altima, Rogue, and Frontier service`,
+    headline: `Nissan mechanical repair in Wheat Ridge`,
     summary: `Nissan has manufactured vehicles in the United States since 1959. We start with Altima sedans, Frontier pickups, and Pathfinder SUVs. Rogue, Sentra, Murano, and Versa fill out the rest.`,
-    meta: `Nissan repair in Wheat Ridge, CO, for Altima, Frontier, Pathfinder, and Rogue models built in the US since 1959.`,
+    meta: `Mechanical Nissan repair in Wheat Ridge for Altima, Frontier, Pathfinder, and Rogue: maintenance and repairs.`,
     sections: [
       {
         heading: `American production from 1959`,
@@ -523,8 +541,10 @@ export const asianArticles: VehicleArticle[] = [
   },
   {
     slug: 'subaru',
+    seoTitle: `Subaru Crosstrek, Forester, and WRX service`,
+    headline: `Subaru mechanical repair in Wheat Ridge`,
     summary: `Subaru started inside Fuji Heavy Industries and put the 1500 on the road in 1954. The BRZ and the WRX are the performance models we see from the later years. The Crosstrek and Forester carry the utility side, with the Impreza as the entry car.`,
-    meta: `Subaru repair in Wheat Ridge, CO, for BRZ, WRX, Crosstrek, and Forester models with roots in the 1954 Subaru 1500.`,
+    meta: `Mechanical Subaru repair in Wheat Ridge for BRZ, WRX, Crosstrek, and Forester: maintenance and repairs.`,
     sections: [
       {
         heading: `Fuji Heavy Industries and the early cars`,
@@ -573,9 +593,11 @@ export const asianArticles: VehicleArticle[] = [
   },
   {
     slug: 'suzuki',
+    seoTitle: `Suzuki Grand Vitara and SX4 service`,
+    headline: `Suzuki mechanical repair in Wheat Ridge`,
     newWriteup: true,
     summary: `Suzuki made motorcycles before it made cars, and it left the U.S. car market after 2013. Grand Vitaras and SX4s still come in, as do Kizashi sedans. Sidekicks, Samurais, and Esteems need the same honest parts check before anything beyond oil, brakes, and cooling.`,
-    meta: `Suzuki repair in Wheat Ridge, CO, for Grand Vitara, SX4, and Kizashi models after the brand left the US car market.`,
+    meta: `Mechanical Suzuki repair in Wheat Ridge for Grand Vitara, SX4, and Kizashi after the brand left the US car market.`,
     sections: [
       {
         heading: `Motorcycles, then cars, then the 2013 U.S. exit`,
@@ -627,8 +649,10 @@ export const asianArticles: VehicleArticle[] = [
   },
   {
     slug: 'toyota',
+    seoTitle: `Toyota Camry, RAV4, and Tacoma service`,
+    headline: `Toyota mechanical repair, hybrids included`,
     summary: `Toyota grew into the world’s second-largest automaker, and hybrids show up on many of the cars we see. A RAV4 and a Camry can wear very different powertrains. The Prius name also covered a Prius C and a Prius V, which used to be sold. Tacoma and Tundra pickups sit on the truck side.`,
-    meta: `Toyota repair in Wheat Ridge, CO, for RAV4, Camry, Prius, Tacoma, and Tundra models, hybrids included.`,
+    meta: `Mechanical Toyota repair in Wheat Ridge for RAV4, Camry, Prius, Tacoma, and Tundra, including hybrids.`,
     sections: [
       {
         heading: `From a small firm to second in the world`,

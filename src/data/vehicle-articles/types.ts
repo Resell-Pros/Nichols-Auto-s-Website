@@ -12,6 +12,10 @@ export type VehicleTown = 'wheat-ridge' | 'arvada' | 'edgewater' | 'golden' | 'l
 
 export type VehicleArticle = {
   slug: string;
+  /** Document title before the site name suffix. Unique per make. */
+  seoTitle: string;
+  /** Visible H1. Unique per make, and not a copy of seoTitle. */
+  headline: string;
   summary: string;
   meta: string;
   /** The retired site had no page for this make. */
