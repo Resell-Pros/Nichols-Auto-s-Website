@@ -1,4 +1,5 @@
 import { serveGoogleReviews } from './google-reviews.mjs';
+import { isRepairFeedPage, serveRecentRepairs, withRepairStories } from './repair-feed.mjs';
 
 const APEX = 'https://nicholsautorepair.net';
 const LEGACY_HOSTS = new Set([
@@ -30,6 +31,15 @@ export default {
       return withSecurityHeaders(await serveGoogleReviews(request, env, ctx));
     }
 
-    return withSecurityHeaders(await env.ASSETS.fetch(request));
+    if (url.pathname === '/api/recent-repairs') {
+      return withSecurityHeaders(await serveRecentRepairs(request, env, ctx));
+    }
+
+    const asset = await env.ASSETS.fetch(request);
+    if (request.method === 'GET' && isRepairFeedPage(url.pathname)) {
+      return withSecurityHeaders(await withRepairStories(request, asset, env, ctx));
+    }
+
+    return withSecurityHeaders(asset);
   },
 };
