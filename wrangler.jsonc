@@ -15,5 +15,18 @@
     "not_found_handling": "404-page"
   },
   // Unused by `wrangler versions upload`. Kept so `wrangler preview` can still run.
-  "previews": {}
+  "previews": {},
+  "r2_buckets": [
+    {
+      "binding": "VEHICLE_PHOTOS",
+      "bucket_name": "nichols-vehicle-photos"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  },
+  // 09:00 UTC is 2:00 AM America/Denver during mountain standard time.
+  "triggers": {
+    "crons": ["0 9 * * *"]
+  }
 }

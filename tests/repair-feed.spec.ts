@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import worker from '../worker/index.mjs';
 import {
+  FEED_CACHE_VERSION,
   PUBLIC_REPAIR_STORIES_SQL,
   containsDisallowedPii,
   formatPublicStory,
@@ -154,7 +155,8 @@ test('a story publishes the vehicle and the scrubbed work, never the private col
     make: 'Chevrolet',
     model: 'Silverado 1500',
     title: '2018 Chevrolet Silverado 1500',
-    image: '/images/vehicles/chevrolet.webp',
+    image: '/images/workshop-hero.webp',
+    imageAlt: 'A vehicle inside the Nichols Auto Repair shop in Wheat Ridge',
   });
   const encoded = JSON.stringify(story);
   for (const secret of [...forbidden, '998877', 'jane@example.com', 'customer_name']) {
@@ -218,7 +220,8 @@ test('rendered cards escape markup and omit disallowed contact details', () => {
   const html = renderRepairGrid([story]);
   expect(html).toContain('2019 Ford F-150 &lt;script&gt;');
   expect(html).not.toContain('<script>');
-  expect(html).toContain('/images/vehicles/ford.webp');
+  expect(html).toContain('/images/workshop-hero.webp');
+  expect(html).not.toContain('/images/vehicles/ford.webp');
   const page = injectRepairMarkup(`<!doctype html><html><head></head><body><div data-recent-repairs data-limit="6"><!--recent-repairs--><p>fallback</p><!--/recent-repairs--></div></body></html>`, [story, story, story, story, story, story, story], 6);
   expect(page.injected).toBe(true);
   expect(page.html.match(/<article/g)).toHaveLength(6);
@@ -283,7 +286,7 @@ test('a successful query is cached for the day and a failure falls back to the s
   expect((await cached.json()).stories).toHaveLength(1);
   expect(calls).toBe(1);
 
-  store.delete('https://nicholsautorepair.net/api/recent-repairs?feed=v2');
+  store.delete(`https://nicholsautorepair.net/api/recent-repairs?feed=${FEED_CACHE_VERSION}`);
   const stale = await serveRecentRepairs(request, env, {}, query);
   expect(stale.headers.get('X-Repair-Feed')).toBe('stale');
   const body = await stale.text();
@@ -349,7 +352,7 @@ test('the homepage and repair stories page render the daily feed without private
     repairs: index === 0
       ? ['Replaced front brake pads and rotors', 'Oil and filter change']
       : ['Replaced the rear wheel bearing'],
-    image: index % 2 === 0 ? '/images/vehicles/honda.webp' : '/images/vehicles/subaru.webp',
+    image: index === 0 ? '/images/models/honda-civic.webp' : index % 2 === 0 ? '/images/vehicles/honda.webp' : '/images/vehicles/subaru.webp',
     imageAlt: 'Stock vehicle photo used by Nichols Auto Repair in Wheat Ridge',
   }));
   const stories = [
@@ -385,7 +388,7 @@ test('the homepage and repair stories page render the daily feed without private
   await expect(home).toContainText('2010 Honda Civic');
   await expect(home).toContainText('Replaced front brake pads and rotors');
   await expect(home).not.toContainText(/Jane Doe|888-555-0142|claims@|1HGCM82633A004352/);
-  await expect(home.locator('img').first()).toHaveAttribute('src', '/images/vehicles/honda.webp');
+  await expect(home.locator('img').first()).toHaveAttribute('src', '/images/models/honda-civic.webp');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 
   await page.getByRole('link', { name: 'See the repair stories' }).click();
