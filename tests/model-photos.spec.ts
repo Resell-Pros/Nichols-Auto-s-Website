@@ -380,8 +380,8 @@ test('an empty bucket gets a manifest for the models generated in that run', asy
   expect(manifest.slugs).toEqual(['volvo-xc90']);
   expect(manifest.files['volvo-xc90']).toBe('volvo-xc90.jpg');
   expect(deleted).toEqual(expect.arrayContaining([
-    `https://nicholsautorepair.net/api/recent-repairs?v=${FEED_CACHE_VERSION}`,
-    `https://nicholsautorepair.net/api/recent-repairs?feed=stale&v=${FEED_CACHE_VERSION}`,
+    `https://nicholsautorepair.net/api/recent-repairs?feed=${FEED_CACHE_VERSION}`,
+    `https://nicholsautorepair.net/api/recent-repairs?feed=stale-${FEED_CACHE_VERSION}`,
   ]));
   bucket.gets.length = 0;
   const loaded = await loadVehiclePhotoManifest({ VEHICLE_PHOTOS: bucket });
