@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import RecentRepairs from '../components/RecentRepairs.astro';
 import ShopHours from '../components/ShopHours.astro';
 import { loadShopSchedule } from '../data/hours';
 import { serviceAreaPath, serviceAreas } from '../data/service-areas';
@@ -175,6 +176,17 @@ const homeSchemas = [
       <li><h3>We diagnose it</h3><p>We inspect the complaint and explain what we find. A warning light is a starting point, not the name of the part.</p></li>
       <li><h3>You approve the work</h3><p>Nothing is replaced until you say so. Most repairs we finish include a 3-year / 36,000-mile warranty.</p></li>
     </ol>
+  </section>
+  <section class="section wrap" aria-labelledby="cars-worked-on">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">CARS WE WORKED ON</span>
+        <h2 id="cars-worked-on">Recent repairs from the shop</h2>
+      </div>
+      <p>A daily list of vehicles we finished in Wheat Ridge. Year, make, model, and the work. Names, phone numbers, and vehicle identifiers stay in the shop.</p>
+    </div>
+    <RecentRepairs limit={6} fallback="The daily list will show here when it is available. It does not include customer names, phone numbers, emails, addresses, VINs, or license plates." />
+    <p class="repair-feed-more"><a class="text-link" href="/repair-stories/">See the repair stories <Icon /></a></p>
   </section>
   <section class="section wrap">
     <div class="section-heading">

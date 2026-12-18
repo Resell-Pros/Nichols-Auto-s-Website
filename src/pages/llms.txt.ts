@@ -69,7 +69,7 @@ export const GET: APIRoute = async () => {
     lines.push(`- [${service.title}](${abs(`/services/${service.slug}/`)}): ${service.short}`);
   }
   lines.push(`- [Classic car repair](${abs('/classic-cars/')}): Thoughtful mechanical service for classic vehicles in Wheat Ridge, including carburetor adjustments and repair planning. The shop discusses the car, the symptoms, parts availability, and whether the work fits its current scope.`);
-  lines.push(`- [Repair stories](${abs('/repair-stories/')})`);
+  lines.push(`- [Repair stories](${abs('/repair-stories/')}): Recent cars worked on at the Wheat Ridge shop, with the year, make, model, and the repairs performed. Customer names, phone numbers, emails, addresses, VINs, and license plates are not published.`);
   for (const guide of guides) {
     lines.push(`- [${guide.title}](${abs(`/guides/${guide.slug}/`)}): ${guide.description}`);
   }

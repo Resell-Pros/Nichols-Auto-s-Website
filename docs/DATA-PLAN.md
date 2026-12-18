@@ -1,6 +1,8 @@
-# Future ShopKey / Neon / repair story integration
+# ShopKey / Neon / repair story integration
 
-This is a proposed architecture, not an implemented integration. ShopKey runs on the shop computer. The owner reports confirmed SQL access; the database engine, supported backup method, schema, authentication, network access, and vendor integration terms have not been inspected in this project.
+The website reads `shopkey_app.v_public_repair_stories` from the dedicated shopkey Neon database (`SHOPKEY_DATABASE_URL`) at `/api/recent-repairs`. The Worker selects only the posted date, vehicle year, make, model, and repair summary, then scrubs free-text notes before they are rendered. Customer, phone, email, address, VIN, plate, price, and invoice columns are not selected. The notes below remain the plan for backups and a private reporting copy. Publishing the scrubbed public view does not replace an off-machine ShopKey backup.
+
+ShopKey runs on the shop computer. The owner reports confirmed SQL access; the database engine, supported backup method, schema, authentication, network access, and vendor integration terms have not been inspected in this project.
 
 1. **Recoverability first.** Identify the engine/version and vendor-supported backup and restore process. Schedule off-machine backups with retention and failure alerts. Perform a restore test. A transformed SQL export into Neon is not proof that ShopKey can be restored.
 2. **Private reporting copy.** A scheduled job at the shop reads only what is needed using a read-only account and pushes to a private reporting store. Confirm whether source SQL requires transformation for Neon’s PostgreSQL engine. Use encrypted connections, protected credentials, resumable checkpoints, reconciliation and failure reporting. Do not expose the shop SQL server to the public internet or place source credentials in browser code.
@@ -8,4 +10,4 @@ This is a proposed architecture, not an implemented integration. ShopKey runs on
 4. **Separate publication store.** Only approved public fields pass into a distinct store or exported content file. Website build credentials must not read private customer/sales data. Validate a fixed schema and publish status; render text safely. Maintain a withdrawal/correction process.
 5. **Static publishing.** An approved-content event can trigger an Astro rebuild. Add story detail routes, relevant service links, and sitemap entries from the approved source. A nightly import does not require a nightly public post: publish when a story provides useful original information.
 
-No database schema or example customer repair has been invented. The Repair Stories page currently explains what is coming and provides general car care guides in a distinct section.
+The repair stories page publishes the scrubbed daily feed and keeps the general car care guides in a separate section. No example customer repair is stored in the site source.

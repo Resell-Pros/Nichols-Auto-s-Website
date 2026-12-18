@@ -127,7 +127,7 @@ test('classic car page uses the confirmed copy', async ({ page }) => {
 test('desktop and small-screen layouts fit without horizontal scrolling',async({page})=>{
  for(const width of [1440,901,851,768,390,320]){
   await page.setViewportSize({width,height:900});
-  for(const route of ['/','/contact/','/classic-cars/','/services/','/services/steering-suspension/','/services/brake-repair/','/vehicles/','/vehicles/european/mercedes-benz/']){
+  for(const route of ['/','/contact/','/classic-cars/','/repair-stories/','/services/','/services/steering-suspension/','/services/brake-repair/','/vehicles/','/vehicles/european/mercedes-benz/']){
    await page.goto(route);
    expect(await page.evaluate(()=>document.documentElement.scrollWidth),`${route} at ${width}px`).toBeLessThanOrEqual(width);
   }

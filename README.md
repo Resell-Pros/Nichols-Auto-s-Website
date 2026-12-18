@@ -34,7 +34,7 @@ Tests use the production build and start/stop their own preview server on port 4
 - Seventeen content pages plus a custom 404, robots.txt, and XML sitemap.
 - Six service detail pages and three general educational guides. Guides are clearly distinguished from actual customer repair stories. No fabricated reviews, repair histories, credentials, or ratings.
 - The contact form validates fields and prepares a `mailto:` email. It does not store inquiries, deliver email itself, or book appointments. A real appointment workflow is a separate integration.
-- No ShopKey access, Neon connection, database replication, analytics, or third-party embeds have been added.
+- The daily “Cars We Worked On” feed reads the public ShopKey view when `SHOPKEY_DATABASE_URL` is set on the website Worker. Local preview does not need that database. The pages stay up with an empty list when the secret is missing.
 - Preview builds default to `noindex, nofollow` and disallow crawling. This is indexing guidance, not access control; use hosting authentication for a private public preview.
 
 ## Before launch
@@ -54,6 +54,12 @@ The attempted save of `install_script` and `start_skill` could not be confirmed 
 ## Cloudflare Pages preview
 
 The website branch is `preview/website`. Configure Cloudflare Pages with build command `npm run build` and output directory `dist`, using the repository root. Enable preview deployments for this branch. Keep `SITE_LIVE` unset or `false` for previews. Do not attach or change the live domain until launch is approved. No Cloudflare account configuration is managed by this repository.
+
+## Cars we worked on
+
+`/api/recent-repairs` reads `shopkey_app.v_public_repair_stories` from the dedicated shopkey Neon database with `@neondatabase/serverless` over HTTP. The Worker selects the posted date, year, make, model, and repair summary, scrubs free-text notes, and caches the JSON for a day. A stale copy is kept for a week so a database outage can still serve the last good list. The homepage and `/repair-stories/` render that list in the HTML response. Stock photos come from `public/images/vehicles/*.webp`, with the shop photo as the fallback for a make that has no file.
+
+Set `SHOPKEY_DATABASE_URL` on the **website Worker** (`npx wrangler secret put SHOPKEY_DATABASE_URL`). Use the Neon **pooled** connection string. Do not put the URL in the repository. When the secret is absent, the endpoint returns `{ "updated": null, "stories": [] }` and the pages show their fallback.
 
 ## Google reviews
 
