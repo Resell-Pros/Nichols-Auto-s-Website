@@ -3,8 +3,10 @@ import { neon } from '@neondatabase/serverless';
 const MAX_STORIES = 24;
 const MAX_REPAIRS = 8;
 const QUERY_LIMIT = 80;
-const FRESH_URL = 'https://nicholsautorepair.net/api/recent-repairs';
-const STALE_URL = 'https://nicholsautorepair.net/api/recent-repairs?feed=stale';
+// Bump FEED_CACHE_VERSION whenever the make-to-image map changes so cached feed JSON is rebuilt.
+const FEED_CACHE_VERSION = 'v2';
+const FRESH_URL = `https://nicholsautorepair.net/api/recent-repairs?feed=${FEED_CACHE_VERSION}`;
+const STALE_URL = `https://nicholsautorepair.net/api/recent-repairs?feed=stale-${FEED_CACHE_VERSION}`;
 const DEFAULT_VEHICLE_IMAGE = '/images/workshop-hero.webp';
 const DEFAULT_VEHICLE_ALT = 'A vehicle inside the Nichols Auto Repair shop in Wheat Ridge';
 
@@ -23,12 +25,14 @@ const VEHICLE_SLUGS = [
   'honda', 'hyundai', 'infiniti', 'jeep', 'kia', 'land-rover', 'lexus', 'lincoln', 'mazda',
   'mercedes-benz', 'mercury', 'mini-cooper', 'mitsubishi', 'nissan', 'oldsmobile', 'plymouth',
   'pontiac', 'porsche', 'range-rover', 'saab', 'subaru', 'suzuki', 'toyota', 'volkswagen', 'volvo',
+  'buick', 'fiat', 'geo', 'gmc', 'hummer', 'isuzu', 'jaguar', 'ram', 'saturn', 'scion', 'tesla',
 ];
 
 const DISPLAY_NAMES = {
   bmw: 'BMW',
   gm: 'GM',
   'mini-cooper': 'MINI Cooper',
+  gmc: 'GMC',
   'mercedes-benz': 'Mercedes-Benz',
   'land-rover': 'Land Rover',
   'range-rover': 'Range Rover',
@@ -46,11 +50,9 @@ const EXTRA_ALIASES = {
   minicooper: 'mini-cooper',
   landrover: 'land-rover',
   rangerover: 'range-rover',
-  gmc: 'gm',
   'general motors': 'gm',
-  scion: 'toyota',
-  ram: 'dodge',
-  'dodge ram': 'dodge',
+  'gmc truck': 'gmc',
+  'dodge ram': 'ram',
 };
 
 const REPAIR_TERMS = [

@@ -182,8 +182,17 @@ test('vehicle makes map to stock photos, with a shop photo when no make file exi
   expect(resolveMake('Mercedes Benz')).toMatchObject({ display: 'Mercedes-Benz', image: '/images/vehicles/mercedes-benz.webp' });
   expect(resolveMake('MINI')).toMatchObject({ display: 'MINI Cooper', image: '/images/vehicles/mini-cooper.webp' });
   expect(resolveMake('Land Rover')).toMatchObject({ display: 'Land Rover', image: '/images/vehicles/land-rover.webp' });
-  expect(resolveMake('GMC')).toMatchObject({ display: 'GM', image: '/images/vehicles/gm.webp' });
-  expect(resolveMake('Tesla')?.image).toBe('/images/workshop-hero.webp');
+  expect(resolveMake('GMC')).toMatchObject({ display: 'GMC', image: '/images/vehicles/gmc.webp' });
+  expect(resolveMake('GMC Truck')).toMatchObject({ display: 'GMC', image: '/images/vehicles/gmc.webp' });
+  expect(resolveMake('General Motors')).toMatchObject({ display: 'GM', image: '/images/vehicles/gm.webp' });
+  expect(resolveMake('Ram')).toMatchObject({ display: 'Ram', image: '/images/vehicles/ram.webp' });
+  expect(resolveMake('Dodge Ram')).toMatchObject({ display: 'Ram', image: '/images/vehicles/ram.webp' });
+  expect(resolveMake('Scion')).toMatchObject({ display: 'Scion', image: '/images/vehicles/scion.webp' });
+  for (const make of ['Buick', 'Saturn', 'Hummer', 'Isuzu', 'Jaguar', 'Geo', 'Fiat']) {
+    expect(resolveMake(make)?.image).toBe(`/images/vehicles/${make.toLowerCase()}.webp`);
+  }
+  expect(resolveMake('Buick LeSabre')).toMatchObject({ display: 'Buick', image: '/images/vehicles/buick.webp' });
+  expect(resolveMake('Tesla')?.image).toBe('/images/vehicles/tesla.webp');
   expect(resolveMake('Tesla')?.display).toBe('Tesla');
 });
 
@@ -274,7 +283,7 @@ test('a successful query is cached for the day and a failure falls back to the s
   expect((await cached.json()).stories).toHaveLength(1);
   expect(calls).toBe(1);
 
-  store.delete('https://nicholsautorepair.net/api/recent-repairs');
+  store.delete('https://nicholsautorepair.net/api/recent-repairs?feed=v2');
   const stale = await serveRecentRepairs(request, env, {}, query);
   expect(stale.headers.get('X-Repair-Feed')).toBe('stale');
   const body = await stale.text();
