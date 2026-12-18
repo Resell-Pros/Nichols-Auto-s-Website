@@ -76,6 +76,15 @@ const schema={
  <meta name="twitter:image" content={new URL(shareImage, origin)}/>
  <script type="application/ld+json" set:html={JSON.stringify(schema)}/>
  {schemas?.map(item => <script type="application/ld+json" set:html={JSON.stringify(item)}/>)}
+ <!-- Google tag (gtag.js) -->
+ <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=GTM-W2DBPPP3"></script>
+ <script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'GTM-W2DBPPP3');
+ </script>
 </head>
 <body>
  <a class="skip-link" href="#main">Skip to content</a>
@@ -155,6 +164,42 @@ const schema={
       setMobileMenu(false);
       button.focus();
     }
+  });
+ </script>
+ <script is:inline>
+  function gtag_report_conversion(url) {
+   var called = false;
+   var callback = function () {
+    if (called) return;
+    called = true;
+    if (typeof(url) != 'undefined') {
+     window.location = url;
+    }
+   };
+   if (typeof gtag === 'function') {
+    gtag('event', 'conversion', {
+     'send_to': 'AW-18637055649/l9qkCNnpys8dEKHN67ZF',
+     'value': 1.0,
+     'currency': 'USD',
+     'event_callback': callback
+    });
+    setTimeout(callback, 600);
+   } else {
+    callback();
+   }
+   return false;
+  }
+
+  document.addEventListener('click', function (event) {
+   if (event.defaultPrevented || event.button !== 0) return;
+   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+   var node = event.target;
+   if (!node) return;
+   if (node.nodeType !== 1) node = node.parentElement;
+   var link = node && node.closest ? node.closest('a[href^="tel:"]') : null;
+   if (!link) return;
+   event.preventDefault();
+   gtag_report_conversion(link.href);
   });
  </script>
 </body>
