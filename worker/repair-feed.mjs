@@ -3,10 +3,28 @@ import { neon } from '@neondatabase/serverless';
 const MAX_STORIES = 24;
 const MAX_REPAIRS = 8;
 const QUERY_LIMIT = 80;
-const FRESH_URL = 'https://nicholsautorepair.net/api/recent-repairs';
-const STALE_URL = 'https://nicholsautorepair.net/api/recent-repairs?feed=stale';
+export const FEED_CACHE_VERSION = 'v3';
+const FRESH_URL = `https://nicholsautorepair.net/api/recent-repairs?v=${FEED_CACHE_VERSION}`;
+const STALE_URL = `https://nicholsautorepair.net/api/recent-repairs?feed=stale&v=${FEED_CACHE_VERSION}`;
+const MANIFEST_CACHE_URL = `https://nicholsautorepair.net/internal/vehicle-photo-manifest?v=${FEED_CACHE_VERSION}`;
+const MANIFEST_KEY = 'models/manifest.json';
+const MANIFEST_TTL_MS = 60_000;
 const DEFAULT_VEHICLE_IMAGE = '/images/workshop-hero.webp';
 const DEFAULT_VEHICLE_ALT = 'A vehicle inside the Nichols Auto Repair shop in Wheat Ridge';
+const MODEL_SLUG = /^[a-z0-9-]+$/;
+const MODEL_FILENAME = /^[a-z0-9-]+\.(webp|jpg|jpeg)$/;
+const MODEL_PATH = /^\/images\/models\/([a-z0-9-]+)\.(webp|jpg|jpeg)$/;
+export const DAILY_MODEL_PHOTO_LIMIT = 5;
+
+export const RECENT_MODEL_PHOTO_SQL = `
+SELECT vehicle_year, vehicle_make, vehicle_model
+FROM shopkey_app.v_public_repair_stories
+WHERE posted_date IS NOT NULL
+  AND vehicle_make IS NOT NULL
+  AND btrim(vehicle_make) <> ''
+ORDER BY posted_date DESC
+LIMIT 30
+`.trim();
 
 export const PUBLIC_REPAIR_STORIES_SQL = `
 SELECT posted_date, vehicle_year, vehicle_make, vehicle_model, repair_summary
@@ -425,6 +443,154 @@ export function resolveMake(value) {
   };
 }
 
+const MODEL_MAKE_ALIASES = {
+  chevy: 'chevrolet',
+  chev: 'chevrolet',
+  vw: 'volkswagen',
+  volkswagon: 'volkswagen',
+  volkswagan: 'volkswagen',
+  mercedes: 'mercedes-benz',
+  mb: 'mercedes-benz',
+  'mercedes benz': 'mercedes-benz',
+  mini: 'mini-cooper',
+  minicooper: 'mini-cooper',
+  'mini cooper': 'mini-cooper',
+  landrover: 'land-rover',
+  'land rover': 'land-rover',
+  rangerover: 'range-rover',
+  'range rover': 'range-rover',
+  'dodge ram': 'ram',
+  ram: 'ram',
+  'gmc truck': 'gmc',
+  gmc: 'gmc',
+  scion: 'toyota',
+  'general motors': 'gm',
+};
+
+const GENERIC_MODELS = new Set([
+  'pickup', 'truck', 'van', 'suv', 'sedan', 'cab and chassis', 'chassis', 'wagon', 'coupe',
+  'convertible', 'hatchback', 'crossover',
+]);
+
+const BLANK_MODELS = new Set(['unknown', 'n a', 'na', 'none', 'null', 'other', 'not specified']);
+
+const TRIM_PHRASES = [
+  'extended cab', 'crew cab', 'quad cab', 'supercrew', 'ex-l', 'limited', 'laramie', 'platinum',
+  'titanium', 'touring', 'premier', 'prestige', 'premium', 'luxury', 'denali', 'sport', 'base',
+  'ltz', 'slt', 'sel', 'sle', 'xlt', 'awd', '4wd', '2wd', 'fwd', 'rwd', '4x4', 'lx', 'ex', 'se',
+  'ls', 'lt', 'xl',
+];
+
+function hyphenSlug(value) {
+  return String(value ?? '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .replace(/-{2,}/g, '-');
+}
+
+function canonicalModel(value) {
+  return tidy(String(value ?? ''))
+    .toLowerCase()
+    .replace(/[–—]/g, '-')
+    .replace(/&/g, ' and ')
+    .replace(/[_/]+/g, ' ')
+    .replace(/\s*-\s*/g, '-')
+    .replace(/[^a-z0-9\s-]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function stripTrimTokens(model) {
+  let text = ` ${model} `;
+  for (let pass = 0; pass < 6; pass += 1) {
+    const next = TRIM_PHRASES.reduce((value, phrase) => {
+      const token = phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return value.replace(new RegExp(`\\s${token}\\s`, 'g'), ' ');
+    }, text).replace(/\s+/g, ' ');
+    if (next === text) break;
+    text = ` ${next.trim()} `;
+  }
+  return text.trim();
+}
+
+function modelRejected(value) {
+  if (!value || value === '-' || GENERIC_MODELS.has(value) || BLANK_MODELS.has(value)) return true;
+  const words = value.split(' ').filter(word => word && word !== 'and');
+  return words.length > 0 && words.every(word => GENERIC_MODELS.has(word));
+}
+
+export function normalizeModelSlug(make, model) {
+  const makeText = makeKey(make);
+  if (!makeText) return null;
+  let modelText = stripTrimTokens(canonicalModel(model));
+  if (modelRejected(modelText)) return null;
+
+  let makeSlug = MODEL_MAKE_ALIASES[makeText] || hyphenSlug(makeText);
+  if (!makeSlug) return null;
+
+  if (makeSlug === 'dodge' && modelText.split(' ')[0] === 'ram') {
+    makeSlug = 'ram';
+    modelText = modelText.split(' ').slice(1).join(' ');
+    if (modelRejected(modelText)) return null;
+  }
+  if (makeSlug === 'gmc' && modelText.split(' ')[0] === 'truck') {
+    modelText = modelText.split(' ').slice(1).join(' ');
+    if (modelRejected(modelText)) return null;
+  }
+
+  const modelSlug = hyphenSlug(modelText);
+  if (!modelSlug || !MODEL_SLUG.test(modelSlug) || !MODEL_SLUG.test(makeSlug)) return null;
+  return `${makeSlug}-${modelSlug}`;
+}
+
+export function normalizePhotoManifest(value) {
+  const source = value && typeof value === 'object' ? value : {};
+  const slugs = [];
+  const seen = new Set();
+  const addSlug = (entry) => {
+    const slug = String(entry ?? '').trim().toLowerCase();
+    if (!MODEL_SLUG.test(slug) || seen.has(slug)) return;
+    seen.add(slug);
+    slugs.push(slug);
+  };
+  if (Array.isArray(source.slugs)) {
+    for (const entry of source.slugs) addSlug(entry);
+  }
+  const files = {};
+  if (source.files && typeof source.files === 'object' && !Array.isArray(source.files)) {
+    for (const [key, name] of Object.entries(source.files)) {
+      const slug = String(key).trim().toLowerCase();
+      const filename = String(name ?? '').trim().toLowerCase();
+      if (!MODEL_SLUG.test(slug) || !MODEL_FILENAME.test(filename)) continue;
+      files[slug] = filename;
+      addSlug(slug);
+    }
+  }
+  slugs.sort((a, b) => a.localeCompare(b));
+  const version = Number.isInteger(source.version) && source.version > 0 ? source.version : 1;
+  const updatedAt = typeof source.updatedAt === 'string' ? source.updatedAt : null;
+  return { version, updatedAt, slugs, files };
+}
+
+function emptyManifest() {
+  return { version: 1, updatedAt: null, slugs: [], files: {} };
+}
+
+/**
+ * @param {{ slugs?: string[], files?: Record<string, string> } | null | undefined} manifest
+ * @param {string | null} slug
+ */
+export function filenameForModelSlug(manifest, slug) {
+  if (!slug || !MODEL_SLUG.test(slug) || !manifest || typeof manifest !== 'object') return null;
+  const files = manifest.files && typeof manifest.files === 'object' ? manifest.files : null;
+  const mapped = files && typeof files[slug] === 'string' ? files[slug].trim().toLowerCase() : '';
+  if (mapped && MODEL_FILENAME.test(mapped)) return mapped;
+  const slugs = Array.isArray(manifest.slugs) ? manifest.slugs : [];
+  if (slugs.some(entry => String(entry).trim().toLowerCase() === slug)) return `${slug}.webp`;
+  return null;
+}
+
 function resolveModel(value) {
   const cleaned = tidy(stripHonorifics(stripAddresses(stripPlates(stripPhones(stripVins(stripUrls(stripEmails(String(value ?? '')))))))));
   if (!cleaned || cleaned.length > 48 || containsDisallowedPii(cleaned)) return '';
@@ -441,16 +607,27 @@ function resolveModel(value) {
     .join('');
 }
 
-export function formatPublicStory(row) {
-  const make = resolveMake(field(row, 'vehicle_make'));
+/**
+ * @param {object} row
+ * @param {{ slugs?: string[], files?: Record<string, string>, version?: number, updatedAt?: string | null } | null} [manifest]
+ */
+export function formatPublicStory(row, manifest = null) {
+  const rawMake = field(row, 'vehicle_make');
+  const rawModel = field(row, 'vehicle_model');
+  const make = resolveMake(rawMake);
   if (!make) return null;
-  const model = resolveModel(field(row, 'vehicle_model'));
+  const model = resolveModel(rawModel);
   const year = cleanYear(field(row, 'vehicle_year'));
   const repairs = sanitizeRepairSummary(field(row, 'repair_summary'));
   if (!repairs.length) return null;
   const { postedDate, postedLabel } = formatPostedDate(field(row, 'posted_date'));
   const title = [year, make.display, model].filter(Boolean).join(' ');
   if (!title || containsDisallowedPii(title) || repairs.some(containsDisallowedPii)) return null;
+  const filename = filenameForModelSlug(manifest, normalizeModelSlug(rawMake, rawModel));
+  const image = filename ? `/images/models/${filename}` : DEFAULT_VEHICLE_IMAGE;
+  const imageAlt = filename
+    ? `${title}, the kind of vehicle serviced at Nichols Auto Repair in Wheat Ridge`
+    : DEFAULT_VEHICLE_ALT;
   return {
     postedDate,
     postedLabel,
@@ -459,17 +636,21 @@ export function formatPublicStory(row) {
     model,
     title,
     repairs,
-    image: make.image,
-    imageAlt: make.imageAlt,
+    image,
+    imageAlt,
   };
 }
 
-export function storiesFromRows(rows) {
+/**
+ * @param {unknown} rows
+ * @param {{ slugs?: string[], files?: Record<string, string> } | null} [manifest]
+ */
+export function storiesFromRows(rows, manifest = null) {
   const stories = [];
   const seen = new Set();
   if (!Array.isArray(rows)) return stories;
   for (const row of rows) {
-    const story = formatPublicStory(row);
+    const story = formatPublicStory(row, manifest);
     if (!story) continue;
     const key = [story.postedDate, story.title, ...story.repairs].join('|').toLowerCase();
     if (seen.has(key)) continue;
@@ -606,7 +787,8 @@ async function resolveFeed(env, ctx, query) {
 
   try {
     const rows = await query(env.SHOPKEY_DATABASE_URL);
-    const feed = { updated: new Date().toISOString().slice(0, 10), stories: storiesFromRows(rows) };
+    const manifest = await loadVehiclePhotoManifest(env);
+    const feed = { updated: new Date().toISOString().slice(0, 10), stories: storiesFromRows(rows, manifest) };
     const response = jsonResponse(feed, 'public, max-age=86400, stale-while-revalidate=86400');
     if (cache?.put) {
       const write = Promise.all([
@@ -663,4 +845,238 @@ export async function withRepairStories(request, response, env, ctx, query = que
   headers.set('Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400');
   const { html: next } = injectRepairMarkup(html, feed.stories, repairStoryLimit(url.pathname));
   return new Response(next, { status: response.status, statusText: response.statusText, headers });
+}
+
+const manifestMemory = new WeakMap();
+
+function manifestCacheKey() {
+  return new Request(MANIFEST_CACHE_URL);
+}
+
+async function readManifestCache() {
+  try {
+    const cache = cacheApi();
+    if (!cache?.match) return null;
+    const hit = await cache.match(manifestCacheKey());
+    if (!hit) return null;
+    return normalizePhotoManifest(await hit.json());
+  } catch {
+    return null;
+  }
+}
+
+async function writeManifestCache(manifest) {
+  try {
+    const cache = cacheApi();
+    if (!cache?.put) return;
+    if (typeof cache.delete === 'function') await cache.delete(manifestCacheKey()).catch(() => {});
+    await cache.put(manifestCacheKey(), new Response(JSON.stringify(manifest), {
+      headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'public, max-age=60',
+      },
+    }));
+  } catch {
+    // The next read falls through to R2 when the edge cache is unavailable.
+  }
+}
+
+async function deleteFeedCache() {
+  try {
+    const cache = cacheApi();
+    if (typeof cache?.delete !== 'function') return;
+    await cache.delete(freshKey());
+    await cache.delete(staleKey());
+  } catch {
+    // The versioned feed entry expires on its own.
+  }
+}
+
+function rememberManifest(bucket, manifest) {
+  if (bucket && typeof bucket === 'object') manifestMemory.set(bucket, { at: Date.now(), manifest });
+}
+
+async function readR2Json(object) {
+  if (!object) return null;
+  if (typeof object.json === 'function') return object.json();
+  if (typeof object.text === 'function') return JSON.parse(await object.text());
+  if (typeof object.arrayBuffer === 'function') {
+    return JSON.parse(new TextDecoder().decode(await object.arrayBuffer()));
+  }
+  throw new Error('Unreadable manifest');
+}
+
+export async function loadVehiclePhotoManifest(env) {
+  const bucket = env?.VEHICLE_PHOTOS;
+  if (!bucket || typeof bucket.get !== 'function') return emptyManifest();
+
+  const api = cacheApi();
+  if (api?.match) {
+    const fromCache = await readManifestCache();
+    if (fromCache) return fromCache;
+  } else {
+    const cached = manifestMemory.get(bucket);
+    if (cached && Date.now() - cached.at < MANIFEST_TTL_MS) return cached.manifest;
+  }
+
+  try {
+    const object = await bucket.get(MANIFEST_KEY);
+    const manifest = object ? normalizePhotoManifest(await readR2Json(object)) : emptyManifest();
+    if (api?.put) await writeManifestCache(manifest);
+    else rememberManifest(bucket, manifest);
+    return manifest;
+  } catch {
+    return manifestMemory.get(bucket)?.manifest || emptyManifest();
+  }
+}
+
+function modelPhotoHeaders(filename, object) {
+  const headers = new Headers();
+  headers.set('Content-Type', filename.endsWith('.webp') ? 'image/webp' : 'image/jpeg');
+  headers.set('Cache-Control', 'public, max-age=31536000, immutable');
+  const etag = object?.httpEtag || (object?.etag ? `"${String(object.etag).replace(/"/g, '')}"` : '');
+  if (etag) headers.set('ETag', etag);
+  return headers;
+}
+
+export async function serveModelPhoto(request, env) {
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
+  }
+  const match = new URL(request.url).pathname.match(MODEL_PATH);
+  if (!match) return new Response(null, { status: 404, headers: { 'Cache-Control': 'no-store' } });
+  const filename = `${match[1]}.${match[2]}`;
+  const bucket = env?.VEHICLE_PHOTOS;
+  if (!bucket || typeof bucket.get !== 'function') {
+    return new Response(null, { status: 404, headers: { 'Cache-Control': 'no-store' } });
+  }
+  try {
+    const key = `models/${filename}`;
+    const object = request.method === 'HEAD' && typeof bucket.head === 'function'
+      ? await bucket.head(key)
+      : await bucket.get(key);
+    if (!object) return new Response(null, { status: 404, headers: { 'Cache-Control': 'no-store' } });
+    const headers = modelPhotoHeaders(filename, object);
+    if (request.method === 'HEAD') return new Response(null, { status: 200, headers });
+    return new Response(object.body, { status: 200, headers });
+  } catch {
+    return new Response(null, { status: 404, headers: { 'Cache-Control': 'no-store' } });
+  }
+}
+
+export async function queryRecentModelPhotoRows(connectionString) {
+  const sql = neon(connectionString, {
+    readOnly: true,
+    fetchOptions: { signal: AbortSignal.timeout(8000) },
+  });
+  return sql.query(RECENT_MODEL_PHOTO_SQL);
+}
+
+export function decodeBase64Image(value) {
+  if (value instanceof Uint8Array) return value.byteLength ? value : null;
+  if (ArrayBuffer.isView(value)) {
+    const bytes = new Uint8Array(value.buffer, value.byteOffset, value.byteLength);
+    return bytes.byteLength ? bytes : null;
+  }
+  if (typeof value !== 'string') return null;
+  const base64 = value.replace(/^data:image\/[a-z0-9.+-]+;base64,/i, '').replace(/\s+/g, '');
+  if (!base64) return null;
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
+  return bytes.byteLength ? bytes : null;
+}
+
+function photoBindingsReady(env) {
+  return isDatabaseUrl(env?.SHOPKEY_DATABASE_URL)
+    && !!env?.VEHICLE_PHOTOS
+    && typeof env.VEHICLE_PHOTOS.get === 'function'
+    && typeof env.VEHICLE_PHOTOS.put === 'function'
+    && !!env?.AI
+    && typeof env.AI.run === 'function';
+}
+
+async function readManifestStrict(bucket) {
+  const object = await bucket.get(MANIFEST_KEY);
+  if (!object) return emptyManifest();
+  return normalizePhotoManifest(await readR2Json(object));
+}
+
+async function writePhotoManifest(bucket, manifest) {
+  await bucket.put(MANIFEST_KEY, JSON.stringify(manifest), {
+    httpMetadata: { contentType: 'application/json; charset=utf-8' },
+  });
+  rememberManifest(bucket, manifest);
+  await writeManifestCache(manifest);
+  await deleteFeedCache();
+}
+
+function modelPhotoPrompt(year, make, model) {
+  return `Photorealistic 3/4 front-angle outdoor photo of a ${year ? year + ' ' : ''}${make} ${model} parked on a clean asphalt pullout with Colorado Rocky Mountain foothills in the background, natural daylight, sharp automotive photography, blank license plate, no text, no watermarks.`;
+}
+
+export async function generateDailyModelPhotos(env, query = queryRecentModelPhotoRows) {
+  if (!photoBindingsReady(env)) {
+    console.log(JSON.stringify({ source: 'vehicle-model-photos', skipped: 'bindings' }));
+    return { skipped: 'bindings', generated: [], failed: [] };
+  }
+
+  let rows;
+  try {
+    rows = await query(env.SHOPKEY_DATABASE_URL);
+  } catch {
+    console.error('Model photo generation could not read repair stories');
+    throw new Error('Model photo generation could not read repair stories');
+  }
+  if (!Array.isArray(rows)) rows = [];
+
+  let manifest;
+  try {
+    manifest = await readManifestStrict(env.VEHICLE_PHOTOS);
+  } catch {
+    console.error('Model photo generation could not read the photo manifest');
+    throw new Error('Model photo generation could not read the photo manifest');
+  }
+
+  const known = new Set([...manifest.slugs, ...Object.keys(manifest.files)]);
+  const pending = [];
+  const seen = new Set();
+  for (const row of rows) {
+    const make = tidy(String(field(row, 'vehicle_make') ?? ''));
+    const model = tidy(String(field(row, 'vehicle_model') ?? ''));
+    const slug = normalizeModelSlug(make, model);
+    if (!slug || seen.has(slug) || known.has(slug)) continue;
+    seen.add(slug);
+    pending.push({ slug, year: cleanYear(field(row, 'vehicle_year')), make, model });
+    if (pending.length === DAILY_MODEL_PHOTO_LIMIT) break;
+  }
+
+  const generated = [];
+  const failed = [];
+  for (const item of pending) {
+    try {
+      const aiRes = await env.AI.run('@cf/black-forest-labs/flux-1-schnell', {
+        prompt: modelPhotoPrompt(item.year, item.make, item.model),
+        steps: 4,
+      });
+      const bytes = decodeBase64Image(aiRes?.image);
+      if (!bytes) throw new Error('Workers AI returned no image');
+      await env.VEHICLE_PHOTOS.put(`models/${item.slug}.jpg`, bytes, {
+        httpMetadata: { contentType: 'image/jpeg' },
+      });
+      manifest.files[item.slug] = `${item.slug}.jpg`;
+      if (!manifest.slugs.includes(item.slug)) manifest.slugs.push(item.slug);
+      manifest.slugs.sort((a, b) => a.localeCompare(b));
+      manifest.updatedAt = new Date().toISOString();
+      manifest.version = manifest.version || 1;
+      await writePhotoManifest(env.VEHICLE_PHOTOS, manifest);
+      generated.push(item.slug);
+    } catch {
+      failed.push(item.slug);
+      console.error(JSON.stringify({ source: 'vehicle-model-photos', slug: item.slug, error: 'generation failed' }));
+    }
+  }
+
+  console.log(JSON.stringify({ source: 'vehicle-model-photos', scanned: rows.length, generated, failed }));
+  return { skipped: false, generated, failed, scanned: rows.length };
 }

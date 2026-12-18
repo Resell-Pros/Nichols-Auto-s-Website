@@ -1,5 +1,11 @@
 import { serveGoogleReviews } from './google-reviews.mjs';
-import { isRepairFeedPage, serveRecentRepairs, withRepairStories } from './repair-feed.mjs';
+import {
+  generateDailyModelPhotos,
+  isRepairFeedPage,
+  serveModelPhoto,
+  serveRecentRepairs,
+  withRepairStories,
+} from './repair-feed.mjs';
 
 const APEX = 'https://nicholsautorepair.net';
 const LEGACY_HOSTS = new Set([
@@ -35,11 +41,29 @@ export default {
       return withSecurityHeaders(await serveRecentRepairs(request, env, ctx));
     }
 
+    if (url.pathname === '/images/models' || url.pathname.startsWith('/images/models/')) {
+      return withSecurityHeaders(await serveModelPhoto(request, env));
+    }
+
     const asset = await env.ASSETS.fetch(request);
     if (request.method === 'GET' && isRepairFeedPage(url.pathname)) {
       return withSecurityHeaders(await withRepairStories(request, asset, env, ctx));
     }
 
     return withSecurityHeaders(asset);
+  },
+
+  async scheduled(event, env, ctx) {
+    // A function here is a test double. Deployed env vars are strings, so production uses the ShopKey query.
+    const query = typeof env?.queryRecentModelPhotoRows === 'function' ? env.queryRecentModelPhotoRows : undefined;
+    const work = generateDailyModelPhotos(env, query);
+    if (typeof ctx?.waitUntil === 'function') ctx.waitUntil(work);
+    const result = await work;
+    console.log(JSON.stringify({
+      source: 'vehicle-model-photos',
+      cron: event?.cron ?? null,
+      generated: result?.generated?.length ?? 0,
+    }));
+    return result;
   },
 };
