@@ -140,7 +140,7 @@ const schemas = [{
       <p class="specials-address"><Icon name="pin" /> <span>{shop.street} · {shop.city}</span></p>
     </div>
     <div class="specials-photo">
-      <img src={image} alt={imageAlt} width="1400" height="860" fetchpriority="high" decoding="async" />
+      <img src={image} srcset="/images/shop/specials-brakes-480.webp 480w, /images/shop/specials-brakes-640.webp 640w, /images/shop/specials-brakes-768.webp 768w, /images/shop/specials-brakes-960.webp 960w, /images/shop/specials-brakes-1100.webp 1100w, /images/shop/specials-brakes.webp 1400w" sizes="(max-width: 456px) 456px, (max-width: 980px) 100vw, (max-width: 1100px) 900px, 970px" alt={imageAlt} width="1400" height="860" fetchpriority="high" decoding="async" />
     </div>
   </section>
 
