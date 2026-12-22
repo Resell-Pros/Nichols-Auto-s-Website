@@ -364,6 +364,18 @@ form.addEventListener('submit', async event => {
         : 'We couldn’t confirm your booking. Try again or call the shop.';
       throw new Error(message);
     }
+    if (response.ok && result.ok) {
+      try {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'appointment_request', {
+            event_category: 'lead',
+            event_label: 'appointments_form',
+          });
+        }
+      } catch {
+        // Confirmation still shows if analytics is unavailable or throws.
+      }
+    }
     showConfirmation(submittedAt, result.ends_at, pending.id, result.needs_confirmation);
   } catch (error) {
     fields.disabled = false;

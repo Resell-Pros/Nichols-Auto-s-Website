@@ -587,3 +587,121 @@ test('same-day limited services direct customers to call and a mixed request sho
  await expect(time).toBeEnabled();
  await expect(time.locator('option')).toHaveText(['Select a time', '9:30 AM']);
 });
+
+test('appointment_request fires only after a successful booking', async ({ page }) => {
+ const slot = { local_date: '2027-01-29', starts_at: '2027-01-29T15:30:00.000Z' };
+ let outcome: 'fail' | 'taken' | 'ok' = 'fail';
+ let posts = 0;
+ await page.route('https://www.googletagmanager.com/**', route => route.abort());
+ await page.route('https://challenges.cloudflare.com/turnstile/v0/api.js?*', route => route.fulfill({
+  contentType: 'text/javascript',
+  body: "window.turnstile={render:()=> 'test-widget',getResponse:()=> window.__bookingToken,reset:()=>{}}",
+ }));
+ await page.route(url => url.origin === 'https://resellpros.com' && url.pathname === '/api/appointments/online', async route => {
+  const headers = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Content-Type',
+   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS' };
+  if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
+  if (route.request().method() === 'GET') {
+   if (new URL(route.request().url()).searchParams.get('view') === 'hours') return route.fulfill({ headers, json: { ok: true, hours: [] } });
+   return route.fulfill({ headers, json: { ok: true, site_key: 'test', slots: [slot] } });
+  }
+  posts++;
+  if (outcome === 'taken') return route.fulfill({ headers, status: 409, json: { ok: false, error: 'slot_taken' } });
+  if (outcome === 'fail') return route.fulfill({ headers, status: 500, json: { ok: false } });
+  return route.fulfill({ headers, status: 201, json: { ok: true, ends_at: '2027-01-29T16:30:00.000Z', needs_confirmation: true } });
+ });
+ const events = () => page.evaluate(() => (window as Window & { __appointmentEvents?: unknown[][] }).__appointmentEvents ?? []);
+ const watchGtag = () => page.evaluate(() => {
+  const recorded: unknown[][] = [];
+  (window as Window & { __appointmentEvents?: unknown[][] }).__appointmentEvents = recorded;
+  window.gtag = (...args: unknown[]) => { recorded.push(args); };
+ });
+ const fillBooking = async () => {
+  await page.getByLabel('First name').fill('Website test');
+  await page.getByLabel('Last name').fill('Example');
+  await page.getByLabel('Phone number').fill('3035550100');
+  await page.getByLabel('Email', { exact: true }).fill('driver@example.com');
+  await page.getByRole('checkbox', { name: 'Oil Change', exact: true }).check();
+  await page.getByRole('combobox', { name: 'Visit preference', exact: true }).selectOption('wait');
+  await page.getByRole('radio', { name: 'Friday, January 29, 2027', exact: true }).check();
+  await page.getByRole('combobox', { name: 'Time', exact: true }).selectOption(slot.starts_at);
+ };
+ await page.goto('/appointments/');
+ await watchGtag();
+ await page.getByRole('button', { name: 'Request appointment' }).click();
+ await expect(page.getByLabel('First name')).toBeFocused();
+ expect(posts).toBe(0);
+ expect(await events()).toEqual([]);
+
+ await fillBooking();
+ await page.getByRole('button', { name: 'Request appointment' }).click();
+ await expect(page.getByRole('status')).toContainText('Complete the verification before booking.');
+ expect(posts).toBe(0);
+ expect(await events()).toEqual([]);
+
+ await page.evaluate(() => { (window as Window & { __bookingToken?: string }).__bookingToken = 'test-token'; });
+ await page.getByRole('button', { name: 'Request appointment' }).click();
+ await expect(page.getByRole('status')).toContainText('We couldn’t confirm your booking.');
+ await expect(page.getByRole('heading', { name: 'Appointment request received.' })).toHaveCount(0);
+ expect(posts).toBe(1);
+ expect(await events()).toEqual([]);
+
+ outcome = 'taken';
+ await page.getByRole('button', { name: 'Request appointment' }).click();
+ await expect(page.getByRole('status')).toContainText('That time is no longer available.');
+ expect(posts).toBe(2);
+ expect(await events()).toEqual([]);
+
+ outcome = 'ok';
+ await page.getByRole('radio', { name: 'Friday, January 29, 2027', exact: true }).check();
+ await page.getByRole('combobox', { name: 'Time', exact: true }).selectOption(slot.starts_at);
+ await page.getByRole('button', { name: 'Request appointment' }).click();
+ await expect(page.getByRole('heading', { name: 'Appointment request received.' })).toBeVisible();
+ expect(posts).toBe(3);
+ expect(await events()).toEqual([
+  ['event', 'appointment_request', { event_category: 'lead', event_label: 'appointments_form' }],
+ ]);
+
+ await page.goto('/appointments/');
+ await page.evaluate(() => {
+  (window as Window & { __bookingToken?: string }).__bookingToken = 'test-token';
+  window.gtag = () => { throw new Error('analytics blocked'); };
+ });
+ await fillBooking();
+ await page.getByRole('button', { name: 'Request appointment' }).click();
+ await expect(page.getByRole('heading', { name: 'Appointment request received.' })).toBeVisible();
+ expect(posts).toBe(4);
+});
+
+test('tel link click fires the Ads conversion and the GA4 phone_call_click event', async ({ page }) => {
+ const pageErrors: string[] = [];
+ page.on('pageerror', error => pageErrors.push(error.message));
+ await page.route('https://www.googletagmanager.com/**', route => route.abort());
+ await page.goto('/');
+ await page.evaluate(() => {
+  const recorded: unknown[][] = [];
+  (window as Window & { __telEvents?: unknown[][] }).__telEvents = recorded;
+  window.gtag = (command: string, eventName: string, params?: Record<string, unknown>) => {
+   recorded.push([command, eventName, params ? {
+    send_to: params.send_to,
+    event_category: params.event_category,
+    event_label: params.event_label,
+    value: params.value,
+    currency: params.currency,
+   } : undefined]);
+   if (params && typeof params.event_callback === 'function') (params.event_callback as () => void)();
+  };
+ });
+ const call = page.locator('header a[href="tel:+13034211414"]');
+ await expect(call).toHaveAttribute('href', 'tel:+13034211414');
+ await call.click();
+ await expect.poll(() => page.evaluate(() => (window as Window & { __telEvents?: unknown[][] }).__telEvents ?? [])).toEqual([
+  ['event', 'conversion', { send_to: 'AW-18637055649/l9qkCNnpys8dEKHN67ZF', value: 1, currency: 'USD' }],
+  ['event', 'phone_call_click', { send_to: 'G-8K6R2S9C0M', event_category: 'lead', event_label: 'tel_link' }],
+ ]);
+ expect(pageErrors).toEqual([]);
+ await expect(page.locator('main h1')).toBeVisible();
+ await page.goto('/contact/');
+ await expect(page).toHaveURL(/\/contact\//);
+ await expect(page.locator('main h1')).toBeVisible();
+});

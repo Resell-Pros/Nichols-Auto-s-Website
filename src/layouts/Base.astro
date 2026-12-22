@@ -184,6 +184,11 @@ const schema={
      'currency': 'USD',
      'event_callback': callback
     });
+    gtag('event', 'phone_call_click', {
+     send_to: 'G-8K6R2S9C0M',
+     event_category: 'lead',
+     event_label: 'tel_link',
+    });
     setTimeout(callback, 600);
    } else {
     callback();
