@@ -15,17 +15,6 @@ const DEFAULT_VEHICLE_ALT = 'A vehicle inside the Nichols Auto Repair shop in Wh
 const MODEL_SLUG = /^[a-z0-9-]+$/;
 const MODEL_FILENAME = /^[a-z0-9-]+\.(webp|jpg|jpeg)$/;
 const MODEL_PATH = /^\/images\/models\/([a-z0-9-]+)\.(webp|jpg|jpeg)$/;
-export const DAILY_MODEL_PHOTO_LIMIT = 5;
-
-export const RECENT_MODEL_PHOTO_SQL = `
-SELECT vehicle_year, vehicle_make, vehicle_model
-FROM shopkey_app.v_public_repair_stories
-WHERE posted_date IS NOT NULL
-  AND vehicle_make IS NOT NULL
-  AND btrim(vehicle_make) <> ''
-ORDER BY posted_date DESC
-LIMIT 30
-`.trim();
 
 export const PUBLIC_REPAIR_STORIES_SQL = `
 SELECT posted_date, vehicle_year, vehicle_make, vehicle_model, repair_summary
@@ -881,17 +870,6 @@ async function writeManifestCache(manifest) {
   }
 }
 
-async function deleteFeedCache() {
-  try {
-    const cache = cacheApi();
-    if (typeof cache?.delete !== 'function') return;
-    await cache.delete(freshKey());
-    await cache.delete(staleKey());
-  } catch {
-    // The versioned feed entry expires on its own.
-  }
-}
-
 function rememberManifest(bucket, manifest) {
   if (bucket && typeof bucket === 'object') manifestMemory.set(bucket, { at: Date.now(), manifest });
 }
@@ -962,121 +940,4 @@ export async function serveModelPhoto(request, env) {
   } catch {
     return new Response(null, { status: 404, headers: { 'Cache-Control': 'no-store' } });
   }
-}
-
-export async function queryRecentModelPhotoRows(connectionString) {
-  const sql = neon(connectionString, {
-    readOnly: true,
-    fetchOptions: { signal: AbortSignal.timeout(8000) },
-  });
-  return sql.query(RECENT_MODEL_PHOTO_SQL);
-}
-
-export function decodeBase64Image(value) {
-  if (value instanceof Uint8Array) return value.byteLength ? value : null;
-  if (ArrayBuffer.isView(value)) {
-    const bytes = new Uint8Array(value.buffer, value.byteOffset, value.byteLength);
-    return bytes.byteLength ? bytes : null;
-  }
-  if (typeof value !== 'string') return null;
-  const base64 = value.replace(/^data:image\/[a-z0-9.+-]+;base64,/i, '').replace(/\s+/g, '');
-  if (!base64) return null;
-  const binary = atob(base64);
-  const bytes = new Uint8Array(binary.length);
-  for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
-  return bytes.byteLength ? bytes : null;
-}
-
-function photoBindingsReady(env) {
-  return isDatabaseUrl(env?.SHOPKEY_DATABASE_URL)
-    && !!env?.VEHICLE_PHOTOS
-    && typeof env.VEHICLE_PHOTOS.get === 'function'
-    && typeof env.VEHICLE_PHOTOS.put === 'function'
-    && !!env?.AI
-    && typeof env.AI.run === 'function';
-}
-
-async function readManifestStrict(bucket) {
-  const object = await bucket.get(MANIFEST_KEY);
-  if (!object) return emptyManifest();
-  return normalizePhotoManifest(await readR2Json(object));
-}
-
-async function writePhotoManifest(bucket, manifest) {
-  await bucket.put(MANIFEST_KEY, JSON.stringify(manifest), {
-    httpMetadata: { contentType: 'application/json; charset=utf-8' },
-  });
-  rememberManifest(bucket, manifest);
-  await writeManifestCache(manifest);
-  await deleteFeedCache();
-}
-
-function modelPhotoPrompt(year, make, model) {
-  return `Photorealistic 3/4 front-angle outdoor photo of a ${year ? year + ' ' : ''}${make} ${model} parked on a clean asphalt pullout with Colorado Rocky Mountain foothills in the background, natural daylight, sharp automotive photography, blank license plate, no text, no watermarks.`;
-}
-
-export async function generateDailyModelPhotos(env, query = queryRecentModelPhotoRows) {
-  if (!photoBindingsReady(env)) {
-    console.log(JSON.stringify({ source: 'vehicle-model-photos', skipped: 'bindings' }));
-    return { skipped: 'bindings', generated: [], failed: [] };
-  }
-
-  let rows;
-  try {
-    rows = await query(env.SHOPKEY_DATABASE_URL);
-  } catch {
-    console.error('Model photo generation could not read repair stories');
-    throw new Error('Model photo generation could not read repair stories');
-  }
-  if (!Array.isArray(rows)) rows = [];
-
-  let manifest;
-  try {
-    manifest = await readManifestStrict(env.VEHICLE_PHOTOS);
-  } catch {
-    console.error('Model photo generation could not read the photo manifest');
-    throw new Error('Model photo generation could not read the photo manifest');
-  }
-
-  const known = new Set([...manifest.slugs, ...Object.keys(manifest.files)]);
-  const pending = [];
-  const seen = new Set();
-  for (const row of rows) {
-    const make = tidy(String(field(row, 'vehicle_make') ?? ''));
-    const model = tidy(String(field(row, 'vehicle_model') ?? ''));
-    const slug = normalizeModelSlug(make, model);
-    if (!slug || seen.has(slug) || known.has(slug)) continue;
-    seen.add(slug);
-    pending.push({ slug, year: cleanYear(field(row, 'vehicle_year')), make, model });
-    if (pending.length === DAILY_MODEL_PHOTO_LIMIT) break;
-  }
-
-  const generated = [];
-  const failed = [];
-  for (const item of pending) {
-    try {
-      const aiRes = await env.AI.run('@cf/black-forest-labs/flux-1-schnell', {
-        prompt: modelPhotoPrompt(item.year, item.make, item.model),
-        steps: 4,
-      });
-      const bytes = decodeBase64Image(aiRes?.image);
-      if (!bytes) throw new Error('Workers AI returned no image');
-      await env.VEHICLE_PHOTOS.put(`models/${item.slug}.jpg`, bytes, {
-        httpMetadata: { contentType: 'image/jpeg' },
-      });
-      manifest.files[item.slug] = `${item.slug}.jpg`;
-      if (!manifest.slugs.includes(item.slug)) manifest.slugs.push(item.slug);
-      manifest.slugs.sort((a, b) => a.localeCompare(b));
-      manifest.updatedAt = new Date().toISOString();
-      manifest.version = manifest.version || 1;
-      await writePhotoManifest(env.VEHICLE_PHOTOS, manifest);
-      generated.push(item.slug);
-    } catch {
-      failed.push(item.slug);
-      console.error(JSON.stringify({ source: 'vehicle-model-photos', slug: item.slug, error: 'generation failed' }));
-    }
-  }
-
-  console.log(JSON.stringify({ source: 'vehicle-model-photos', scanned: rows.length, generated, failed }));
-  return { skipped: false, generated, failed, scanned: rows.length };
 }
