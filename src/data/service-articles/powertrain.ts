@@ -167,33 +167,47 @@ export const powertrainArticles: ServiceArticle[] = [
   },
   {
     slug: 'check-engine',
-    seoTitle: 'Check engine light diagnosis in Wheat Ridge',
-    headline: 'Check engine light diagnosis in Wheat Ridge',
-    metaDescription: 'Check engine light diagnosis in Wheat Ridge at Nichols Auto Repair. An engine check light can stay steady or flash. Oxygen sensors, fuel caps, coils, and airflow.',
+    seoTitle: 'Check engine light on? What to do next',
+    headline: 'My check engine light is on. What should I do?',
+    metaDescription: 'Check engine light on? Learn steady vs. flashing urgency, common symptoms, and how ASE-certified technicians find the real cause at Nichols Auto Repair.',
     imageAlt: 'Instrument cluster with the check engine lamp illuminated',
     imageCaption: 'Check engine lamp on the instrument cluster',
-    summary: 'Check engine light diagnosis in Wheat Ridge starts from a lamp that can involve drivability, the electrical system, or emissions. A steady lamp and a flashing lamp are not the same urgency.',
+    summary: 'If your check engine light just came on, start with whether it is steady or flashing. A steady lamp still needs a diagnosis soon. A flashing lamp means pull over safely. ASE-certified technicians at Nichols Auto Repair test for the real root cause instead of reading a trouble code and guessing at parts.',
+    heroCtaLabel: 'Schedule Diagnostics',
+    heroCallLabel: 'Call 303-421-1414',
     sections: [
       {
-        heading: 'A steady lamp and a flashing lamp',
+        heading: 'Steady light or flashing light',
         paragraphs: [
-          ['The check engine light reports a fault in drivability, electrical systems, or emissions, often before the car feels obviously wrong. Ford, Honda, and every other make use the same idea: the lamp comes on when the monitors see a problem.'],
-          ['A steady light is usually the less urgent of the two. It still needs a diagnosis soon, so a small fault does not grow. A flashing light means a serious problem that can lead to severe engine damage. Pull over and shut the engine down, then have the car brought in. Drivers from ', { label: 'Wheat Ridge', href: '/service-areas/wheat-ridge/' }, ', ', { label: 'Golden', href: '/service-areas/golden/' }, ', and ', { label: 'Edgewater', href: '/service-areas/edgewater/' }, ' should not wait on a flashing lamp. ', { label: 'Arvada', href: '/service-areas/arvada/' }, ' and ', { label: 'Lakewood', href: '/service-areas/lakewood/' }, ' are the same diagnosis.'],
+          ['The check engine light is the car asking for attention. It can come on for a small emissions leak, a misfire, a sensor circuit, or a fault you can already feel. Ford, Honda, and other makes use the same warning: the lamp lights when a monitor sees a problem.'],
+          ['A steady light is usually the less urgent of the two. You can often drive gently to the shop, but do not ignore it. A small fault can grow, fuel economy can drop, and a later emissions test can fail. A flashing light is different. It often means a severe misfire that can damage the catalytic converter. Ease off, pull over where it is safe, and shut the engine down. Then call or arrange a tow rather than continuing the trip.'],
         ],
       },
       {
-        heading: 'Oxygen sensor, fuel cap, and catalytic converter',
+        heading: 'Symptoms that often show up with the lamp',
         paragraphs: [
-          ['An oxygen sensor reads oxygen in the exhaust. A bad reading leans the fuel control the wrong way, which shows up as lower fuel economy and higher emissions.'],
-          ['A loose or damaged fuel cap is a common cause, and it often sets the lamp right after a fill-up. We check the cap before we replace a vapor-system part.'],
-          ['The catalytic converter turns harmful exhaust gases into less harmful ones. Heavy carbon buildup, or an engine problem left running, can ruin it. We do converter work after we identify the cause upstream, so a new converter is not asked to clean up an engine that is still misfiring.'],
+          ['Some cars feel normal when the light first appears. Others already hesitate, idle roughly, lose power, smell like fuel, or use more gas than usual. Write down when the lamp came on, whether it stays on or flashes, and what the engine was doing. Those notes help the diagnosis start in the right system.'],
+        ],
+        items: [
+          ['The lamp is steady, and the car still drives about the same'],
+          ['The lamp is flashing, or the engine shakes, stumbles, or loses power'],
+          ['The light came on right after a fill-up'],
+          ['The idle is rough, acceleration is weak, or the engine is hard to start'],
+          ['Fuel economy dropped, or the exhaust smells unusual'],
+          ['The problem comes and goes, including electrical or intermittent faults'],
         ],
       },
       {
-        heading: 'Coils, spark plugs, and the mass airflow sensor',
+        heading: 'What to expect at Nichols Auto Repair',
         paragraphs: [
-          ['The ignition coil delivers the electrical charge to the spark plugs. When a coil or a plug fails, the engine misfires, performance falls off, and emissions rise. That path is shared with ', { label: 'fuel and ignition service', href: '/services/fuel-ignition/' }, ' when the miss is the complaint and the lamp is only how you noticed it.'],
-          ['The mass airflow sensor measures air entering the engine. A faulty reading can cause a rough idle, weak acceleration, and hard starting. The stored code names the circuit. We test to see whether the sensor, the wiring, or the engine the sensor is watching is what failed. We can still do scheduled maintenance and engine repair when the lamp was only the first thing you saw.'],
+          ['Tell us what you noticed. ASE-certified technicians retrieve the stored code and the conditions recorded with it, then test the circuit, sensor, or mechanical system the code points toward. The goal is the real root cause. A code reader can name a system. It does not, by itself, prove which part failed.'],
+          ['You hear what the tests found and what we recommend before parts are replaced. If you want the technical OBD-II process, live-data checks, and system testing in more detail, see ', { label: 'engine diagnostics and OBD-II testing', href: '/services/engine-light/' }, '. Related ignition or fuel complaints are covered with ', { label: 'fuel and ignition service', href: '/services/fuel-ignition/' }, ' when the miss is the main concern.'],
+        ],
+      },
+      {
+        heading: 'Common reasons the light comes on',
+        paragraphs: [
+          ['A loose or damaged fuel cap is common, especially right after refueling, and it is checked before other vapor-system parts are replaced. Oxygen sensors, ignition coils, spark plugs, airflow readings, vacuum leaks, and catalytic converter faults are other frequent paths. An emissions-related lamp can stay on even when the car still feels drivable. Electrical and intermittent problems may not repeat in the bay on the first try, so the notes you bring matter.'],
         ],
       },
     ],
@@ -201,22 +215,39 @@ export const powertrainArticles: ServiceArticle[] = [
     faqs: [
       {
         question: 'What is the difference between a steady light and a flashing light?',
-        answer: ['A steady light usually means a fault that should be diagnosed promptly, before it grows. A flashing light means a serious problem that can damage the engine. Pull over and have the car brought in.'],
+        answer: ['A steady light usually means a fault that should be diagnosed promptly, before it grows. A flashing light means a serious problem that can damage the engine or the catalytic converter. Pull over safely and have the car checked.'],
       },
       {
-        question: 'Can a loose gas cap turn the light on?',
-        answer: ['Yes. A loose or damaged fuel cap is a common cause, often right after refueling. We check the cap before we replace other evaporative parts.'],
+        question: 'What affects check engine light diagnostic cost?',
+        answer: ['Cost depends on the vehicle, which systems have to be tested, whether the fault is present during the visit, and whether wiring, emissions, ignition, fuel, or mechanical checks are needed after the code is read. We explain the diagnostic plan before extra testing. This page does not list a fixed price.'],
       },
       {
-        question: 'What does an oxygen sensor fault change?',
-        answer: ['The sensor measures oxygen in the exhaust so the engine can meter fuel. A bad reading can lower fuel economy and raise emissions. The sensor is tested before it is replaced.'],
+        question: 'What is included in a diagnostic inspection?',
+        answer: ['A diagnostic inspection starts with your description of the lamp and any symptoms. We retrieve stored codes and freeze-frame data, look at related live readings, and test the system involved so the finding is the cause, not only the code. You get an explanation of what failed and what repair, if any, is recommended.'],
       },
       {
-        question: 'How do coils and the airflow sensor show up?',
-        answer: ['A failed ignition coil or spark plug misfires, hurts performance, and raises emissions. A mass airflow sensor that reads wrong can roughen the idle, weaken acceleration, and make the engine hard to start.'],
+        question: 'What is the difference between a free code scan and a professional diagnostic?',
+        answer: ['A free or parts-store code scan usually only reads the stored trouble code. That code names a system or condition. A professional diagnostic uses the code as a starting point, then tests sensors, wiring, and related systems to confirm the failed part before a repair is recommended.'],
+      },
+      {
+        question: 'Can a check engine light be emissions-related?',
+        answer: ['Yes. Oxygen sensors, the catalytic converter, evaporative leaks, a loose fuel cap, and misfires can all set an emissions-related lamp. The car may still run, but a later inspection can fail until the cause is repaired. Bring any failed-test report if you have one.'],
+      },
+      {
+        question: 'What affects diagnostic turnaround time?',
+        answer: ['Turnaround depends on whether the fault is present, how many systems have to be tested, whether the problem is intermittent, parts or information needed for the vehicle, and shop workload that day. We do not promise a fixed timeframe. Ask when you schedule so we can talk through the visit.'],
+      },
+      {
+        question: 'Can you diagnose electrical and intermittent engine issues?',
+        answer: ['Yes. Some lamps come from wiring, connectors, charging faults, or a problem that only appears when the engine is hot, cold, or under load. Tell us when it happens. Intermittent faults can take longer because the condition has to be reproduced or captured in the recorded data.'],
+      },
+      {
+        question: 'Do I need an appointment for a check engine light?',
+        answer: ['Walk-ins are welcome, and you can also request a diagnostic time online or call the shop. An appointment request helps us plan the day. If the light is flashing or the engine is shaking or losing power, call before you drive in.'],
       },
     ],
-    related: ['computer-diagnostics', 'engine-light', 'emissions'],
+    related: ['engine-light', 'computer-diagnostics', 'emissions'],
+    closing: 'Walk-ins are welcome. Tell us whether the lamp is steady or flashing, and request a diagnostic visit or call if the engine is shaking or losing power.',
   },
   {
     slug: 'computer-diagnostics',
@@ -425,55 +456,91 @@ export const powertrainArticles: ServiceArticle[] = [
   },
   {
     slug: 'engine-light',
-    seoTitle: 'Engine warning light diagnostics in Wheat Ridge, CO',
-    headline: 'Engine warning light diagnostics in Wheat Ridge',
-    metaDescription: 'Engine warning light diagnostics in Wheat Ridge at Nichols Auto Repair. OBD-II codes, gas-cap vapor, oxygen sensors, airflow, plugs, coils, and the converter.',
+    seoTitle: 'Engine Diagnostics & OBD-II Testing',
+    headline: 'Engine Diagnostics & OBD-II Testing',
+    metaDescription: 'Engine diagnostics and OBD-II testing in Wheat Ridge. Codes, live data, and system tests for emissions, ignition, fuel, electrical, and drivability faults.',
     imageAlt: 'Close view of a diagnostic connector used to read engine warning codes',
     imageCaption: 'Where an OBD-II scan tool connects',
-    summary: 'Engine warning light diagnostics in Wheat Ridge use the onboard diagnostic system to retrieve the trouble code, then test the sensor, the cap, the ignition, or the converter the code points at.',
+    summary: 'Engine diagnostics and OBD-II testing at Nichols Auto Repair retrieve stored trouble codes, then use live data and system tests to pinpoint the underlying fault before a repair is recommended. If the warning light just turned on and you want urgency and symptom guidance, start with the check engine light page.',
     sections: [
       {
-        heading: 'What OBD-II stores when the lamp comes on',
+        heading: 'The OBD-II diagnostic process',
         paragraphs: [
-          ['On-board diagnostics II watches engine performance and emissions. When it sees a fault it stores a diagnostic trouble code and turns the check engine light on. The lamp can mean something minor or something that needs to be towed. Ford, Honda, and other makes follow that same pattern.'],
-          ['The code is retrieved with a diagnostic tool. It narrows the system. It does not finish the job by itself. The shop has explained these lamps in Wheat Ridge since 1974, along with scheduled maintenance and engine service, for drivers from Arvada, Edgewater, Lakewood, and Golden as well.'],
+          ['On-board diagnostics II monitors engine performance and emissions. When a monitor sees a fault, the computer stores a diagnostic trouble code and can turn the check engine light on. ASE-certified technicians connect diagnostic equipment at the data port, retrieve the codes, and review freeze-frame data from the moment the fault set.'],
+          ['That scan is the first step. The code names a system or a condition. It does not finish the diagnosis. If the lamp just came on and you need to know whether to keep driving, see ', { label: 'what to do when the check engine light is on', href: '/services/check-engine/' }, '.'],
+        ],
+        steps: [
+          { title: 'Retrieve codes and freeze-frame data', text: ['The scan tool reads stored, pending, and related module codes, plus the engine conditions recorded when the fault set.'] },
+          { title: 'Compare live data', text: ['Sensor readings, fuel trims, misfire counts, and other live values are compared with what that engine should show.'] },
+          { title: 'Run targeted system tests', text: ['Emissions, ignition, fuel, electrical, and drivability checks confirm whether the named part, the wiring, or an upstream fault is the cause.'] },
+          { title: 'Recommend the repair from the finding', text: ['Parts are recommended after the fault is pinpointed. A code that points at a sensor can still be a connector, a vacuum leak, or a related system.'] },
         ],
       },
       {
-        heading: 'Fuel vapor from a loose gas cap',
+        heading: 'Code reading versus a real diagnosis',
         paragraphs: [
-          ['An improperly sealed gas cap lets fuel vapor leak, and that leak is enough to set the lamp. It is checked first because it is common and because replacing a vapor sensor leaves the loose cap in place.'],
-          ['A failing oxygen sensor is the other frequent vapor-and-exhaust fault. It lowers fuel efficiency and raises emissions. We test the sensor against the live reading before we replace it. We explain how this overlaps a general check-engine visit on the ', { label: 'check engine light', href: '/services/check-engine/' }, ' page. On this visit we start from the stored code.'],
+          ['A code reader can display P-codes. That is useful, and it is not the same as a diagnosis. Two different failures can store a similar code. Replacing the part named in a generic description can leave the original problem in place.'],
+          ['A real diagnosis uses the code, live data, and a test of the circuit or mechanical system. The repair follows that confirmation. The same approach is used for ', { label: 'computer diagnostics', href: '/services/computer-diagnostics/' }, ' when more than one warning lamp is on.'],
         ],
       },
       {
-        heading: 'Airflow, spark, and the converter',
+        heading: 'Diagnostic equipment, live data, and system testing',
         paragraphs: [
-          ['The mass airflow sensor measures air entering the engine. When it is wrong, fuel economy and emissions both move, because the computer meters fuel from that air reading.'],
-          ['Spark plugs or ignition coils that fail cause misfires and a drop in performance. Catalytic converter trouble changes performance and emissions together, often after a misfire or a mixture problem has been left alone. We confirm each of those with the code and a test of the part. We use that same testing for ', { label: 'computer diagnostics', href: '/services/computer-diagnostics/' }, ' when more than one lamp is on.'],
+          ['Scan tools and related test equipment read the OBD-II data, graph live values, and help separate a sensor fault from a wiring or mechanical fault. Live data shows how the engine is behaving now, not only what it stored earlier.'],
+        ],
+        subsections: [
+          {
+            heading: 'Emissions testing',
+            paragraphs: [
+              ['Oxygen sensors, fuel-vapor leaks, a loose gas cap, and catalytic converter efficiency are checked against the code and the live readings. Converter work waits until the upstream cause is identified.'],
+            ],
+          },
+          {
+            heading: 'Ignition and fuel testing',
+            paragraphs: [
+              ['Misfires, weak spark, coil or plug faults, airflow readings, and fuel-delivery problems are tested when the data points that way. Ignition and fuel complaints that are the main concern are also covered with ', { label: 'fuel and ignition service', href: '/services/fuel-ignition/' }, '.'],
+            ],
+          },
+          {
+            heading: 'Electrical and drivability testing',
+            paragraphs: [
+              ['Power, ground, connector, and charging faults can set engine codes or create intermittent symptoms. Drivability checks cover hesitation, stalling, rough idle, and loss of power so the scan is matched to how the car actually runs.'],
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Pinpointing the fault before recommending repairs',
+        paragraphs: [
+          ['The visit ends with a finding: what failed, what was ruled out, and what repair is recommended. You decide whether to proceed. After approved work, the system is rechecked so the original code path is addressed.'],
         ],
       },
     ],
-    faqHeading: 'Questions about an engine warning light',
+    faqHeading: 'Questions about engine diagnostics and OBD-II testing',
     faqs: [
       {
-        question: 'What is an OBD-II code?',
-        answer: ['On-board diagnostics II monitors engine performance and emissions. A fault is stored as a diagnostic trouble code and the check engine light comes on. We retrieve the code and then test the system it names.'],
+        question: 'What is an OBD-II diagnostic?',
+        answer: ['OBD-II is the onboard system that monitors engine performance and emissions. A diagnostic retrieves stored trouble codes, reviews freeze-frame data, and then tests the system the code names.'],
       },
       {
-        question: 'Can the gas cap be the whole problem?',
-        answer: ['A loose or faulty gas cap lets fuel vapor escape and can turn the lamp on. We check it before we replace other parts in that circuit.'],
+        question: 'Is reading a code the same as diagnosing the car?',
+        answer: ['No. The code identifies a system or condition. Diagnosis tests sensors, wiring, and related mechanical systems so the failed part is confirmed before it is replaced.'],
       },
       {
-        question: 'What do an oxygen sensor and a mass airflow sensor change?',
-        answer: ['A bad oxygen sensor lowers fuel efficiency and raises emissions. A mass airflow sensor measures incoming air, so a bad reading throws off fuel economy and emissions as well.'],
+        question: 'What live data and system tests are used?',
+        answer: ['Live data can include sensor readings, fuel trims, and misfire counts. Follow-up tests can cover emissions, ignition, fuel delivery, electrical circuits, and drivability, depending on the code and the symptoms.'],
       },
       {
-        question: 'Do spark plugs and the catalytic converter set the same lamp?',
-        answer: ['They can. Faulty plugs or ignition coils misfire and hurt performance. Converter problems affect performance and emissions. The code and the test separate them.'],
+        question: 'Can a gas cap or oxygen sensor set the same lamp?',
+        answer: ['Yes. A loose gas cap can leak fuel vapor and set an evaporative code. A failing oxygen sensor can change fuel control and emissions. Testing separates those from ignition, converter, or wiring faults.'],
+      },
+      {
+        question: 'When should I use the check engine light page instead?',
+        answer: ['Use the check engine light page if the lamp just turned on and you want urgency, symptom, and next-step guidance. This page covers the technical OBD-II diagnostic process used after that first decision.'],
       },
     ],
     related: ['check-engine', 'computer-diagnostics', 'emissions'],
+    closing: 'Walk-ins are welcome. Request a diagnostic visit and tell us which lamp came on and what the engine was doing.',
   },
   {
     slug: 'engine-repair',

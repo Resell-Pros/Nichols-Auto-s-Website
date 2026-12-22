@@ -39,6 +39,10 @@ export type ServiceArticle = {
   serviceEntries?: { id: string; name: string; description: string }[];
   /** The visit card still shows the phone. Set this when the hero should not repeat it. */
   hideHeroPhone?: boolean;
+  /** Hero appointment button. Defaults to “Book an appointment”. */
+  heroCtaLabel?: string;
+  /** Hero call button. Defaults to the shop phone number. */
+  heroCallLabel?: string;
   /** serviceAreas slugs. Renders a link list after the sections. */
   areas?: string[];
   areaHeading?: string;

@@ -1,4 +1,5 @@
 import { addressFeedback, addressKeys, emailFeedback, formatBookingPhone } from './booking-contact';
+import { matchCoupon } from '../data/coupons';
 import { shop } from '../data/site';
 
 type Slot = { starts_at: string; local_date: string };
@@ -298,6 +299,18 @@ for (const key of addressKeys) {
 }
 retry.addEventListener('click', () => { void refresh(); });
 
+function applyCouponFromQuery() {
+  const coupon = matchCoupon(new URLSearchParams(window.location.search).get('coupon'));
+  if (!coupon) return;
+  const indicator = document.querySelector<HTMLElement>('#booking-coupon-applied');
+  if (indicator) {
+    indicator.hidden = false;
+    indicator.textContent = `Coupon ${coupon} will be included with this request. Mention the code at check-in.`;
+  }
+  if (details.value.trim()) return;
+  details.value = `Coupon code: ${coupon}`;
+}
+
 form.addEventListener('submit', async event => {
   event.preventDefault();
   if (fields.disabled) return;
@@ -384,4 +397,5 @@ form.addEventListener('submit', async event => {
   }
 });
 fields.disabled = false;
+applyCouponFromQuery();
 void refresh();

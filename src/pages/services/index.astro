@@ -1,12 +1,18 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
 import ServiceGrid from '../../components/ServiceGrid.astro';
 import ServiceDetailLinks from '../../components/ServiceDetailLinks.astro';
 import { services } from '../../data/site';
 import { serviceDetailPath } from '../../data/service-details';
 ---
 <Base title="Car repair in Wheat Ridge, CO" description="Car repair and maintenance in Wheat Ridge: brakes, oil changes, check-engine lights, mufflers, and the rest of the shop’s mechanical work.">
- <section class="page-intro wrap"><span class="eyebrow">CARE FOR THE CAR YOU COUNT ON</span><h1>Car repair in Wheat Ridge.<br/><em>Maintenance included.</em></h1><p>Maintenance, troubleshooting, and repairs for domestic and import cars and trucks. Tell us what you drive and what it needs. <a class="vehicle-inline-link" href="/vehicles/">Find your make</a>. Drivers also come from <a href="/service-areas/arvada/">Arvada</a>, <a href="/service-areas/lakewood/">Lakewood</a>, <a href="/service-areas/golden/">Golden</a>, and <a href="/service-areas/edgewater/">Edgewater</a>.</p></section>
+ <section class="page-intro wrap">
+  <span class="eyebrow">CARE FOR THE CAR YOU COUNT ON</span>
+  <h1>Car repair &amp; maintenance in Wheat Ridge</h1>
+  <p>Maintenance, troubleshooting, and repairs for domestic and import cars and trucks. Tell us what you drive and what it needs. <a class="vehicle-inline-link" href="/vehicles/">Find your make</a>. Drivers also come from <a href="/service-areas/arvada/">Arvada</a>, <a href="/service-areas/lakewood/">Lakewood</a>, <a href="/service-areas/golden/">Golden</a>, and <a href="/service-areas/edgewater/">Edgewater</a>.</p>
+  <p class="services-intro-cta"><a class="button" href="/appointments/">Schedule an Appointment <Icon /></a></p>
+ </section>
  <section class="wrap section-bottom"><ServiceGrid/><div class="note-panel"><h3>Not sure where to start?</h3><p>You don’t need to know the name of the part. Tell us what you hear, feel, or see, and we’ll talk through a next step.</p><a class="text-link" href="/contact/">Talk to the shop →</a></div></section>
  <section class="wrap section-bottom" aria-labelledby="service-directory-heading">
    <h2 id="service-directory-heading">Find a specific service</h2>
@@ -22,6 +28,10 @@ import { serviceDetailPath } from '../../data/service-details';
 </Base>
 
 <style>
+  .services-intro-cta {
+    margin: 22px 0 0;
+  }
+
   .service-directory {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr));
@@ -36,5 +46,11 @@ import { serviceDetailPath } from '../../data/service-details';
 
   .service-directory h3 {
     margin-bottom: 14px;
+  }
+
+  @media (max-width: 520px) {
+    .services-intro-cta .button {
+      width: 100%;
+    }
   }
 </style>

@@ -53,7 +53,7 @@ test('an unconfigured Google feed returns a generic, uncached error', async () =
   expect(await response.json()).toEqual({error:'Reviews are temporarily unavailable'});
 });
 
-test('review preview presents the two mockup quotes without Google review UI', async ({ page }) => {
+test('reviews page points to Google without reprinting quotes or a star rating', async ({ page }) => {
   const feedRequests: string[] = [];
   page.on('request', request => {
     if (request.url().endsWith('/api/google-reviews')) feedRequests.push(request.url());
@@ -61,15 +61,11 @@ test('review preview presents the two mockup quotes without Google review UI', a
   await page.setViewportSize({width:390,height:850});
   await page.goto('/reviews/');
   const main = page.locator('main');
-  await expect(main.locator('blockquote')).toHaveText([
-    '“Friendly service, clear communication, and a team that takes the time to explain the work.”',
-    '“They made the repair process simple and kept me informed from start to finish.”',
-  ]);
-  const stars = main.locator('.review-ornament svg');
-  await expect(stars).toHaveCount(5);
-  for (const star of await stars.all()) await expect(star).toHaveCSS('fill', 'rgb(244, 201, 81)');
-  await expect(main).not.toContainText(/sample|google reviews|featured 4-/i);
-  await expect(main.locator('a[href*="google"]')).toHaveCount(0);
+  await expect(page.locator('main h1')).toHaveText('Customer reviews');
+  await expect(main).toContainText('This page does not reprint those reviews or turn them into a rating.');
+  await expect(main.getByRole('link', { name: 'Read the Google reviews' })).toHaveAttribute('href', /google\.com\/maps\/place/);
+  await expect(main.locator('blockquote')).toHaveCount(0);
+  await expect(main).not.toContainText(/sample|featured 4-|aggregateRating/i);
   expect(feedRequests).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
