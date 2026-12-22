@@ -95,6 +95,76 @@ test('specials cards book with a coupon and appointments prefill valid codes', a
   await expect(page.locator('#booking-coupon-applied')).toBeHidden();
 });
 
+test('specials coupon links keep ad attribution params and still prefill the coupon', async ({ page }) => {
+  await page.goto('/shop/specials/?gclid=test123&utm_source=google&utm_medium=cpc');
+  const books = page.getByRole('link', { name: 'Book with this coupon' });
+  await expect(books).toHaveCount(4);
+  for (const [index, code] of couponCodes.entries()) {
+    const href = await books.nth(index).getAttribute('href');
+    const url = new URL(href!, 'http://127.0.0.1:4322');
+    expect(url.pathname).toBe('/appointments/');
+    expect(url.searchParams.get('coupon')).toBe(code);
+    expect(url.searchParams.get('gclid')).toBe('test123');
+    expect(url.searchParams.get('utm_source')).toBe('google');
+    expect(url.searchParams.get('utm_medium')).toBe('cpc');
+  }
+
+  await books.nth(3).click();
+  await expect(page).toHaveURL(/\/appointments\/\?/);
+  const landed = new URL(page.url());
+  expect(landed.searchParams.get('coupon')).toBe('Brakes123');
+  expect(landed.searchParams.get('gclid')).toBe('test123');
+  expect(landed.searchParams.get('utm_source')).toBe('google');
+  expect(landed.searchParams.get('utm_medium')).toBe('cpc');
+  await expect(page.getByLabel('More information')).toHaveValue('Coupon code: Brakes123');
+  await expect(page.locator('#booking-coupon-applied')).toContainText('Brakes123');
+});
+
+test('coupon and attribution query params still fire appointment_request once', async ({ page }) => {
+  const slot = { local_date: '2027-01-29', starts_at: '2027-01-29T15:30:00.000Z' };
+  let posts = 0;
+  await page.route('https://www.googletagmanager.com/**', route => route.abort());
+  await page.route('https://challenges.cloudflare.com/turnstile/v0/api.js?*', route => route.fulfill({
+    contentType: 'text/javascript',
+    body: "window.turnstile={render:()=> 'test-widget',getResponse:()=> 'test-token',reset:()=>{}}",
+  }));
+  await page.route(url => url.origin === 'https://resellpros.com' && url.pathname === '/api/appointments/online', async route => {
+    const headers = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Content-Type',
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS' };
+    if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
+    if (route.request().method() === 'GET') {
+      if (new URL(route.request().url()).searchParams.get('view') === 'hours') return route.fulfill({ headers, json: { ok: true, hours: [] } });
+      return route.fulfill({ headers, json: { ok: true, site_key: 'test', slots: [slot] } });
+    }
+    posts++;
+    const payload = route.request().postDataJSON();
+    expect(payload.reason).toBe('Coupon code: Brakes123');
+    return route.fulfill({ headers, status: 201, json: { ok: true, ends_at: '2027-01-29T16:30:00.000Z', needs_confirmation: true } });
+  });
+
+  await page.goto('/appointments/?coupon=Brakes123&gclid=test123&utm_source=google');
+  await expect(page.getByLabel('More information')).toHaveValue('Coupon code: Brakes123');
+  await page.evaluate(() => {
+    const recorded: unknown[][] = [];
+    (window as Window & { __appointmentEvents?: unknown[][] }).__appointmentEvents = recorded;
+    window.gtag = (...args: unknown[]) => { recorded.push(args); };
+  });
+  await page.getByLabel('First name').fill('Website test');
+  await page.getByLabel('Last name').fill('Example');
+  await page.getByLabel('Phone number').fill('3035550100');
+  await page.getByLabel('Email', { exact: true }).fill('driver@example.com');
+  await page.getByRole('checkbox', { name: 'Oil Change', exact: true }).check();
+  await page.getByRole('combobox', { name: 'Visit preference', exact: true }).selectOption('wait');
+  await page.getByRole('radio', { name: 'Friday, January 29, 2027', exact: true }).check();
+  await page.getByRole('combobox', { name: 'Time', exact: true }).selectOption(slot.starts_at);
+  await page.getByRole('button', { name: 'Request appointment' }).click();
+  await expect(page.getByRole('heading', { name: 'Appointment request received.' })).toBeVisible();
+  expect(posts).toBe(1);
+  expect(await page.evaluate(() => (window as Window & { __appointmentEvents?: unknown[][] }).__appointmentEvents ?? [])).toEqual([
+    ['event', 'appointment_request', { event_category: 'lead', event_label: 'appointments_form' }],
+  ]);
+});
+
 test('changed pages fit mobile, tablet, and desktop widths', async ({ page }) => {
   for (const width of [1440, 768, 390]) {
     await page.setViewportSize({ width, height: 900 });

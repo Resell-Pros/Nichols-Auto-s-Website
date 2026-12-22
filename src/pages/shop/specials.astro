@@ -203,6 +203,21 @@ const schemas = [{
 </Base>
 
 <script>
+  const incoming = new URLSearchParams(window.location.search);
+  const attribution = [...incoming.entries()].filter(([key]) =>
+    key === 'gclid' || key === 'gbraid' || key === 'wbraid' || key.startsWith('utm_'),
+  );
+  if (attribution.length) {
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('a.coupon-book')) {
+      const url = new URL(link.href, window.location.origin);
+      const coupon = url.searchParams.get('coupon');
+      const next = new URLSearchParams();
+      if (coupon) next.set('coupon', coupon);
+      for (const [key, value] of attribution) next.append(key, value);
+      link.href = `${url.pathname}?${next.toString()}`;
+    }
+  }
+
   const live = document.querySelector<HTMLElement>('#coupon-live');
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
     button.addEventListener('click', async () => {
