@@ -682,6 +682,23 @@ html { scroll-padding-top: 200px; }
   margin-top: 6px;
 }
 
+.repair-card h3 a,
+.repair-card-links a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.repair-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin: 10px 0 0;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
 .recent-repairs-fallback {
   max-width: 68ch;
   font-size: 15px;

@@ -21,7 +21,40 @@ const { limit, fallback } = Astro.props;
     repairs?: unknown;
     image?: unknown;
     imageAlt?: unknown;
+    makeHref?: unknown;
+    serviceLinks?: unknown;
   };
+
+  const MAKE_HREFS = new Set([
+    '/vehicles/domestic/cadillac/', '/vehicles/domestic/chevrolet/', '/vehicles/domestic/chrysler/',
+    '/vehicles/domestic/dodge/', '/vehicles/domestic/ford/', '/vehicles/domestic/gm/',
+    '/vehicles/domestic/jeep/', '/vehicles/domestic/lincoln/', '/vehicles/domestic/mercury/',
+    '/vehicles/domestic/oldsmobile/', '/vehicles/domestic/plymouth/', '/vehicles/domestic/pontiac/',
+    '/vehicles/asian/acura/', '/vehicles/asian/honda/', '/vehicles/asian/hyundai/',
+    '/vehicles/asian/infiniti/', '/vehicles/asian/kia/', '/vehicles/asian/lexus/',
+    '/vehicles/asian/mazda/', '/vehicles/asian/mitsubishi/', '/vehicles/asian/nissan/',
+    '/vehicles/asian/subaru/', '/vehicles/asian/suzuki/', '/vehicles/asian/toyota/',
+    '/vehicles/european/audi/', '/vehicles/european/bentley/', '/vehicles/european/bmw/',
+    '/vehicles/european/land-rover/', '/vehicles/european/mercedes-benz/', '/vehicles/european/mini-cooper/',
+    '/vehicles/european/porsche/', '/vehicles/european/range-rover/', '/vehicles/european/saab/',
+    '/vehicles/european/volkswagen/', '/vehicles/european/volvo/',
+  ]);
+  const SERVICE_HREFS = new Set([
+    '/services/30k/', '/services/60k/', '/services/90k/', '/services/abs-wheel-sensor/',
+    '/services/ac-compressor/', '/services/air-conditioning/', '/services/alternator-repair/',
+    '/services/alternator-replacement/', '/services/chassis/', '/services/electrical/',
+    '/services/auto-lock/', '/services/tune-up/', '/services/brake-fluid/', '/services/brake-repair/',
+    '/services/bulb/', '/services/cabin-filter/', '/services/check-engine/',
+    '/services/computer-diagnostics/', '/services/cooling-system/', '/services/drivability/',
+    '/services/emissions/', '/services/engine-light/', '/services/engine-repair/', '/services/exhaust/',
+    '/services/factory-maintenance/', '/services/fuel-ignition/', '/services/fuel-injection/',
+    '/services/routine-maintenance/', '/services/muffler-repair/', '/services/muffler-replacement/',
+    '/services/fluid-flush/', '/services/oil-change/', '/services/power-steering-fluid/',
+    '/services/radiator-hose/', '/services/radiator-repair/', '/services/radiator-replacement/',
+    '/services/scheduled-maintenance/', '/services/shocks-struts/', '/services/steering/',
+    '/services/suspension/', '/services/timing-belt/', '/services/transmission-repair/',
+    '/services/water-pump/', '/services/wheel-alignment/', '/services/windshield/',
+  ]);
 
   const root = document.querySelector<HTMLElement>('[data-recent-repairs]');
   if (root && !root.dataset.loaded) void loadRecentRepairs(root);
@@ -72,7 +105,16 @@ const { limit, fallback } = Astro.props;
       body.append(time);
     }
     const heading = document.createElement('h3');
-    heading.textContent = title;
+    const makeHref = typeof story.makeHref === 'string' && MAKE_HREFS.has(story.makeHref) ? story.makeHref : '';
+    if (makeHref && title.includes(make)) {
+      const makeLink = document.createElement('a');
+      makeLink.href = makeHref;
+      makeLink.textContent = make;
+      const makeAt = title.indexOf(make);
+      heading.append(title.slice(0, makeAt), makeLink, title.slice(makeAt + make.length));
+    } else {
+      heading.textContent = title;
+    }
     const list = document.createElement('ul');
     for (const repair of repairs) {
       const item = document.createElement('li');
@@ -80,6 +122,25 @@ const { limit, fallback } = Astro.props;
       list.append(item);
     }
     body.append(heading, list);
+    const serviceLinks = Array.isArray(story.serviceLinks) ? story.serviceLinks : [];
+    const renderedLinks: HTMLAnchorElement[] = [];
+    for (const entry of serviceLinks) {
+      if (!entry || typeof entry !== 'object') continue;
+      const href = 'href' in entry && typeof entry.href === 'string' ? entry.href : '';
+      const label = 'label' in entry ? cleanLine(entry.label, 40) : '';
+      if (!SERVICE_HREFS.has(href) || !label) continue;
+      const link = document.createElement('a');
+      link.href = href;
+      link.textContent = label;
+      renderedLinks.push(link);
+      if (renderedLinks.length === 2) break;
+    }
+    if (renderedLinks.length) {
+      const nav = document.createElement('p');
+      nav.className = 'repair-card-links';
+      nav.append(...renderedLinks);
+      body.append(nav);
+    }
     article.append(image, body);
     return article;
   }
