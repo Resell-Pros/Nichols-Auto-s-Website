@@ -3,8 +3,8 @@ import { neon } from '@neondatabase/serverless';
 const MAX_STORIES = 24;
 const MAX_REPAIRS = 8;
 const QUERY_LIMIT = 80;
-// Bump when story image URLs change so cached feed JSON is rebuilt.
-export const FEED_CACHE_VERSION = 'v3';
+// Bump when story copy, links, or image URLs change so cached feed JSON is rebuilt.
+export const FEED_CACHE_VERSION = 'v4';
 const FRESH_URL = `https://nicholsautorepair.net/api/recent-repairs?feed=${FEED_CACHE_VERSION}`;
 const STALE_URL = `https://nicholsautorepair.net/api/recent-repairs?feed=stale-${FEED_CACHE_VERSION}`;
 const MANIFEST_CACHE_URL = `https://nicholsautorepair.net/internal/vehicle-photo-manifest?v=${FEED_CACHE_VERSION}`;
@@ -108,7 +108,132 @@ const SAFE_WORDS = new Set([
   'low', 'high', 'cold', 'hot', 'noisy', 'slow', 'hard', 'soft', 'intermittent', 'there', 'is', 'are',
   'was', 'were', 'has', 'have', 'had', 'this', 'that', 'these', 'those', 'vehicle', 'car', 'truck',
   'by', 'up', 'out', 'off', 'not', 'no', 'yes', 'only', 'just', 'than', 'then', 'also', 'been',
+  'vehcle', 'vehical', 'vechile', 'vehicule', 'diag', 'diags', 'ck', 'eng', 'brk', 'brks',
+  'alt', 'batt', 'susp', 'cel', 'repl', 'rpl', 'insp',
 ]);
+
+// Live make pages are `/vehicles/<group>/<make>/`, matching `src/data/vehicles.ts`.
+const MAKE_PAGE_PATHS = {
+  cadillac: '/vehicles/domestic/cadillac/',
+  chevrolet: '/vehicles/domestic/chevrolet/',
+  chrysler: '/vehicles/domestic/chrysler/',
+  dodge: '/vehicles/domestic/dodge/',
+  ford: '/vehicles/domestic/ford/',
+  gm: '/vehicles/domestic/gm/',
+  jeep: '/vehicles/domestic/jeep/',
+  lincoln: '/vehicles/domestic/lincoln/',
+  mercury: '/vehicles/domestic/mercury/',
+  oldsmobile: '/vehicles/domestic/oldsmobile/',
+  plymouth: '/vehicles/domestic/plymouth/',
+  pontiac: '/vehicles/domestic/pontiac/',
+  acura: '/vehicles/asian/acura/',
+  honda: '/vehicles/asian/honda/',
+  hyundai: '/vehicles/asian/hyundai/',
+  infiniti: '/vehicles/asian/infiniti/',
+  kia: '/vehicles/asian/kia/',
+  lexus: '/vehicles/asian/lexus/',
+  mazda: '/vehicles/asian/mazda/',
+  mitsubishi: '/vehicles/asian/mitsubishi/',
+  nissan: '/vehicles/asian/nissan/',
+  subaru: '/vehicles/asian/subaru/',
+  suzuki: '/vehicles/asian/suzuki/',
+  toyota: '/vehicles/asian/toyota/',
+  audi: '/vehicles/european/audi/',
+  bentley: '/vehicles/european/bentley/',
+  bmw: '/vehicles/european/bmw/',
+  'land-rover': '/vehicles/european/land-rover/',
+  'mercedes-benz': '/vehicles/european/mercedes-benz/',
+  'mini-cooper': '/vehicles/european/mini-cooper/',
+  porsche: '/vehicles/european/porsche/',
+  'range-rover': '/vehicles/european/range-rover/',
+  saab: '/vehicles/european/saab/',
+  volkswagen: '/vehicles/european/volkswagen/',
+  volvo: '/vehicles/european/volvo/',
+};
+
+const MAKE_PAGE_HREFS = new Set(Object.values(MAKE_PAGE_PATHS));
+
+// Specific service pages from `src/data/service-details.ts`. First matches win.
+const SERVICE_LINK_RULES = [
+  { slug: 'abs-wheel-sensor', label: 'ABS wheel sensor', pattern: /\b(?:abs(?:\s+wheel)?\s+sensor|wheel[- ]speed sensor)\b/i },
+  { slug: 'ac-compressor', label: 'A/C compressor', pattern: /\b(?:a\/c|ac|air conditioning)\s+compressor\b|\bcompressor\b.{0,24}\b(?:a\/c|ac)\b/i },
+  { slug: 'cabin-filter', label: 'Cabin air filter', pattern: /\bcabin(?:\s+air)?\s+filter\b/i },
+  { slug: 'brake-fluid', label: 'Brake fluid', pattern: /\bbrake fluid\b/i },
+  { slug: 'power-steering-fluid', label: 'Power steering fluid', pattern: /\bpower steering fluid\b/i },
+  { slug: 'water-pump', label: 'Water pump', pattern: /\bwater pump\b/i },
+  { slug: 'radiator-hose', label: 'Radiator hose', pattern: /\bradiator hoses?\b/i },
+  { slug: 'radiator-replacement', label: 'Radiator replacement', pattern: /\b(?:replace[sd]?|replacement)\b.{0,24}\bradiator\b|\bradiator\b.{0,24}\b(?:replace[sd]?|replacement)\b/i },
+  { slug: 'radiator-repair', label: 'Radiator repair', pattern: /\bradiator\b/i },
+  { slug: 'timing-belt', label: 'Timing belt', pattern: /\btiming belt\b/i },
+  { slug: 'muffler-replacement', label: 'Muffler replacement', pattern: /\b(?:replace[sd]?|replacement)\b.{0,24}\bmuffler\b|\bmuffler\b.{0,24}\b(?:replace[sd]?|replacement)\b/i },
+  { slug: 'muffler-repair', label: 'Muffler repair', pattern: /\bmuffler\b/i },
+  { slug: 'alternator-replacement', label: 'Alternator replacement', pattern: /\b(?:replace[sd]?|replacement)\b.{0,24}\balternator\b|\balternator\b.{0,24}\b(?:replace[sd]?|replacement)\b/i },
+  { slug: 'alternator-repair', label: 'Alternator repair', pattern: /\balternator\b/i },
+  { slug: 'oil-change', label: 'Oil change', pattern: /\b(?:oil(?:\s+and\s+filter)?\s+change|oil and filter|lof)\b/i },
+  { slug: '30k', label: '30,000-mile service', pattern: /\b(?:30k|30,000(?:-|\s*)mile)\b/i },
+  { slug: '60k', label: '60,000-mile service', pattern: /\b(?:60k|60,000(?:-|\s*)mile)\b/i },
+  { slug: '90k', label: '90,000-mile service', pattern: /\b(?:90k|90,000(?:-|\s*)mile)\b/i },
+  { slug: 'tune-up', label: 'Tune-up', pattern: /\b(?:tune[- ]?up|spark plugs?)\b/i },
+  { slug: 'fuel-injection', label: 'Fuel injection', pattern: /\b(?:fuel inject(?:ion|ors?)|injectors?)\b/i },
+  { slug: 'fuel-ignition', label: 'Fuel and ignition', pattern: /\b(?:ignition coils?|fuel pump|fuel filter)\b/i },
+  { slug: 'check-engine', label: 'Check engine light', pattern: /\bcheck engine(?:\s+light)?\b/i },
+  { slug: 'engine-light', label: 'Engine diagnostics', pattern: /\b(?:obd(?:-?ii)?|engine codes?)\b/i },
+  { slug: 'computer-diagnostics', label: 'Computer diagnostics', pattern: /\b(?:computer diagnostic|scan(?:ned)?(?:\s+for)?\s+codes?|diagnostic codes?)\b/i },
+  { slug: 'cooling-system', label: 'Cooling system', pattern: /\b(?:overheat(?:ing)?|coolant|thermostat|cooling system)\b/i },
+  { slug: 'air-conditioning', label: 'Air conditioning', pattern: /\b(?:a\/c|air conditioning|refrigerant)\b/i },
+  { slug: 'brake-repair', label: 'Brake repair', pattern: /\b(?:brake|brakes|braking|pads?|rotors?|calipers?)\b/i },
+  { slug: 'shocks-struts', label: 'Shocks and struts', pattern: /\b(?:shocks?|struts?)\b/i },
+  { slug: 'wheel-alignment', label: 'Wheel alignment', pattern: /\b(?:wheel )?alignment|align(?:ed|ment)?\b/i },
+  { slug: 'steering', label: 'Steering repair', pattern: /\b(?:steering|tie rods?)\b/i },
+  { slug: 'suspension', label: 'Suspension repair', pattern: /\b(?:suspension|ball joints?|control arms?|wheel bearings?|bushings?)\b/i },
+  { slug: 'transmission-repair', label: 'Transmission repair', pattern: /\b(?:transmission|transaxle|clutch)\b/i },
+  { slug: 'fluid-flush', label: 'Fluid flush', pattern: /\b(?:coolant flush|transmission fluid|differential fluid|fluid flush|flushed)\b/i },
+  { slug: 'exhaust', label: 'Exhaust repair', pattern: /\b(?:exhaust|catalytic)\b/i },
+  { slug: 'emissions', label: 'Emissions repair', pattern: /\b(?:emissions?|oxygen sensor|o2 sensor|evap)\b/i },
+  { slug: 'windshield', label: 'Windshield repair', pattern: /\bwindshield\b/i },
+  { slug: 'bulb', label: 'Bulb replacement', pattern: /\b(?:headlights?|headlamps?|bulbs?)\b/i },
+  { slug: 'auto-lock', label: 'Auto lock repair', pattern: /\b(?:door lock|power lock|lock actuator)\b/i },
+  { slug: 'chassis', label: 'Chassis repair', pattern: /\b(?:cv axles?|chassis)\b/i },
+  { slug: 'electrical', label: 'Electrical service', pattern: /\b(?:battery|starter|electrical|no[- ]start|no crank)\b/i },
+  { slug: 'drivability', label: 'Drivability diagnostics', pattern: /\b(?:stall(?:ing|ed)?|hesitat(?:e|ion|ing)|rough idle|no[- ]start)\b/i },
+  { slug: 'engine-repair', label: 'Engine repair', pattern: /\b(?:engine repair|head gasket|timing chain)\b/i },
+  { slug: 'factory-maintenance', label: 'Factory maintenance', pattern: /\bfactory maintenance\b/i },
+  { slug: 'scheduled-maintenance', label: 'Scheduled maintenance', pattern: /\bscheduled maintenance\b/i },
+  { slug: 'routine-maintenance', label: 'Routine maintenance', pattern: /\broutine maintenance\b/i },
+];
+
+const SERVICE_PAGE_HREFS = new Set(SERVICE_LINK_RULES.map(rule => `/services/${rule.slug}/`));
+
+const SHOP_PHRASES = [
+  [/\bover[\s-]+heating\b/gi, 'overheating'],
+  [/\bover[\s-]+heat\b/gi, 'overheat'],
+  [/\br\s*(?:&|\/|and)\s*r\b/gi, 'replace'],
+  [/\bp\s*\/\s*s\b/gi, 'power steering'],
+  [/\ba\s*\/\s*c\b/gi, 'A/C'],
+  [/\bck\s+eng(?:ine)?\s+light\b/gi, 'check engine light'],
+  [/\bck\s+eng(?:ine)?\b/gi, 'check engine'],
+];
+
+const SHOP_TOKENS = {
+  vehcle: 'vehicle',
+  vehical: 'vehicle',
+  vechile: 'vehicle',
+  vehicule: 'vehicle',
+  diag: 'diagnostic',
+  diags: 'diagnostics',
+  ck: 'check',
+  eng: 'engine',
+  brk: 'brake',
+  brks: 'brakes',
+  trans: 'transmission',
+  alt: 'alternator',
+  batt: 'battery',
+  susp: 'suspension',
+  cel: 'check engine light',
+  repl: 'replace',
+  rpl: 'replace',
+  insp: 'inspect',
+};
 
 const REPAIR_PATTERN = new RegExp(`\\b(?:${REPAIR_TERMS.join('|')}|a/c|check\\s+engine|warning\\s+lights?)\\b`, 'i');
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -314,20 +439,85 @@ function stripPrefixes(text) {
   return next.replace(/\bI\s*,\s*[A-Z][A-Za-z'’.-]{1,40}(?:\s+[A-Z][A-Za-z'’.-]{1,40}){0,3}\s*,?/g, ' ');
 }
 
+export function expandShopCopy(text) {
+  let value = String(text ?? '');
+  for (const [pattern, replacement] of SHOP_PHRASES) value = value.replace(pattern, replacement);
+  return value.replace(/[A-Za-z]+/g, word => SHOP_TOKENS[word.toLowerCase()] ?? word);
+}
+
+function mostlyUppercase(value) {
+  const letters = value.replace(/[^A-Za-z]/g, '');
+  if (letters.length < 4) return false;
+  const upper = letters.replace(/[^A-Z]/g, '').length;
+  return upper / letters.length >= 0.7;
+}
+
 function formatRepair(text) {
-  let value = tidy(text)
+  const incoming = tidy(text);
+  const shout = mostlyUppercase(incoming);
+  let value = tidy(expandShopCopy(incoming))
     .replace(/\b(?:please\s+)?(?:call|e-mail|email|text|contact)\b/gi, ' ')
-    .replace(/\b(?:at|from|on|in|near|by)\s*$/i, '');
+    .replace(/\b(?:at|from|on|in|near|by|for)\s*$/i, '');
   value = tidy(value);
   if (!value) return '';
-  const letters = value.replace(/[^A-Za-z]/g, '');
-  if (letters.length >= 4 && letters === letters.toUpperCase()) value = value.toLowerCase();
+  if (shout || mostlyUppercase(value)) value = value.toLowerCase();
   value = value.charAt(0).toUpperCase() + value.slice(1);
   value = value.replace(/\ba\/c\b/gi, 'A/C');
   for (const acronym of ACRONYMS) {
     value = value.replace(new RegExp(`\\b${acronym.replace('/', '\\/')}\\b`, 'gi'), acronym);
   }
   return tidy(value);
+}
+
+export function makePageHref(slug) {
+  return slug && MAKE_PAGE_PATHS[slug] ? MAKE_PAGE_PATHS[slug] : null;
+}
+
+export function serviceLinksForRepairs(repairs) {
+  const lines = Array.isArray(repairs) ? repairs : [];
+  const links = [];
+  const seen = new Set();
+  for (const line of lines) {
+    const text = String(line ?? '');
+    if (!text) continue;
+    for (const rule of SERVICE_LINK_RULES) {
+      if (!rule.pattern.test(text) || seen.has(rule.slug)) continue;
+      seen.add(rule.slug);
+      links.push({ href: `/services/${rule.slug}/`, label: rule.label });
+      break;
+    }
+    if (links.length === 2) break;
+  }
+  return links;
+}
+
+function isSafeMakeHref(href) {
+  return typeof href === 'string' && MAKE_PAGE_HREFS.has(href);
+}
+
+function isSafeServiceHref(href) {
+  return typeof href === 'string' && SERVICE_PAGE_HREFS.has(href);
+}
+
+function safeServiceLinks(story) {
+  if (!Array.isArray(story?.serviceLinks)) return [];
+  const links = [];
+  for (const link of story.serviceLinks) {
+    if (!link || !isSafeServiceHref(link.href) || typeof link.label !== 'string') continue;
+    const label = tidy(link.label);
+    if (!label || label.length > 40 || containsDisallowedPii(label)) continue;
+    links.push({ href: link.href, label });
+    if (links.length === 2) break;
+  }
+  return links;
+}
+
+function renderStoryTitle(story) {
+  const title = escapeHtml(story.title);
+  if (!isSafeMakeHref(story.makeHref) || typeof story.make !== 'string' || !story.make) return title;
+  const make = escapeHtml(story.make);
+  if (!title.includes(make)) return title;
+  return title.replace(make, `<a href="${escapeHtml(story.makeHref)}">${make}</a>`);
 }
 
 function splitPieces(summary) {
@@ -344,11 +534,12 @@ function sanitizePiece(piece) {
   if (shouldDrop(text)) return '';
   text = stripHonorifics(stripAddresses(stripPlates(stripPhones(stripVins(stripUrls(stripEmails(text)))))));
   text = stripLeadingUnsafeWords(stripIntroducedNames(stripNameSequences(text)));
-  text = tidy(text);
+  const original = tidy(text);
+  text = tidy(expandShopCopy(original));
   if (!text || text.length > 180 || shouldDrop(text) || containsDisallowedPii(text)) return '';
   if (/\b(?:customer|cust\.?|authorize|authorise|signature|signed|vin)\b/i.test(text)) return '';
-  if (!REPAIR_PATTERN.test(text)) return '';
-  const formatted = formatRepair(text);
+  if (!REPAIR_PATTERN.test(text) && !REPAIR_PATTERN.test(original)) return '';
+  const formatted = formatRepair(original);
   if (!formatted || formatted.length < 2 || containsDisallowedPii(formatted) || !REPAIR_PATTERN.test(formatted)) return '';
   return formatted;
 }
@@ -627,6 +818,8 @@ export function formatPublicStory(row, manifest = null) {
     repairs,
     image,
     imageAlt,
+    makeHref: makePageHref(make.slug),
+    serviceLinks: serviceLinksForRepairs(repairs),
   };
 }
 
@@ -666,7 +859,11 @@ export function renderRepairGrid(stories, limit = MAX_STORIES) {
     const time = story.postedDate && story.postedLabel
       ? `<time datetime="${escapeHtml(story.postedDate)}">${escapeHtml(story.postedLabel)}</time>`
       : '';
-    return `<article class="repair-card"><img src="${escapeHtml(story.image)}" alt="${escapeHtml(story.imageAlt || DEFAULT_VEHICLE_ALT)}" width="512" height="512" loading="lazy" decoding="async"><div class="repair-card-body">${time}<h3>${escapeHtml(story.title)}</h3><ul>${repairs}</ul></div></article>`;
+    const links = safeServiceLinks(story);
+    const linkHtml = links.length
+      ? `<p class="repair-card-links">${links.map(link => `<a href="${escapeHtml(link.href)}">${escapeHtml(link.label)}</a>`).join('')}</p>`
+      : '';
+    return `<article class="repair-card"><img src="${escapeHtml(story.image)}" alt="${escapeHtml(story.imageAlt || DEFAULT_VEHICLE_ALT)}" width="512" height="512" loading="lazy" decoding="async"><div class="repair-card-body">${time}<h3>${renderStoryTitle(story)}</h3><ul>${repairs}</ul>${linkHtml}</div></article>`;
   }).join('');
   return `<div class="repair-grid">${cards}</div>`;
 }

@@ -4,15 +4,20 @@ import {
   FEED_CACHE_VERSION,
   PUBLIC_REPAIR_STORIES_SQL,
   containsDisallowedPii,
+  expandShopCopy,
   formatPublicStory,
   injectRepairMarkup,
+  makePageHref,
   renderRepairGrid,
   resolveMake,
   sanitizeRepairSummary,
   serveRecentRepairs,
+  serviceLinksForRepairs,
   storiesFromRows,
   withRepairStories,
 } from '../worker/repair-feed.mjs';
+import { serviceDetails } from '../src/data/service-details';
+import { vehicleMakePath, vehicleMakes } from '../src/data/vehicles';
 
 const VIN = '1HGCM82633A004352';
 const SECRET = 'postgres://shopkey_user:super-secret-password@ep-test.neon.tech/shopkey';
@@ -218,7 +223,7 @@ test('rendered cards escape markup and omit disallowed contact details', () => {
     repair_summary: 'Replaced the starter',
   }]);
   const html = renderRepairGrid([story]);
-  expect(html).toContain('2019 Ford F-150 &lt;script&gt;');
+  expect(html).toContain('2019 <a href="/vehicles/domestic/ford/">Ford</a> F-150 &lt;script&gt;');
   expect(html).not.toContain('<script>');
   expect(html).toContain('/images/workshop-hero.webp');
   expect(html).not.toContain('/images/vehicles/ford.webp');
@@ -409,6 +414,136 @@ test('the homepage and repair stories page render the daily feed without private
   });
   expect(nodes.some(node => node['@type'] === 'CollectionPage' && node.about?.['@id'] === 'https://nicholsautorepair.net/#shop')).toBe(true);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
+test('shop abbreviations and typos become readable copy without inventing work', () => {
+  expect(sanitizeRepairSummary('Diagnose vehcle over heating')).toEqual(['Diagnose vehicle overheating']);
+  expect(sanitizeRepairSummary('R&R alt and batt')).toEqual(['Replace alternator and battery']);
+  expect(sanitizeRepairSummary('R/R front brks')).toEqual(['Replace front brakes']);
+  expect(sanitizeRepairSummary('CK A/C and P/S leak')).toEqual(['Check A/C and power steering leak']);
+  expect(sanitizeRepairSummary('DIAG CEL')).toEqual(['Diagnostic check engine light']);
+  expect(sanitizeRepairSummary('REPL TRANS FLUID AND SUSP CK')).toEqual(['Replace transmission fluid and suspension check']);
+  expect(expandShopCopy('over heating vehcle')).toBe('overheating vehicle');
+
+  const published = sanitizeRepairSummary('Diagnose vehcle over heating').join(' ');
+  expect(published).not.toMatch(/thermostat|radiator|water pump|head gasket|replaced|found|failed/i);
+  expect(published).not.toMatch(/warranty/i);
+});
+
+test('cleanup still drops names, phones, VINs, and plates', () => {
+  const repairs = sanitizeRepairSummary([
+    'Diagnose vehcle over heating for Jane Doe',
+    `VIN ${VIN}`,
+    'License plate ABC-1234',
+    'Call 888-555-0142',
+    'R&R batt',
+  ].join('; '));
+  const published = repairs.join(' | ');
+  expect(published).toMatch(/overheating/i);
+  expect(published).not.toMatch(/\bfor\s*$/i);
+  expect(published).toMatch(/battery/i);
+  for (const secret of ['Jane', 'Doe', VIN, 'ABC-1234', '888-555-0142']) {
+    expect(published).not.toContain(secret);
+  }
+  expect(containsDisallowedPii(published)).toBe(false);
+});
+
+test('make and service links use only live vehicle and service routes', () => {
+  for (const make of vehicleMakes) {
+    expect(makePageHref(make.slug)).toBe(vehicleMakePath(make));
+  }
+  expect(makePageHref('gmc')).toBeNull();
+  expect(makePageHref('buick')).toBeNull();
+  expect(makePageHref('ram')).toBeNull();
+
+  const liveServices = new Set(serviceDetails.map(service => `/services/${service.slug}/`));
+  const honda = formatPublicStory({
+    posted_date: '2026-12-17',
+    vehicle_year: 2018,
+    vehicle_make: 'Honda',
+    vehicle_model: 'Civic',
+    repair_summary: 'Replaced front brake pads and rotors; Oil and filter change',
+  });
+  expect(honda?.makeHref).toBe('/vehicles/asian/honda/');
+  expect(honda?.serviceLinks).toEqual([
+    { href: '/services/brake-repair/', label: 'Brake repair' },
+    { href: '/services/oil-change/', label: 'Oil change' },
+  ]);
+  for (const link of honda?.serviceLinks ?? []) expect(liveServices.has(link.href)).toBe(true);
+
+  const cooling = formatPublicStory({
+    posted_date: '2026-12-17',
+    vehicle_year: 2014,
+    vehicle_make: 'Subaru',
+    vehicle_model: 'Outback',
+    repair_summary: 'Diagnose vehcle over heating',
+  });
+  expect(cooling?.repairs).toEqual(['Diagnose vehicle overheating']);
+  expect(cooling?.serviceLinks).toEqual([{ href: '/services/cooling-system/', label: 'Cooling system' }]);
+  expect(cooling?.repairs.join(' ')).not.toMatch(/thermostat|radiator|water pump/i);
+
+  const gmc = formatPublicStory({
+    posted_date: '2026-12-17',
+    vehicle_year: 2016,
+    vehicle_make: 'GMC',
+    vehicle_model: 'Terrain',
+    repair_summary: 'Replaced the cabin air filter',
+  });
+  expect(gmc?.makeHref).toBeNull();
+  expect(gmc?.serviceLinks).toEqual([{ href: '/services/cabin-filter/', label: 'Cabin air filter' }]);
+
+  expect(serviceLinksForRepairs(['Rotated the tires'])).toEqual([]);
+  const html = renderRepairGrid([honda]);
+  expect(html).toContain('href="/vehicles/asian/honda/"');
+  expect(html).toContain('href="/services/brake-repair/"');
+  expect(html).toContain('href="/services/oil-change/"');
+  expect(html).not.toContain('/vehicles/honda/');
+  expect(renderRepairGrid([{
+    ...honda,
+    makeHref: '/vehicles/honda/',
+    serviceLinks: [{ href: 'https://evil.example/phish', label: 'Brake repair' }],
+  }])).not.toContain('evil.example');
+});
+
+test('repair cards keep unobtrusive make and service links on small screens', async ({ page }) => {
+  await page.route('**/api/recent-repairs', route => route.fulfill(feed([{
+    postedDate: '2026-12-17',
+    postedLabel: 'December 17, 2026',
+    year: 2018,
+    make: 'Honda',
+    model: 'Civic',
+    title: '2018 Honda Civic',
+    repairs: ['Diagnose vehicle overheating'],
+    image: '/images/workshop-hero.webp',
+    imageAlt: 'A vehicle inside the Nichols Auto Repair shop in Wheat Ridge',
+    makeHref: '/vehicles/asian/honda/',
+    serviceLinks: [{ href: '/services/cooling-system/', label: 'Cooling system' }],
+  }, {
+    postedDate: '2026-12-16',
+    postedLabel: 'December 16, 2026',
+    year: 2016,
+    make: 'GMC',
+    model: 'Terrain',
+    title: '2016 GMC Terrain',
+    repairs: ['Replaced the cabin air filter'],
+    image: '/images/workshop-hero.webp',
+    imageAlt: 'A vehicle inside the Nichols Auto Repair shop in Wheat Ridge',
+    makeHref: null,
+    serviceLinks: [{ href: '/services/cabin-filter/', label: 'Cabin air filter' }],
+  }])));
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto('/');
+  const home = page.locator('#recent-repairs');
+  await expect(home.getByRole('link', { name: 'Honda' })).toHaveAttribute('href', '/vehicles/asian/honda/');
+  await expect(home.getByRole('link', { name: 'Cooling system' })).toHaveAttribute('href', '/services/cooling-system/');
+  await expect(home.getByRole('link', { name: 'GMC' })).toHaveCount(0);
+  await expect(home.getByRole('link', { name: 'Cabin air filter' })).toHaveAttribute('href', '/services/cabin-filter/');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+
+  await page.goto('/repair-stories/');
+  await expect(page.locator('#recent-repairs').getByRole('link', { name: 'Honda' })).toHaveAttribute('href', '/vehicles/asian/honda/');
+  await page.getByRole('link', { name: 'Cooling system' }).click();
+  await expect(page).toHaveURL(/\/services\/cooling-system\/?$/);
 });
 
 test('a missing repair feed leaves the public fallback in place', async ({ page }) => {
