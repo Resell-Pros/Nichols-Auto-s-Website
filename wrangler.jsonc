@@ -19,14 +19,7 @@
   "r2_buckets": [
     {
       "binding": "VEHICLE_PHOTOS",
-      "bucket_name": "nichols-vehicle-photos"
+      "bucket_name": "shopkey-vehicle-stock"
     }
-  ],
-  "ai": {
-    "binding": "AI"
-  },
-  // 09:00 UTC is 2:00 AM America/Denver during mountain standard time.
-  "triggers": {
-    "crons": ["0 9 * * *"]
-  }
+  ]
 }

@@ -1,6 +1,5 @@
 import { serveGoogleReviews } from './google-reviews.mjs';
 import {
-  generateDailyModelPhotos,
   isRepairFeedPage,
   serveModelPhoto,
   serveRecentRepairs,
@@ -51,19 +50,5 @@ export default {
     }
 
     return withSecurityHeaders(asset);
-  },
-
-  async scheduled(event, env, ctx) {
-    // A function here is a test double. Deployed env vars are strings, so production uses the ShopKey query.
-    const query = typeof env?.queryRecentModelPhotoRows === 'function' ? env.queryRecentModelPhotoRows : undefined;
-    const work = generateDailyModelPhotos(env, query);
-    if (typeof ctx?.waitUntil === 'function') ctx.waitUntil(work);
-    const result = await work;
-    console.log(JSON.stringify({
-      source: 'vehicle-model-photos',
-      cron: event?.cron ?? null,
-      generated: result?.generated?.length ?? 0,
-    }));
-    return result;
   },
 };
