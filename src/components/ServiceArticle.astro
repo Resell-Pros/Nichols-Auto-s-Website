@@ -39,8 +39,8 @@ const anchor = (heading: string) => heading.toLowerCase().replace(/[^a-z0-9]+/g,
   eyebrow="NICHOLS AUTO REPAIR · WHEAT RIDGE, CO"
 >
   <div class="article-actions">
-    <a class="button" href="/appointments/">Book an appointment <Icon /></a>
-    {!article.hideHeroPhone && <a class="text-link" href={shop.phoneHref}>{shop.phone} <Icon name="phone" /></a>}
+    <a class="button" href="/appointments/">{article.heroCtaLabel ?? 'Book an appointment'} <Icon /></a>
+    {!article.hideHeroPhone && <a class="text-link" href={shop.phoneHref}>{article.heroCallLabel ?? shop.phone} <Icon name="phone" /></a>}
   </div>
 </EditorialHero>
 <section class="wrap detail-grid section-bottom">
@@ -278,6 +278,17 @@ const anchor = (heading: string) => heading.toLowerCase().replace(/[^a-z0-9]+/g,
 
     .note-panel .text-link + .text-link {
       margin-left: 0;
+    }
+
+    .article-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .article-actions .button,
+    .article-actions .text-link {
+      justify-content: center;
+      width: 100%;
     }
   }
 </style>

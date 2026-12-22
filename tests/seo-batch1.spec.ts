@@ -1,0 +1,106 @@
+import { test, expect } from '@playwright/test';
+
+const couponCodes = ['10%off', 'Health123', 'Fluids123', 'Brakes123'] as const;
+
+test('sitemap omits lastmod and lists every canonical route', async ({ request }) => {
+  test.setTimeout(120000);
+  const sitemap = await request.get('/sitemap.xml');
+  expect(sitemap.ok()).toBeTruthy();
+  expect(sitemap.headers()['content-type']).toMatch(/(?:application|text)\/xml/);
+  const xml = await sitemap.text();
+  expect(xml).toContain('<?xml version="1.0" encoding="UTF-8"?>');
+  expect(xml).toContain('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
+  expect(xml).not.toContain('<lastmod>');
+  const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+  expect(urls.length).toBe(112);
+  expect(new Set(urls).size).toBe(urls.length);
+  for (const url of urls) {
+    expect(url.startsWith('https://nicholsautorepair.net/')).toBeTruthy();
+    const path = new URL(url).pathname;
+    expect((await request.get(path)).status(), path).toBe(200);
+  }
+  expect(urls).toEqual(expect.arrayContaining([
+    'https://nicholsautorepair.net/',
+    'https://nicholsautorepair.net/services/check-engine/',
+    'https://nicholsautorepair.net/services/engine-light/',
+    'https://nicholsautorepair.net/shop/specials/',
+    'https://nicholsautorepair.net/appointments/',
+  ]));
+});
+
+test('check engine and engine light pages are distinct and cross-linked', async ({ page }) => {
+  await page.goto('/services/check-engine/');
+  const checkTitle = await page.title();
+  const checkH1 = await page.locator('main h1').innerText();
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://nicholsautorepair.net/services/check-engine/');
+  await expect(page.locator('#main').getByRole('link', { name: 'Schedule Diagnostics' })).toHaveAttribute('href', '/appointments/');
+  await expect(page.locator('#main').getByRole('link', { name: 'Call 303-421-1414' }).first()).toHaveAttribute('href', 'tel:+13034211414');
+  await expect(page.locator('#main a[href="/services/engine-light/"]').first()).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'What affects check engine light diagnostic cost?' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'What is included in a diagnostic inspection?' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'What is the difference between a free code scan and a professional diagnostic?' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Can a check engine light be emissions-related?' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'What affects diagnostic turnaround time?' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Can you diagnose electrical and intermittent engine issues?' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Do I need an appointment for a check engine light?' })).toBeVisible();
+  const checkFaqs = (await page.locator('script[type="application/ld+json"]').allTextContents())
+    .flatMap(text => JSON.parse(text)['@graph'] ?? [JSON.parse(text)])
+    .find(node => node['@type'] === 'FAQPage');
+  expect(checkFaqs.mainEntity.length).toBeGreaterThanOrEqual(7);
+  expect(JSON.stringify(checkFaqs)).not.toMatch(/\$\d+/);
+
+  await page.goto('/services/engine-light/');
+  await expect(page).toHaveTitle(/Engine Diagnostics & OBD-II Testing/);
+  await expect(page.locator('main h1')).toHaveText('Engine Diagnostics & OBD-II Testing');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://nicholsautorepair.net/services/engine-light/');
+  await expect(page.locator('#main a[href="/services/check-engine/"]').first()).toBeVisible();
+  expect(await page.title()).not.toBe(checkTitle);
+  expect(await page.locator('main h1').innerText()).not.toBe(checkH1);
+});
+
+test('services index uses the updated heading and appointment CTA', async ({ page }) => {
+  await page.goto('/services/');
+  await expect(page.locator('main h1')).toHaveText('Car repair & maintenance in Wheat Ridge');
+  await expect(page.locator('main')).not.toContainText('Maintenance included');
+  await expect(page.locator('.page-intro').getByRole('link', { name: 'Schedule an Appointment' })).toHaveAttribute('href', '/appointments/');
+  await expect(page.getByRole('heading', { name: 'Find a specific service' })).toBeVisible();
+  await expect(page.locator('#main a[href="/services/brake-repair/"]')).toBeVisible();
+  await expect(page.locator('#main a[href="/services/check-engine/"]')).toBeVisible();
+});
+
+test('specials cards book with a coupon and appointments prefill valid codes', async ({ page }) => {
+  await page.goto('/shop/specials/');
+  const books = page.getByRole('link', { name: 'Book with this coupon' });
+  await expect(books).toHaveCount(4);
+  for (const [index, code] of couponCodes.entries()) {
+    await expect(books.nth(index)).toHaveAttribute('href', `/appointments/?coupon=${encodeURIComponent(code)}`);
+  }
+  await expect(page.locator('main')).toContainText('Any repair over $300');
+  await expect(page.locator('main')).toContainText('Maximum discount $100');
+  await expect(page.locator('main')).toContainText('Mention code at check-in. No cash value. Cannot be combined with any other offer.');
+  await expect(page.locator('main')).not.toContainText('after taxes');
+
+  await page.goto('/appointments/?coupon=Brakes123');
+  await expect(page.getByLabel('More information')).toHaveValue('Coupon code: Brakes123');
+  await expect(page.locator('#booking-coupon-applied')).toContainText('Brakes123');
+
+  await page.goto('/appointments/?coupon=10%25off');
+  await expect(page.getByLabel('More information')).toHaveValue('Coupon code: 10%off');
+
+  await page.goto('/appointments/?coupon=health123');
+  await expect(page.getByLabel('More information')).toHaveValue('Coupon code: Health123');
+
+  await page.goto('/appointments/?coupon=not-a-real-coupon');
+  await expect(page.getByLabel('More information')).toHaveValue('');
+  await expect(page.locator('#booking-coupon-applied')).toBeHidden();
+});
+
+test('changed pages fit mobile, tablet, and desktop widths', async ({ page }) => {
+  for (const width of [1440, 768, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const route of ['/services/', '/services/check-engine/', '/services/engine-light/', '/shop/specials/', '/appointments/?coupon=Fluids123']) {
+      await page.goto(route);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), `${route} at ${width}px`).toBeLessThanOrEqual(width);
+    }
+  }
+});

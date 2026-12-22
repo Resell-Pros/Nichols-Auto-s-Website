@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
+import { couponBookingPath } from '../../data/coupons';
 import { serviceAreaPath } from '../../data/service-areas';
 import { shop } from '../../data/site';
 
@@ -167,6 +168,7 @@ const schemas = [{
           </button>
         </div>
         <p class="fine">{finePrint}</p>
+        <a class="coupon-book" href={couponBookingPath(coupon.code)}>Book with this coupon</a>
         <a class="coupon-link" href={coupon.href}>{coupon.link} <Icon /></a>
       </article>
     ))}
@@ -419,7 +421,22 @@ const schemas = [{
   .coupon.cream .chip { background: #182351; color: #f7f1e4; }
 
   .fine,
+  .coupon-book,
   .coupon-link { grid-column: 1 / -1; }
+
+  .coupon-book {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-weight: 800;
+    text-align: center;
+  }
+
+  .coupon.navy .coupon-book { background: #f1cd52; color: #182351; }
+  .coupon.cream .coupon-book { background: #182351; color: #f7f1e4; }
 
   .fine {
     margin: 0;
@@ -556,7 +573,7 @@ const schemas = [{
     .coupon { grid-template-columns: 48px minmax(0, 1fr); }
     .coupon-code { grid-column: 1 / -1; grid-row: 2; align-items: flex-start; }
     .coupon-copy { grid-column: 2; padding-right: 0; }
-    .redeem-actions, .redeem-book, .redeem-call { width: 100%; }
+    .coupon-book, .redeem-actions, .redeem-book, .redeem-call { width: 100%; }
   }
 
   @media (max-width: 620px) {
@@ -580,6 +597,6 @@ const schemas = [{
     .chip { border: 1px solid #111; background: #fff !important; color: #111 !important; }
     .redeem-band { background: #fff !important; color: #111 !important; }
     .redeem-inner > p, .redeem-label { color: #111 !important; }
-    .redeem-book, .redeem-call { color: #111 !important; border: 1px solid #111; background: #fff !important; }
+    .redeem-book, .redeem-call, .coupon-book { color: #111 !important; border: 1px solid #111; background: #fff !important; }
   }
 </style>

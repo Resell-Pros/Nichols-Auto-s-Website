@@ -91,6 +91,7 @@ const bookingApi = import.meta.env.PUBLIC_BOOKING_API || 'https://resellpros.com
               <label>Time<select name="starts_at" required disabled><option value="">Select a date first</option></select></label>
               <p id="booking-day-status" class="small" role="status" hidden></p>
             </fieldset>
+            <p id="booking-coupon-applied" class="booking-coupon-applied" hidden></p>
             <label>More information <span id="booking-notes-optional">(optional)</span><textarea name="reason" rows="3" maxlength="2000"></textarea></label>
           </fieldset>
           <div id="booking-challenge"></div>
@@ -174,6 +175,14 @@ const bookingApi = import.meta.env.PUBLIC_BOOKING_API || 'https://resellpros.com
   .booking-calendar :global(.booking-day > input:focus-visible + span) { outline: 2px solid #276ab1; outline-offset: -2px; }
   .booking-calendar :global(.booking-day > input:disabled) { cursor: default; }
 
+  .booking-coupon-applied {
+    margin: 0 0 .75rem;
+    padding: .55rem .75rem;
+    border-left: 3px solid var(--yellow);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: .95rem;
+  }
   .booking-grid [hidden] { display: none !important; }
   .booking-grid :disabled { cursor: default; }
   #booking-challenge { margin: .5rem 0 .85rem; }
