@@ -33,7 +33,7 @@ Tests use the production build and start/stop their own preview server on port 4
 - Visual design and mobile layouts: `src/styles/global.css`.
 - Seventeen content pages plus a custom 404, robots.txt, and XML sitemap.
 - Six service detail pages and three general educational guides. Guides are clearly distinguished from actual customer repair stories. No fabricated reviews, repair histories, credentials, or ratings.
-- The contact form validates fields and prepares a `mailto:` email. It does not store inquiries, deliver email itself, or book appointments. A real appointment workflow is a separate integration.
+- Contact Us posts to `PUBLIC_BOOKING_API` with `?view=contact`. Deploy the corresponding Resell Pros handler first. It uses the existing allowed origins and Turnstile configuration with a separate `nichols_contact` action. The handler emails the shop and then acknowledges the customer. It creates no appointment. Confirmed online bookings include a calendar file and Google Calendar link by email.
 - The daily “Cars We Worked On” feed reads the public ShopKey view when `SHOPKEY_DATABASE_URL` is set on the website Worker. Local preview does not need that database. The pages stay up with an empty list when the secret is missing.
 - Preview builds default to `noindex, nofollow` and disallow crawling. This is indexing guidance, not access control; use hosting authentication for a private public preview.
 
