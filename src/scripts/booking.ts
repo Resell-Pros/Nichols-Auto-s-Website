@@ -1,13 +1,9 @@
+import { verification, type Turnstile } from './verification';
 import { addressFeedback, addressKeys, emailFeedback, formatBookingPhone } from './booking-contact';
 import { matchCoupon } from '../data/coupons';
 import { shop } from '../data/site';
 
 type Slot = { starts_at: string; local_date: string };
-type Turnstile = {
-  render: (target: string, options: { sitekey: string; action: string; size: string }) => string;
-  getResponse: (widget: string) => string | undefined;
-  reset: (widget: string) => void;
-};
 
 const form = document.querySelector<HTMLFormElement>('#booking-form')!;
 const fields = document.querySelector<HTMLFieldSetElement>('#booking-fields')!;
@@ -70,6 +66,9 @@ function showConfirmation(startsAt: string, endsAt: string, requestId: string, a
     awaitingConfirmation ? 'STATUS:TENTATIVE' : 'STATUS:CONFIRMED',
     `SUMMARY:Appointment at ${shop.name}`,
     `LOCATION:${[shop.street, shop.city].join(', ').replaceAll(',', '\\,')}`,
+    ...(!awaitingConfirmation ? [
+      'BEGIN:VALARM', 'TRIGGER:-PT1H', 'ACTION:DISPLAY', 'DESCRIPTION:Appointment at Nichols Auto Repair', 'END:VALARM',
+    ] : []),
     'END:VEVENT',
     'END:VCALENDAR',
     '',
@@ -160,16 +159,7 @@ function loadChallenge(siteKey: string) {
 }
 
 async function initChallenge(siteKey: string) {
-  await new Promise<void>((resolve, reject) => {
-    const script = document.createElement('script');
-    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-    script.onload = () => resolve();
-    script.onerror = () => { script.remove(); reject(new Error('Challenge unavailable')); };
-    document.head.append(script);
-  });
-  turnstile = (window as Window & { turnstile?: Turnstile }).turnstile;
-  if (!turnstile) throw new Error('Challenge unavailable');
-  widget = turnstile.render('#booking-challenge', { sitekey: siteKey, action: 'nichols_booking', size: 'flexible' });
+  ({ turnstile, widget } = await verification(siteKey, '#booking-challenge', 'nichols_booking'));
 }
 
 async function refresh(message = '') {
@@ -358,7 +348,7 @@ form.addEventListener('submit', async event => {
   showStatus('Booking your appointment…');
   try {
     const response = await fetch(form.dataset.endpoint!, {
-      method: 'POST', credentials: 'omit', signal: AbortSignal.timeout(15000),
+      method: 'POST', credentials: 'omit', signal: AbortSignal.timeout(25000),
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ ...booking, request_id: pending.id, turnstile_token: token }),
     });
@@ -390,6 +380,12 @@ form.addEventListener('submit', async event => {
       }
     }
     showConfirmation(submittedAt, result.ends_at, pending.id, result.needs_confirmation);
+    const intro = document.querySelector('.confirmation-intro')!;
+    if (result.email_sent === false) {
+      intro.append(' We couldn’t send your email. Save these details now. There’s no need to submit again.');
+    } else if (result.email_sent === true) {
+      intro.append(result.needs_confirmation ? ' Check your email for a copy of your request.' : ' Check your email for the calendar options.');
+    }
   } catch (error) {
     fields.disabled = false;
     if (widget !== undefined) turnstile?.reset(widget);

@@ -46,26 +46,40 @@ test('mobile menu opens, navigates, and closes using Escape',async({page})=>{
  await expect(page).toHaveURL(/\/classic-cars\//);
 });
 
-test('contact requires details and prepares an encoded email without a website submission',async({page})=>{
+test('contact sends a verified message and preserves the same inquiry on retry', async ({ page }) => {
+ const requests: Record<string,string>[] = [];
+ await page.route('https://challenges.cloudflare.com/turnstile/v0/api.js?*', route => route.fulfill({
+  contentType: 'text/javascript',
+  body: "window.turnstile={render:(_,o)=>o.action,getResponse:id=>id,reset:()=>{}}",
+ }));
+ await page.route('https://resellpros.com/api/appointments/online?view=contact', route => {
+  const headers = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Content-Type',
+   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS' };
+  if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
+  if (route.request().method() === 'GET') return route.fulfill({ headers, json: { ok: true, site_key: 'test' } });
+  requests.push(route.request().postDataJSON());
+  return route.fulfill({ headers, status: requests.length === 1 ? 503 : 201, json: { ok: requests.length > 1, email_sent: true } });
+ });
  await page.goto('/contact/');
- await page.getByRole('button',{name:'Prepare my email'}).click();
- expect(await page.locator('#contact-form').evaluate((form:HTMLFormElement)=>form.checkValidity())).toBe(false);
- await expect(page.locator('#form-status')).toBeEmpty();
+ const submit = page.getByRole('button', { name: 'Send message' });
+ await submit.click();
+ expect(requests).toHaveLength(0);
  await page.getByLabel('Your name',{exact:true}).fill('Test & Neighbor');
  await page.getByLabel('Phone number').fill('303-555-0100');
  await page.getByLabel('Your email',{exact:true}).fill('neighbor@example.com');
  await page.getByLabel('Vehicle year, make & model').fill('2015 Subaru Outback');
- await page.getByLabel('What can we help with?').fill('A noise & vibration — what is the next step?');
- const submissions:string[]=[];
- page.on('request',request=>{if(request.method()==='POST') submissions.push(request.url());});
- await page.getByRole('button',{name:'Prepare my email'}).click();
- await expect(page.locator('#form-status')).toContainText('Nothing has been sent');
- const href=await page.locator('#email-fallback').getAttribute('href');
- expect(href).toMatch(/^mailto:nicholsauto2@gmail.com\?/);
- const url=new URL(href!);
- expect(url.searchParams.get('body')).toContain('Test & Neighbor');
- expect(url.searchParams.get('body')).toContain('A noise & vibration');
- expect(submissions).toEqual([]);
+ await page.getByLabel('What can we help with?').fill('A noise & vibration');
+ await submit.click();
+ await expect(page.locator('#form-status')).toContainText('try again');
+ await expect(page.getByLabel('What can we help with?')).toHaveValue('A noise & vibration');
+ await submit.click();
+ await expect(page.locator('#form-status')).toContainText('Check your inbox');
+ await expect(page.getByRole('button', { name: 'Message sent' })).toBeDisabled();
+ expect(requests).toHaveLength(2);
+ expect(requests[0]).toMatchObject({ name: 'Test & Neighbor', email: 'neighbor@example.com',
+  message: 'A noise & vibration', turnstile_token: 'nichols_contact' });
+ expect(requests[0].request_id).toBeTruthy();
+ expect(requests[0].request_id).toBe(requests[1].request_id);
 });
 
 test('preview indexing controls and sitemap are valid',async({request})=>{
@@ -608,7 +622,7 @@ test('appointment_request fires only after a successful booking', async ({ page 
   posts++;
   if (outcome === 'taken') return route.fulfill({ headers, status: 409, json: { ok: false, error: 'slot_taken' } });
   if (outcome === 'fail') return route.fulfill({ headers, status: 500, json: { ok: false } });
-  return route.fulfill({ headers, status: 201, json: { ok: true, ends_at: '2027-01-29T16:30:00.000Z', needs_confirmation: true } });
+  return route.fulfill({ headers, status: 201, json: { ok: true, ends_at: '2027-01-29T16:30:00.000Z', needs_confirmation: posts !== 4, email_sent: posts !== 4 } });
  });
  const events = () => page.evaluate(() => (window as Window & { __appointmentEvents?: unknown[][] }).__appointmentEvents ?? []);
  const watchGtag = () => page.evaluate(() => {
@@ -669,7 +683,10 @@ test('appointment_request fires only after a successful booking', async ({ page 
  });
  await fillBooking();
  await page.getByRole('button', { name: 'Request appointment' }).click();
- await expect(page.getByRole('heading', { name: 'Appointment request received.' })).toBeVisible();
+ await expect(page.getByRole('heading', { name: 'Your appointment is confirmed.' })).toBeVisible();
+ await expect(page.locator('.confirmation-intro')).toContainText('no need to submit again');
+ const file = await page.locator('#booking-calendar-download').getAttribute('href');
+ expect(decodeURIComponent(file!)).toContain('TRIGGER:-PT1H');
  expect(posts).toBe(4);
 });
 
