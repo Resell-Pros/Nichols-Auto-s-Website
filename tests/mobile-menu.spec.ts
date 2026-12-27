@@ -5,14 +5,15 @@ const desktop = { width: 1440, height: 900 };
 
 async function expectClosedMobileMenu(page: Page) {
   const menu = page.locator('button.menu-toggle');
+  const nav = page.getByRole('navigation', { name: 'Main navigation' });
   await expect(menu).toBeVisible();
   await expect(menu).toHaveAttribute('aria-expanded', 'false');
   await expect(page.locator('.nav-links')).toBeHidden();
-  await expect(page.getByRole('link', { name: 'Classic Cars' })).toBeHidden();
-  await expect(page.getByRole('link', { name: 'Repair Stories' })).toBeHidden();
-  await expect(page.locator('.shop-menu > summary')).toBeHidden();
-  await expect(page.locator('.services-menu > summary')).toBeHidden();
-  await expect(page.locator('.vehicle-menu > summary')).toBeHidden();
+  await expect(nav.getByRole('link', { name: 'Classic Cars', exact: true })).toBeHidden();
+  await expect(nav.getByRole('link', { name: 'Repair Stories', exact: true })).toBeHidden();
+  await expect(nav.locator('.shop-menu > summary')).toBeHidden();
+  await expect(nav.locator('.services-menu > summary')).toBeHidden();
+  await expect(nav.locator('.vehicle-menu > summary')).toBeHidden();
 }
 
 async function expectOpenMobileMenu(page: Page) {
@@ -24,8 +25,8 @@ async function expectOpenMobileMenu(page: Page) {
     nav.locator('.shop-menu > summary'),
     nav.locator('.services-menu > summary'),
     nav.locator('.vehicle-menu > summary'),
-    nav.getByRole('link', { name: 'Classic Cars' }),
-    nav.getByRole('link', { name: 'Repair Stories' }),
+    nav.getByRole('link', { name: 'Classic Cars', exact: true }),
+    nav.getByRole('link', { name: 'Repair Stories', exact: true }),
   ];
 
   for (const item of items) {
