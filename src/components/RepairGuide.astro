@@ -45,13 +45,13 @@ const schema = {
         {diagnostic && <>
           <section class="rg-warning">
             <h2>Can I keep driving?</h2>
-            <p>{safety}</p>
+            <p>{diagnostic.warning ?? safety}</p>
             <a href="/services/check-engine/">More about warning lights</a>
           </section>
           <section><h2>What should I tell the shop?</h2><p>{diagnostic.symptoms}</p></section>
           <section>
-            <h2>What repairs might I need?</h2>
-            <p>These are possibilities. Testing helps narrow them down for your vehicle.</p>
+            <h2>Top repairs to consider</h2>
+            <p>These are possible repairs. We’ll explain which ones the test results support before you decide what to do.</p>
             <dl>{diagnostic.possible.map(([term, body]) => <div><dt>{term}</dt><dd>{body}</dd></div>)}</dl>
           </section>
           <section>
@@ -83,7 +83,7 @@ const schema = {
         <div class="rg-call">
           <span class="eyebrow">WHEAT RIDGE, CO</span>
           <h2>Talk to Nichols</h2>
-          <p>Tell us the year, mileage and what you’ve noticed. We’ll explain what needs checking and why.</p>
+          <p>Tell us the year, mileage and what you’ve noticed. We’ll explain what needs checking and discuss diagnostic costs before testing begins.</p>
           <a class="button" href="/appointments/">Request an appointment</a>
           <a href={shop.phoneHref}>Call {shop.phone}</a>
         </div>

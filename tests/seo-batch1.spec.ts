@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test';
 
+import { guideLinks } from '../src/data/repair-guides';
+
 const couponCodes = ['10%off', 'Health123', 'Fluids123', 'Brakes123'] as const;
 
 test('sitemap omits lastmod and lists every canonical route', async ({ request }) => {
@@ -12,7 +14,7 @@ test('sitemap omits lastmod and lists every canonical route', async ({ request }
   expect(xml).toContain('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
   expect(xml).not.toContain('<lastmod>');
   const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
-  expect(urls.length).toBe(119);
+  expect(urls.length).toBe(112 + 1 + guideLinks.length);
   expect(new Set(urls).size).toBe(urls.length);
   for (const url of urls) {
     expect(url.startsWith('https://nicholsautorepair.net/')).toBeTruthy();

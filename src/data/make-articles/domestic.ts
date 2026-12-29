@@ -82,7 +82,7 @@ export const domesticArticles: VehicleArticle[] = [
     slug: 'chevrolet',
     seoTitle: `Chevrolet Silverado and Equinox repair`,
     headline: `Chevrolet brakes and check-engine diagnosis`,
-    summary: `Chevrolet has carried the bowtie since 1911, on affordable pickups, SUVs, and sedans that sell by the million. A Silverado with a 6.2-liter V8 is a different machine from an Equinox, and a Malibu is the mid-size sedan in that same showroom. We do brake work on a Tahoe and a check-engine inspection on a Malibu.`,
+    summary: `Did the oil pressure warning come on in your Silverado? Pull over safely, turn off the engine and arrange a tow. Tell us what the gauge showed and whether you recently had an oil change. We also help Wheat Ridge drivers with Equinox check engine lights, Tahoe brakes and Colorado suspension concerns.`,
     meta: `Mechanical Chevrolet repair in Wheat Ridge for Silverado, Tahoe, Equinox, and Colorado: brakes and check-engine diagnosis.`,
     sections: [
       {

@@ -18,6 +18,7 @@ export type ModelGuide = Shared & {
 };
 export type CodeGuide = Shared & {
   name: string;
+  warning?: string;
   symptoms: string;
   possible: Pair[];
   diagnosis: string;
@@ -234,6 +235,275 @@ export const models: ModelGuide[] = [
         "https://pressroom.toyota.com/2017-toyota-4runner-everday-suv-explore-where-when-you-want/"
       ]
     ]
+  },
+  {
+    "make": "Ford",
+    "model": "F-150",
+    "group": "domestic",
+    "slug": "f-150",
+    "scope": "2014 · 3.5L EcoBoost V6",
+    "code": "P0016",
+    "headline": "Does my F-150 need a timing chain if the check engine light comes on?",
+    "lead": "The 2014 3.5L EcoBoost uses a timing chain. If your scan report shows P0016, the engine computer has spotted a timing mismatch. On this truck, a live reading can help us decide whether it makes sense to investigate chain wear.",
+    "sections": [
+      [
+        "How can you tell whether Ford’s bulletin applies to my truck?",
+        "We check the engine and build date first. Ford describes a concern on some 2011–2014 3.5L EcoBoost F-150s built through October 10, 2014. The next question is how far the intake camshaft timing is from where it should be. If the reading falls outside the bulletin’s criteria, we keep looking."
+      ],
+      [
+        "I’ve already had a cam sensor replaced. What should I bring?",
+        "Bring the scan report and the repair invoice if you have them. Tell us how long the light stayed off and whether you noticed a change in starting or how the engine runs. We can check which code returned and compare the new readings with the work already done."
+      ]
+    ],
+    "facts": [
+      [
+        "Engine oil",
+        "For the 2014 3.5L EcoBoost, Ford lists 6 US quarts of SAE 5W-30 with a filter change. The 5.0L V8 has a different capacity."
+      ],
+      [
+        "Brakes and suspension",
+        "Four vented disc brakes, independent front suspension and a rear axle on leaf springs. If the truck pulls, tell us whether it happens while braking, cruising or carrying a load."
+      ]
+    ],
+    "services": [
+      "engine-light",
+      "engine-repair",
+      "oil-change",
+      "brake-repair"
+    ],
+    "sources": [
+      [
+        "Ford service bulletin · primary timing chain wear",
+        "https://static.nhtsa.gov/odi/tsbs/2017/SB-10099001-2532.pdf"
+      ],
+      [
+        "Ford 2014 F-150 owner’s manual",
+        "https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2014-F-150-P415-Owners-Manual-First-Print_om_en-us_09_2013.pdf#page=302"
+      ],
+      [
+        "Ford 2014 F-150 specifications",
+        "https://media.ford.com/content/dam/fordmedia/North%20America/US/2014_Specs/2014_F150_Specs.pdf#page=2"
+      ]
+    ]
+  },
+  {
+    "make": "Subaru",
+    "model": "Outback",
+    "group": "asian",
+    "slug": "outback",
+    "scope": "2020 · 2.5L and 2.4L turbo",
+    "code": "P0420",
+    "headline": "Why is my Outback showing a catalyst warning when it still runs fine?",
+    "lead": "You may feel no change behind the wheel when your Outback sets P0420. The engine computer monitors how well the catalytic converter cleans up the exhaust. A drop in that reading can turn on the light before you notice a change in performance.",
+    "sections": [
+      [
+        "Should I get a quote for a new converter?",
+        "Start with the diagnosis. We check for exhaust leaks and other engine codes, then compare the signals from the sensors on either side of the converter. Ask us what those readings show before you decide on a replacement."
+      ],
+      [
+        "What if I’ve already had exhaust work done?",
+        "Let us know which part was replaced and whether the light ever went out. A recent exhaust repair gives us a specific joint to inspect. A history of misfires also matters because unburned fuel can damage a converter."
+      ]
+    ],
+    "facts": [
+      [
+        "2.5L four-cylinder",
+        "Subaru lists 4.4 US quarts of synthetic 0W-20 with a new filter for 2020."
+      ],
+      [
+        "2.4L turbo four-cylinder",
+        "The 2020 turbo takes 4.8 US quarts of synthetic 0W-20 with a new filter. The two engines use the same grade in different amounts."
+      ],
+      [
+        "Brakes and suspension",
+        "The 2020 Outback has ventilated disc brakes at all four wheels, front struts and independent double-wishbone rear suspension."
+      ]
+    ],
+    "services": [
+      "emissions",
+      "exhaust",
+      "oil-change",
+      "suspension"
+    ],
+    "sources": [
+      [
+        "Subaru bulletin 09-110-23 · catalyst performance",
+        "https://static.nhtsa.gov/odi/tsbs/2023/MC-10244906-0001.pdf"
+      ],
+      [
+        "Subaru 2020 Outback · oil specifications",
+        "https://techinfo.subaru.com/stis/doc/ownerManual/3906362_2020_Outback_GSG_1st-opt.pdf#page=51"
+      ],
+      [
+        "Subaru 2020 Outback · brakes and suspension",
+        "https://www.subaru.com/content/dam/subaru/downloads/pdf/brochures/2020/2020_OBK_Brochure.pdf#page=9"
+      ]
+    ]
+  },
+  {
+    "make": "Ford",
+    "model": "Ranger",
+    "group": "domestic",
+    "slug": "ranger",
+    "scope": "2019 · 2.3L EcoBoost",
+    "code": "",
+    "headline": "Why does my Ranger shudder when I pull away from a stop?",
+    "lead": "A shake as you leave a stoplight can feel like a rough shift. On some Rangers, the vibration starts as power reaches the rear wheels. Whether your truck has rear-wheel drive or four-wheel drive changes what we look at first.",
+    "sections": [
+      [
+        "Could it be the driveshaft?",
+        "Possibly. Ford describes a takeoff vibration on certain 2019–2023 Rangers without the Tremor package. On rear-wheel-drive trucks, the angle where the driveshaft meets the rear axle can matter. On four-wheel-drive trucks, Ford points to the driveshaft assembly. We match the symptom to your truck before recommending work."
+      ],
+      [
+        "What if I feel it when slowing down instead?",
+        "Tell us whether the vibration starts when you press the brake pedal, as you accelerate or at a particular road speed. A shake only under braking calls for a brake inspection. It falls outside the takeoff concern Ford describes."
+      ]
+    ],
+    "facts": [
+      [
+        "2019 engine and oil",
+        "The U.S. 2.3L EcoBoost takes 6.2 US quarts with a new filter. Ford specifies SAE 5W-30 for normal temperatures."
+      ],
+      [
+        "Brakes and suspension",
+        "Four-wheel disc brakes with ABS, a double-wishbone front suspension and rear leaf springs. Mention any suspension changes or if the vibration only happens while hauling."
+      ]
+    ],
+    "services": [
+      "drivability",
+      "brake-repair",
+      "suspension",
+      "oil-change"
+    ],
+    "sources": [
+      [
+        "Ford bulletin 23-2251 · acceleration shudder",
+        "https://static.nhtsa.gov/odi/tsbs/2023/MC-10241524-0001.pdf"
+      ],
+      [
+        "Ford 2019 Ranger owner’s manual",
+        "https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2019-Ford-Ranger-Owners-Manual-version-2_om_EN-US_12_2018.pdf#page=314"
+      ],
+      [
+        "Ford 2019 Ranger equipment guide",
+        "https://www.ford.com/cmslibs/content/dam/brand_ford/en_us/brand/resources/general/pdf/brochures/19_Ranger_Accessiblity_full.pdf#page=16"
+      ]
+    ]
+  },
+  {
+    "make": "Jeep",
+    "model": "Cherokee",
+    "group": "domestic",
+    "slug": "cherokee",
+    "scope": "2019 · 2.4L and 3.2L",
+    "code": "P0456",
+    "headline": "Why does my Cherokee keep reporting a small EVAP leak?",
+    "lead": "If the light went out and came back a few days later, the timing can be confusing. Your Cherokee checks for escaping fuel vapor under specific conditions, including while the engine is off. A short drive after clearing the light can miss the problem.",
+    "sections": [
+      [
+        "Does it matter whether I have the four-cylinder or the V6?",
+        "Yes. Jeep issued separate guidance for certain 2019 Cherokees with the 2.4L and 3.2L engines. We match the engine and equipment to your VIN, check the software information and use the small-leak test where supported."
+      ],
+      [
+        "How do you know the repair worked?",
+        "Our A-level technicians can use a professional scan tool to run the vehicle’s leak verification test when available. We want to see the system pass the check that flagged the problem. Waiting for the light to come back could take several trips."
+      ]
+    ],
+    "facts": [
+      [
+        "2.4L four-cylinder",
+        "Chain-driven timing. The 2019 owner’s manual lists 5.5 US quarts of SAE 0W-20 with the filter."
+      ],
+      [
+        "3.2L V6",
+        "Also chain-driven. Jeep lists 6 US quarts of SAE 5W-20 with the filter. The 2.0L turbo uses a different specification."
+      ],
+      [
+        "Suspension",
+        "Front struts and a four-link rear suspension with coil springs. Tell us which end of the Jeep makes noise and whether you hear it on turns or bumps."
+      ]
+    ],
+    "services": [
+      "emissions",
+      "computer-diagnostics",
+      "oil-change",
+      "suspension"
+    ],
+    "sources": [
+      [
+        "Jeep bulletin 18-024-19 Rev. C · 2.4L",
+        "https://static.nhtsa.gov/odi/tsbs/2019/MC-10169221-9999.pdf"
+      ],
+      [
+        "Jeep bulletin 18-084-20 · 3.2L",
+        "https://static.nhtsa.gov/odi/tsbs/2020/MC-10181610-9999.pdf"
+      ],
+      [
+        "FCA bulletin 18-089-19 · verifying a small leak",
+        "https://static.nhtsa.gov/odi/tsbs/2019/MC-10169219-9999.pdf"
+      ],
+      [
+        "2019 Jeep Cherokee owner’s manual · fluid capacities",
+        "https://manuals.plus/m/801dd4ad1f3513182f8dd9d181d469d270706ee7369b3c37aba9433b232f5424"
+      ],
+      [
+        "Jeep 2019 Cherokee technical specifications",
+        "https://www.media.stellantis.com/uploads/me/ME/2018/Jeep/Technical-Sheet/1806_Jeep_Cherokee.pdf"
+      ]
+    ]
+  },
+  {
+    "make": "Chevrolet",
+    "model": "Silverado",
+    "group": "domestic",
+    "slug": "silverado",
+    "scope": "2011 · 1500 with 5.3L V8",
+    "code": "P0521",
+    "headline": "My Silverado says to stop the engine for low oil pressure. What now?",
+    "lead": "Pull over as soon as it’s safe, turn off the engine and arrange a tow. Even if your truck sounds normal, running it with too little oil pressure can cause serious engine damage. Leave it off until the pressure has been checked.",
+    "sections": [
+      [
+        "The oil level was full. How can the pressure be low?",
+        "The dipstick tells you how much oil is in the engine. Pressure tells us about the oil moving through it. We compare a direct measurement with what the engine computer sees. That helps separate an oil supply problem from a misleading reading."
+      ],
+      [
+        "Could this be related to my oil change?",
+        "It’s worth checking the service history. GM describes pressure concerns following oil service on certain V8 trucks. Bring your receipt if it shows which filter was installed. On some engines a separate small screen can also restrict oil flow to the sensor."
+      ]
+    ],
+    "facts": [
+      [
+        "2011 5.3L gasoline V8",
+        "Chevrolet lists 6 US quarts with a filter change and recommends dexos-approved SAE 5W-30 under normal conditions. That number is a service capacity. Adding six quarts to an engine that already has oil could overfill it."
+      ],
+      [
+        "Which Silverado?",
+        "The engine code matters for GM’s diagnostic guidance. Give us the year, the 1500 or HD designation and the engine if you know it. We can confirm the exact configuration by VIN."
+      ]
+    ],
+    "services": [
+      "engine-repair",
+      "computer-diagnostics",
+      "oil-change"
+    ],
+    "sources": [
+      [
+        "Chevrolet owner’s manual · oil pressure warning",
+        "https://www.chevrolet.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2011/chevrolet/silverado_2500hd/2011-chevrolet-silverado-owners-manual.pdf#page=188"
+      ],
+      [
+        "Chevrolet owner’s manual · capacities",
+        "https://www.chevrolet.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2011/chevrolet/silverado_2500hd/2011-chevrolet-silverado-owners-manual.pdf#page=535"
+      ],
+      [
+        "GM bulletin PIP5276F · recent oil service",
+        "https://static.nhtsa.gov/odi/tsbs/2016/MC-10113888-9999.pdf"
+      ],
+      [
+        "GM bulletin PIP4786B · low pressure readings",
+        "https://static.nhtsa.gov/odi/tsbs/2015/MC-10114601-9999.pdf"
+      ]
+    ]
   }
 ];
 export const codes: CodeGuide[] = [
@@ -320,6 +590,142 @@ export const codes: CodeGuide[] = [
       [
         "Subaru technical guidance · repeat P0420",
         "https://static.nhtsa.gov/odi/tsbs/2014/MC-10234951-9999.pdf#page=8"
+      ]
+    ]
+  },
+  {
+    "code": "P0016",
+    "name": "Crankshaft and camshaft timing mismatch · Bank 1, Sensor A",
+    "headline": "Does P0016 mean I need a camshaft sensor?",
+    "lead": "It might, but P0016 tells us the engine computer sees the crankshaft and a camshaft out of step. Both sensors can be working perfectly and reporting a real timing problem.",
+    "warning": "If you hear a new rattle, the engine runs roughly, the light flashes or an oil pressure warning appears, stop as soon as it’s safe, shut the engine off and arrange a tow. Otherwise, contact the shop before driving further. A timing problem can cause engine damage.",
+    "symptoms": "Mention any rattle at startup, longer cranking or loss of power. If the code appeared after engine work, tell us which parts were serviced and when the light first came on.",
+    "possible": [
+      [
+        "Sensor or wiring repair",
+        "If a position signal drops out, the connector, wiring or sensor may need attention."
+      ],
+      [
+        "Variable valve timing repair",
+        "Some engines use oil pressure to adjust timing. A sticking control valve or an oil supply issue can keep the camshaft from moving as expected."
+      ],
+      [
+        "Timing chain or belt service",
+        "Wear or incorrect installation can change the relationship between the shafts. The repair depends on your engine’s timing system and what testing confirms."
+      ]
+    ],
+    "diagnosis": "Where the vehicle supports it, we compare the camshaft angle the computer requests with the angle it actually sees. Then we check whether the sensor signals make sense. That distinction matters when the options range from a wiring repair to opening up the engine.",
+    "question": "Why do you need my VIN if I already have the code?",
+    "answer": "Two engines sold in the same model year can use different timing systems. On certain Ford trucks, the build date and live camshaft data help us decide whether a specific timing chain bulletin applies.",
+    "services": [
+      "computer-diagnostics",
+      "engine-repair",
+      "engine-light"
+    ],
+    "sources": [
+      [
+        "Ford service bulletin · primary timing chain wear",
+        "https://static.nhtsa.gov/odi/tsbs/2017/SB-10099001-2532.pdf"
+      ],
+      [
+        "OBDeleven · P0016 causes and symptoms",
+        "https://obdeleven.com/en/p0016"
+      ]
+    ]
+  },
+  {
+    "code": "P0456",
+    "name": "Very small evaporative emissions leak",
+    "headline": "Is P0456 just a loose gas cap?",
+    "lead": "A loose fuel cap is one possibility on vehicles that have one. P0456 means the system that keeps gasoline vapors from escaping failed a very small leak check. The code can’t tell us where the vapor escaped.",
+    "warning": "If you smell strong or persistent gasoline or see leaking fuel, pull over safely, switch off the engine, move away from the vehicle and call for assistance. Don’t restart it. If the light is steady and you have no other symptoms, call to discuss scheduling a diagnostic visit.",
+    "symptoms": "Tell us if the light came on after filling up, whether you smelled fuel and whether the code has returned. Bring a photo of any other codes. It helps to know if the vehicle has a capless filler.",
+    "possible": [
+      [
+        "Fuel filler seal",
+        "A damaged seal at the filler opening can let vapor out. The design determines which part would need attention."
+      ],
+      [
+        "Purge valve",
+        "A valve that leaks when it should be closed may need replacement. We check how well it seals."
+      ],
+      [
+        "Vapor line or connection",
+        "A cracked line or leaking connection may need repair even if you’ve never seen a drop of fuel on the ground."
+      ]
+    ],
+    "diagnosis": "Our EVAP technicians can use a professional scan tool to command valves and monitor the system’s response on supported vehicles. A smoke test can help locate a physical leak. On some Jeeps we can also run a dedicated leak verification test to check the repair.",
+    "question": "Why did the light stay off for days after someone cleared it?",
+    "answer": "Some vehicles need several trips and time parked before they complete the leak check. The light may stay off until the next test runs, even if the same opening is still there.",
+    "services": [
+      "emissions",
+      "engine-light",
+      "computer-diagnostics"
+    ],
+    "sources": [
+      [
+        "FCA bulletin 18-089-19 · verifying a small leak",
+        "https://static.nhtsa.gov/odi/tsbs/2019/MC-10169219-9999.pdf"
+      ],
+      [
+        "Infiniti · EVAP leak diagnosis",
+        "https://static.nhtsa.gov/odi/tsbs/2021/MC-10190184-0001.pdf#page=2"
+      ],
+      [
+        "FCA · damaged vapor lines",
+        "https://static.nhtsa.gov/odi/tsbs/2020/MC-10173335-9999.pdf#page=5"
+      ],
+      [
+        "Firestone · gasoline odors",
+        "https://www.firestonecompleteautocare.com/blog/maintenance/smell-of-gas-in-car/"
+      ]
+    ]
+  },
+  {
+    "code": "P0521",
+    "name": "Engine oil pressure sensor range or performance",
+    "headline": "Is P0521 a bad oil pressure sensor or is the pressure really low?",
+    "lead": "Either is possible. P0521 means the engine computer received an oil pressure reading outside the range it expected. We need to confirm actual oil pressure before recommending a sensor.",
+    "warning": "If the oil pressure warning comes on or the gauge drops to low, pull over as soon as you can safely do so, switch off the engine and have the vehicle towed. Don’t restart it to see if the warning goes away. If you only have a stored code, call before driving.",
+    "symptoms": "Tell us what the gauge showed, what message appeared and whether the engine was hot or cold. If the warning started after service, your last oil change receipt is especially helpful.",
+    "possible": [
+      [
+        "Pressure sensor or wiring",
+        "If measured pressure is normal, a faulty sender or damaged electrical connection could explain the reading."
+      ],
+      [
+        "Restricted flow to the sensor",
+        "On certain GM engines a small screen can collect debris. The sensor may see low pressure even when pressure at the oil filter housing is normal."
+      ],
+      [
+        "Oil supply problem",
+        "If measured pressure is low, we investigate the oil level, filter and lubrication system. The repair depends on what is limiting oil flow."
+      ]
+    ],
+    "diagnosis": "The scan tool tells us what pressure the computer sees. A separate pressure measurement lets us check that reading against the engine itself. We use the two results to explain whether the problem is in the signal or the engine’s oil supply.",
+    "question": "Can I wait until my next oil change?",
+    "answer": "Get the reading checked promptly. The oil life display estimates when service is due. It can still show plenty of oil life while the engine has dangerously low pressure.",
+    "services": [
+      "engine-repair",
+      "computer-diagnostics",
+      "oil-change"
+    ],
+    "sources": [
+      [
+        "Chevrolet owner’s manual · oil pressure warning",
+        "https://www.chevrolet.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2011/chevrolet/silverado_2500hd/2011-chevrolet-silverado-owners-manual.pdf#page=188"
+      ],
+      [
+        "GM bulletin PIP4786B · low pressure readings",
+        "https://static.nhtsa.gov/odi/tsbs/2015/MC-10114601-9999.pdf"
+      ],
+      [
+        "GM bulletin PIP5276F · recent oil service",
+        "https://static.nhtsa.gov/odi/tsbs/2016/MC-10113888-9999.pdf"
+      ],
+      [
+        "P0521 · sensor and circuit concerns",
+        "https://www.carparts.com/blog/p0521-code-engine-oil-pressure-sensor-switch-range-performance/"
       ]
     ]
   }

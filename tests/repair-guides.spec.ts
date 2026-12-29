@@ -8,6 +8,14 @@ test('guide search, canonical paths and booking links', async ({ page }) => {
   await input.fill('p0420');
   await expect(cards).toHaveCount(1);
   await expect(cards).toHaveAttribute('href', codePath('P0420'));
+  for (const query of ['2014 f150', 'Ford F-150']) {
+    await input.fill(query);
+    await expect(cards).toHaveCount(1);
+    await expect(cards).toHaveAttribute('href', '/vehicles/domestic/ford/f-150/');
+  }
+  await input.fill('p0456');
+  await expect(cards).toHaveCount(1);
+  await expect(cards).toHaveAttribute('href', codePath('P0456'));
   await input.fill('missing');
   await expect(cards).toHaveCount(0);
   await input.fill('');
@@ -47,4 +55,12 @@ test('mobile guide links stay in flow below the site header', async ({ page }) =
   await page.goto('/vehicles/domestic/ford/escape/');
   await expect(page.locator('.repair-guide nav[aria-label="Breadcrumb"]')).toHaveCSS('position','static');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('specific warnings take priority over general check engine guidance', async ({ page }) => {
+  for (const [code, message] of [['P0521', 'towed'], ['P0456', 'leaking fuel'], ['P0016', 'rattle']] as const) {
+    await page.goto(codePath(code));
+    await expect(page.locator('.rg-warning')).toContainText(message);
+    await expect(page.locator('article')).toContainText('more than 20 years');
+  }
 });
