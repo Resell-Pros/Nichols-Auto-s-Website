@@ -41,3 +41,10 @@ test('model feed excludes other models and makes, even with matching model names
   await expect(page.locator('.rg-feed .repair-card')).toHaveCount(1);
   await expect(page.locator('.rg-feed')).toContainText('Brake service');
 });
+
+test('mobile guide links stay in flow below the site header', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 840 });
+  await page.goto('/vehicles/domestic/ford/escape/');
+  await expect(page.locator('.repair-guide nav[aria-label="Breadcrumb"]')).toHaveCSS('position','static');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});

@@ -1,5 +1,6 @@
 .repair-guide { padding-block: 38px 88px; }
-.repair-guide nav[aria-label="Breadcrumb"] { display:flex; flex-wrap:wrap; gap:20px; font-size:14px; }
+.repair-guide nav[aria-label="Breadcrumb"] { display:flex; position:static; justify-content:flex-start; flex-wrap:wrap; gap:4px 20px; padding:0; box-shadow:none; border:0; background:transparent; }
+.repair-guide nav[aria-label="Breadcrumb"] > a { padding:10px 0; font-size:14px; white-space:normal; }
 .repair-guide a:not(.button) { text-decoration:underline; text-underline-offset:4px; }
 .repair-guide header { max-width:930px; padding:40px 0 30px; }
 .repair-guide .eyebrow { text-transform:uppercase; font-size:12px; margin-bottom:16px; }
