@@ -253,10 +253,10 @@ export const domesticArticles: VehicleArticle[] = [
   },
   {
     slug: 'ford',
-    seoTitle: `Ford F-Series, Mustang, and Explorer service`,
+    seoTitle: `Ford repair and Escape service in Wheat Ridge`,
     headline: `Ford scheduled service and mechanical repair`,
-    summary: `Henry Ford founded the company in 1903, and the Model T that followed was built on an assembly line, which Ford took as an industry first and still uses. A household can split its Fords among a Fusion sedan, a Mustang, an Explorer, and an F-150. Scheduled maintenance is how we look after these Fords. The engine choices are what separate those models.`,
-    meta: `Mechanical Ford repair in Wheat Ridge for Mustang, F-Series, Explorer, and Expedition, including scheduled service.`,
+    summary: `Is your Escape losing coolant or your F-150 hesitating on the way up I-70? Tell us the model, engine and when the symptoms appear. If you already have a scan report, we can use it to plan the next checks.`,
+    meta: `Ford diagnostics and maintenance at Nichols Auto Repair in Wheat Ridge. Explore our Escape guide or schedule service for your Ford.`,
     sections: [
       {
         heading: `Henry Ford's 1903 company and the Model T line`,
@@ -409,10 +409,10 @@ export const domesticArticles: VehicleArticle[] = [
   },
   {
     slug: 'jeep',
-    seoTitle: `Jeep Wrangler and Grand Cherokee service`,
+    seoTitle: `Jeep repair and Grand Cherokee service in Wheat Ridge`,
     headline: `Jeep mechanical repair in Wheat Ridge`,
-    summary: `Jeep's civilian story starts with the CJ farm vehicle, and the Wrangler is the body-on-frame SUV people still picture, sold as a two-door or a more popular four-door. Beside it, the Grand Cherokee has collected more than 30 awards, and the Gladiator adds a mid-size pickup. The Cherokee, Compass, and Renegade cover the smaller crossovers, with a 2019 update on both the Cherokee and the Renegade.`,
-    meta: `Mechanical Jeep repair in Wheat Ridge for Wrangler, Cherokee, Grand Cherokee, Compass, Renegade, and Gladiator.`,
+    summary: `Does your Grand Cherokee shake at a stoplight, or does your Wrangler pull when you brake? Tell us when it happens and which warning lights came on. We can plan a visit around those clues.`,
+    meta: `Jeep diagnostics and maintenance at Nichols Auto Repair in Wheat Ridge. Explore our Grand Cherokee guide or schedule service for your Jeep.`,
     sections: [
       {
         heading: `Wartime 4x4s, a 28-year Wagoneer, and a Toledo headquarters`,

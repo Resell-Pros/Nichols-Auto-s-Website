@@ -1,0 +1,12 @@
+---
+import RepairGuide from '../../components/RepairGuide.astro';
+import { codes } from '../../data/repair-guides';
+
+export function getStaticPaths() {
+  return codes.map(guide => ({
+    params: { code: guide.code.toLowerCase() },
+    props: { guide },
+  }));
+}
+---
+<RepairGuide guide={Astro.props.guide} />

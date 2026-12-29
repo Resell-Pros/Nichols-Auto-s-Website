@@ -33,7 +33,12 @@ const pageDescription = article?.metaDescription ?? intro;
   schemas={article && detail ? [servicePageSchemas(article, detail)] : undefined}
 >
   {article && detail ? (
-    <ServiceArticle article={article} detail={detail} />
+    <>
+      <ServiceArticle article={article} detail={detail} />
+      {['engine-light', 'check-engine'].includes(detail.slug) && (
+        <p class="wrap section-bottom"><a class="text-link" href="/repair-guides/">Look up a check engine code or vehicle guide →</a></p>
+      )}
+    </>
   ) : detail ? (
     <EditorialHero
       title={title}

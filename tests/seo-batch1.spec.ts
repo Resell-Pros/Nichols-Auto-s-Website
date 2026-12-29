@@ -12,7 +12,7 @@ test('sitemap omits lastmod and lists every canonical route', async ({ request }
   expect(xml).toContain('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
   expect(xml).not.toContain('<lastmod>');
   const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
-  expect(urls.length).toBe(112);
+  expect(urls.length).toBe(119);
   expect(new Set(urls).size).toBe(urls.length);
   for (const url of urls) {
     expect(url.startsWith('https://nicholsautorepair.net/')).toBeTruthy();

@@ -2,10 +2,12 @@
 interface Props {
   limit?: number;
   fallback: string;
+  make?: string;
+  model?: string;
 }
-const { limit, fallback } = Astro.props;
+const { limit, fallback, make, model } = Astro.props;
 ---
-<div id="recent-repairs" data-recent-repairs data-limit={limit}>
+<div id="recent-repairs" data-recent-repairs data-limit={limit} data-make={make} data-model={model}>
   <!--recent-repairs-->
   <p class="recent-repairs-fallback">{fallback}</p>
   <!--/recent-repairs-->
@@ -153,7 +155,11 @@ const { limit, fallback } = Astro.props;
       if (!contentType.includes('json')) return;
       const payload = await response.json() as { stories?: FeedStory[] };
       const stories = Array.isArray(payload.stories) ? payload.stories : [];
-      const cards = stories.map(cardFor).filter((card): card is HTMLElement => card !== null);
+      const match = (value: unknown, expected?: string) =>
+        !expected || (typeof value === 'string' && value.trim().toLowerCase() === expected.toLowerCase());
+      const cards = stories
+        .filter(story => story && match(story.make, target.dataset.make) && match(story.model, target.dataset.model))
+        .map(cardFor).filter((card): card is HTMLElement => card !== null);
       const limit = Number(target.dataset.limit);
       const visible = Number.isInteger(limit) && limit > 0 ? cards.slice(0, limit) : cards.slice(0, 24);
       if (!visible.length) return;

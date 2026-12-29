@@ -1,4 +1,5 @@
 ---
+import { models, modelPath } from '../../../data/repair-guides';
 import Base from '../../../layouts/Base.astro';
 import Icon from '../../../components/Icon.astro';
 import { loadShopSchedule } from '../../../data/hours';
@@ -52,6 +53,9 @@ const towns = article.towns.map(slug => {
         <span class="eyebrow">NICHOLS AUTO REPAIR · WHEAT RIDGE, CO</span>
         <h1>{article.headline}</h1>
         <p>{article.summary}</p>
+        {models.filter(g => g.make.toLowerCase() === make.slug).map(g => (
+          <p><a class="text-link" href={modelPath(g)}>{g.make} {g.model} guide · {g.scope} →</a></p>
+        ))}
         <div class="article-actions">
           <a class="button" href="/appointments/">Book an appointment <Icon /></a>
           <a class="text-link" href={shop.phoneHref}>{shop.phone} <Icon name="phone" /></a>
