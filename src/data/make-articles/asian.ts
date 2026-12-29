@@ -541,10 +541,10 @@ export const asianArticles: VehicleArticle[] = [
   },
   {
     slug: 'subaru',
-    seoTitle: `Subaru Crosstrek, Forester, and WRX service`,
+    seoTitle: `Subaru repair and Forester service in Wheat Ridge`,
     headline: `Subaru mechanical repair in Wheat Ridge`,
-    summary: `Subaru started inside Fuji Heavy Industries and put the 1500 on the road in 1954. The BRZ and the WRX are the performance models we see from the later years. The Crosstrek and Forester carry the utility side, with the Impreza as the entry car.`,
-    meta: `Mechanical Subaru repair in Wheat Ridge for BRZ, WRX, Crosstrek, and Forester: maintenance and repairs.`,
+    summary: `Does your Forester have a check engine light, or are you hearing a hum from your Outback as you pick up speed? Tell us the year, engine and what you’ve noticed. A scan report or a previous estimate is welcome.`,
+    meta: `Subaru diagnostics and maintenance at Nichols Auto Repair in Wheat Ridge. Explore our Forester guide or schedule service for your Subaru.`,
     sections: [
       {
         heading: `Fuji Heavy Industries and the early cars`,
@@ -649,10 +649,10 @@ export const asianArticles: VehicleArticle[] = [
   },
   {
     slug: 'toyota',
-    seoTitle: `Toyota Camry, RAV4, and Tacoma service`,
+    seoTitle: `Toyota repair and 4Runner service in Wheat Ridge`,
     headline: `Toyota mechanical repair, hybrids included`,
-    summary: `Toyota grew into the world’s second-largest automaker, and hybrids show up on many of the cars we see. A RAV4 and a Camry can wear very different powertrains. The Prius name also covered a Prius C and a Prius V, which used to be sold. Tacoma and Tundra pickups sit on the truck side.`,
-    meta: `Mechanical Toyota repair in Wheat Ridge for RAV4, Camry, Prius, Tacoma, and Tundra, including hybrids.`,
+    summary: `A 4Runner that regularly tows into the foothills may need different maintenance from one used for a commute across Wheat Ridge. Bring your service history and tell us how you use your Toyota so we can sort out what’s due.`,
+    meta: `Toyota diagnostics and maintenance at Nichols Auto Repair in Wheat Ridge. Explore our 4Runner guide or schedule service for your Toyota.`,
     sections: [
       {
         heading: `From a small firm to second in the world`,

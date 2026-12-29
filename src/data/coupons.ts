@@ -1,5 +1,5 @@
 /** Active shop coupon codes. Matching is case-insensitive; stored values keep this spelling. */
-export const couponCodes = ['10%off', 'Health123', 'Fluids123', 'Brakes123'] as const;
+export const couponCodes = ['Brakes299', '10%off', 'Health123', 'Fluids123', 'Brakes123'] as const;
 
 export type CouponCode = (typeof couponCodes)[number];
 

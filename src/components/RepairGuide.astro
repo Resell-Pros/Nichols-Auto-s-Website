@@ -1,0 +1,100 @@
+---
+import Base from '../layouts/Base.astro';
+import RecentRepairs from './RecentRepairs.astro';
+import { shop } from '../data/site';
+import { serviceDetails, serviceDetailPath } from '../data/service-details';
+import { models, modelPath, makePath, hub, codePath, technicians, safety, type ModelGuide, type CodeGuide } from '../data/repair-guides';
+import '../styles/repair-guides.css';
+
+interface Props { guide: ModelGuide | CodeGuide }
+const { guide } = Astro.props;
+const model = 'model' in guide ? guide : null;
+const diagnostic = 'possible' in guide ? guide : null;
+const label = model ? model.make + ' ' + model.model : guide.code;
+const title = model ? label + ' repair and maintenance in Wheat Ridge' : label + ' – ' + diagnostic?.name;
+const links = guide.services.map(slug => {
+  const service = serviceDetails.find(item => item.slug === slug);
+  if (!service) throw new Error('Unknown guide service ' + slug);
+  return { label: service.title, href: serviceDetailPath(slug) };
+});
+const crumbs = [
+  {name:'Home', href:'/'}, {name:'Repair guides', href:hub},
+  ...(model ? [{name:model.make, href:makePath(model)}] : []),
+  {name:label, href:Astro.url.pathname},
+];
+const schema = {
+  '@context':'https://schema.org', '@type':'BreadcrumbList',
+  itemListElement: crumbs.map(({name,href},i) => ({
+    '@type':'ListItem', position:i+1, name, item:shop.url+href,
+  })),
+};
+---
+<Base title={title} description={label + ' • ' + guide.headline + ' Explore possible causes and service options with Nichols Auto Repair in Wheat Ridge.'} schemas={[schema]}>
+  <div class="wrap repair-guide">
+    <nav aria-label="Breadcrumb">
+      <a href={hub}>All repair guides</a>
+      {model && <a href={makePath(model)}>{model.make} service</a>}
+    </nav>
+    <header>
+      <span class="eyebrow">{label} &nbsp; / &nbsp; {model?.scope ?? diagnostic?.name}</span>
+      <h1>{guide.headline}</h1>
+      <p>{guide.lead}</p>
+    </header>
+    <div class="rg-columns">
+      <article>
+        {diagnostic && <>
+          <section class="rg-warning">
+            <h2>Can I keep driving?</h2>
+            <p>{diagnostic.warning ?? safety}</p>
+            <a href="/services/check-engine/">More about warning lights</a>
+          </section>
+          <section><h2>What should I tell the shop?</h2><p>{diagnostic.symptoms}</p></section>
+          <section>
+            <h2>Top repairs to consider</h2>
+            <p>These are possible repairs. We’ll explain which ones the test results support before you decide what to do.</p>
+            <dl>{diagnostic.possible.map(([term, body]) => <div><dt>{term}</dt><dd>{body}</dd></div>)}</dl>
+          </section>
+          <section>
+            <h2>Already had your code read?</h2>
+            <p>{technicians}</p><p>{diagnostic.diagnosis}</p>
+          </section>
+          <section>
+            <h2>{diagnostic.question}</h2><p>{diagnostic.answer}</p>
+            {models.filter(g => g.code === diagnostic.code).map(g =>
+              <a class="rg-row" href={modelPath(g)}>{g.make} {g.model} · {g.scope} →</a>)}
+          </section>
+        </>}
+        {model && <>
+          {model.code && <a class="rg-row" href={codePath(model.code)}>What does {model.code} mean? Possible repairs and driving advice →</a>}
+          {model.sections.map(([question, answer]) => <section><h2>{question}</h2><p>{answer}</p></section>)}
+          <section>
+            <h2>Service details for this model</h2>
+            <p>Match your year and engine before using these U.S. specifications. If yours differs, call with your vehicle details.</p>
+            <dl>{model.facts.map(([term, body]) => <div><dt>{term}</dt><dd>{body}</dd></div>)}</dl>
+          </section>
+        </>}
+        <section class="rg-sources">
+          <h2>References</h2>
+          {guide.sources.map(([name,url]) => <a href={url}>{name} ↗</a>)}
+          {diagnostic && <a href="https://www.aaa.com/autorepair/articles/check-engine-light">AAA · check engine light safety ↗</a>}
+        </section>
+      </article>
+      <aside>
+        <div class="rg-call">
+          <span class="eyebrow">WHEAT RIDGE, CO</span>
+          <h2>Talk to Nichols</h2>
+          <p>Tell us the year, mileage and what you’ve noticed. We’ll explain what needs checking and discuss diagnostic costs before testing begins.</p>
+          <a class="button" href="/appointments/">Request an appointment</a>
+          <a href={shop.phoneHref}>Call {shop.phone}</a>
+        </div>
+        <h3>Related services</h3>
+        {links.map(link => <a class="rg-row" href={link.href}>{link.label} →</a>)}
+      </aside>
+    </div>
+    {model && <section class="rg-feed">
+      <h2>Recent work on the {label}</h2>
+      <RecentRepairs make={model.make} model={model.model} limit={3} fallback="No matching entry is showing in the latest shop feed." />
+      <a href="/repair-stories/">See recent work across all makes →</a>
+    </section>}
+  </div>
+</Base>

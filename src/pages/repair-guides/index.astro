@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import { guideLinks } from '../../data/repair-guides';
+import { shop } from '../../data/site';
+import '../../styles/repair-guides.css';
+---
+<Base title="Vehicle repair guides and check engine codes" description="Find your model or check engine code, compare symptoms and get help from Nichols Auto Repair in Wheat Ridge.">
+  <div class="wrap repair-guide">
+    <header>
+      <span class="eyebrow">NICHOLS AUTO REPAIR · WHEAT RIDGE</span>
+      <h1>What’s going on with your car?</h1>
+      <p>Start with the model you drive or the code on your scan report.</p>
+      <label for="guide-filter">Search by vehicle, symptom or code</label>
+      <input id="guide-filter" type="search" placeholder="Try Escape, misfire or P0420" />
+      <span role="status" id="guide-count"></span>
+    </header>
+    <div class="rg-cards">
+      {guideLinks.map(link => <a href={link.href}>
+        <strong>{link.label}</strong><small>{link.detail}</small><span>{link.question} →</span>
+      </a>)}
+    </div>
+    <p>Don’t see your vehicle? <a href={shop.phoneHref}>Call {shop.phone}</a> or <a href="/vehicles/">browse all makes</a>.</p>
+  </div>
+</Base>
+<script>
+  const input = document.querySelector<HTMLInputElement>('#guide-filter');
+  const guideStatus = document.querySelector('#guide-count');
+  const cards = Array.from(document.querySelectorAll<HTMLAnchorElement>('.rg-cards a'));
+  const normalize = (value: string) => value.toLowerCase().replace(/[-–]/g, '');
+  function filterGuides() {
+    const words = normalize(input?.value ?? '').trim().split(/\s+/);
+    for (const card of cards) {
+      const content = normalize(card.textContent ?? '');
+      card.hidden = !words.every(word => content.includes(word));
+    }
+    const count = cards.filter(card => !card.hidden).length;
+    if (guideStatus) guideStatus.textContent = count === 1 ? '1 guide' : count + ' guides';
+  }
+  input?.addEventListener('input', filterGuides);
+  filterGuides();
+</script>
