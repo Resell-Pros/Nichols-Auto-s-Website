@@ -79,7 +79,7 @@ export const GET: APIRoute = async () => {
   lines.push(`- [Privacy](${abs('/privacy/')})`);
   lines.push(`- [Reviews](${abs('/reviews/')})`);
   lines.push(`- [FAQs](${abs('/shop/faq/')})`);
-  lines.push(`- [Coupons, discounts, and service specials](${abs('/shop/specials/')}): 10% off a qualifying repair over $300 (code 10%off, maximum discount $100), a free visual health check with any service (Health123), buy 2 get 1 free on eligible fluid services (Fluids123; see ${abs('/services/fluid-flush/')}), and 15% off a qualifying brake package (Brakes123). Mention the code at check-in. Offers cannot be combined. Ask the shop whether a discount is still current.`);
+  lines.push(`- [Coupons, discounts, and service specials](${abs('/shop/specials/')}): $299 brake package per axle, front or rear (Brakes299), including brake pads, new hardware, installation labor and a visual vehicle health check. Rotors and additional repairs cost extra. Other offers include 10% off a qualifying repair over $300 (code 10%off, maximum discount $100), a free visual health check with any service (Health123), buy 2 get 1 free on eligible fluid services (Fluids123; see ${abs('/services/fluid-flush/')}), and 15% off a qualifying brake package (Brakes123). Mention the code at check-in. No cash value. Offers cannot be combined. Ask the shop whether a discount is still current.`);
   lines.push(`- [Site map](${abs('/site-map/')})`);
   lines.push('');
   lines.push(`${detailed.size} service ${detailed.size === 1 ? 'page has' : 'pages have'} a full article. The rest are shorter summaries until they are expanded.`);

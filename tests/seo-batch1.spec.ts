@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 import { guideLinks } from '../src/data/repair-guides';
 
-const couponCodes = ['10%off', 'Health123', 'Fluids123', 'Brakes123'] as const;
+const couponCodes = ['Brakes299', '10%off', 'Health123', 'Fluids123', 'Brakes123'] as const;
 
 test('sitemap omits lastmod and lists every canonical route', async ({ request }) => {
   test.setTimeout(120000);
@@ -70,10 +70,24 @@ test('services index uses the updated heading and appointment CTA', async ({ pag
   await expect(page.locator('#main a[href="/services/check-engine/"]')).toBeVisible();
 });
 
+test('Brakes299 lists the one-axle terms and carries through to booking', async ({ page }) => {
+  await page.goto('/shop/specials/?utm_source=google');
+  const card = page.locator('article#Brakes299');
+  await expect(card.getByRole('heading')).toContainText('$299 brake package per axle');
+  await expect(card).toContainText('Front or rear');
+  await expect(card).toContainText('brake pads, new hardware, installation labor and a visual vehicle health check');
+  await expect(card.locator('.fine')).toContainText('Rotors and additional repairs cost extra.');
+  await expect(card.locator('.fine')).toContainText('No cash value. Cannot be combined with any other offer.');
+  await card.locator('.coupon-book').click();
+  expect(new URL(page.url()).searchParams.get('utm_source')).toBe('google');
+  await expect(page.getByLabel('More information')).toHaveValue('Coupon code: Brakes299');
+  await expect(page.locator('#booking-coupon-applied')).toContainText('Brakes299');
+});
+
 test('specials cards book with a coupon and appointments prefill valid codes', async ({ page }) => {
   await page.goto('/shop/specials/');
   const books = page.getByRole('link', { name: 'Book with this coupon' });
-  await expect(books).toHaveCount(4);
+  await expect(books).toHaveCount(couponCodes.length);
   for (const [index, code] of couponCodes.entries()) {
     await expect(books.nth(index)).toHaveAttribute('href', `/appointments/?coupon=${encodeURIComponent(code)}`);
   }
@@ -100,7 +114,7 @@ test('specials cards book with a coupon and appointments prefill valid codes', a
 test('specials coupon links keep ad attribution params and still prefill the coupon', async ({ page }) => {
   await page.goto('/shop/specials/?gclid=test123&utm_source=google&utm_medium=cpc');
   const books = page.getByRole('link', { name: 'Book with this coupon' });
-  await expect(books).toHaveCount(4);
+  await expect(books).toHaveCount(couponCodes.length);
   for (const [index, code] of couponCodes.entries()) {
     const href = await books.nth(index).getAttribute('href');
     const url = new URL(href!, 'http://127.0.0.1:4322');
@@ -111,7 +125,7 @@ test('specials coupon links keep ad attribution params and still prefill the cou
     expect(url.searchParams.get('utm_medium')).toBe('cpc');
   }
 
-  await books.nth(3).click();
+  await books.nth(couponCodes.indexOf('Brakes123')).click();
   await expect(page).toHaveURL(/\/appointments\/\?/);
   const landed = new URL(page.url());
   expect(landed.searchParams.get('coupon')).toBe('Brakes123');

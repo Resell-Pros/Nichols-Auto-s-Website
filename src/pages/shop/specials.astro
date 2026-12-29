@@ -11,10 +11,25 @@ const pageUrl = new URL('/shop/specials/', shop.url).href;
 const imageUrl = new URL(image, shop.url).href;
 const shopId = `${shop.url}/#shop`;
 const title = 'Auto Repair Coupons, Discounts & Specials in Wheat Ridge, CO';
-const description = 'Coupons and discounts at Nichols Auto Repair in Wheat Ridge: 10% off repairs over $300 (max $100), a free visual health check, buy 2 get 1 free fluid services, and 15% off brake packages.';
+const description = 'Get a $299 brake package per axle at Nichols Auto Repair in Wheat Ridge, CO. Includes pads, new hardware, labor and a visual vehicle health check. See all coupons.';
 const finePrint = 'Mention code at check-in. No cash value. Cannot be combined with any other offer.';
 
 const coupons = [
+  {
+    code: 'Brakes299',
+    tone: 'navy',
+    icon: 'rotor',
+    accent: '$299',
+    rest: 'brake package per axle',
+    detail: 'Includes brake pads, new hardware, installation labor and a visual vehicle health check.',
+    pill: 'One axle · Front or rear',
+    terms: 'Rotors and additional repairs cost extra.',
+    name: '$299 brake package per axle (front or rear)',
+    price: 299,
+    featured: true,
+    href: '/services/brake-repair/',
+    link: 'Brake repair',
+  },
   {
     code: '10%off',
     tone: 'navy',
@@ -64,6 +79,10 @@ const coupons = [
 
 const faqs = [
   {
+    question: 'Does the $299 brake package cover all four wheels?',
+    answer: 'Brakes299 covers one axle, either both front wheels or both rear wheels. It includes brake pads, new hardware, installation labor and a visual vehicle health check. Rotors and additional repairs cost extra. You can choose this offer or the 15% brake discount, but you can’t use both together.',
+  },
+  {
     question: 'How do I use a coupon?',
     answer: 'Choose an offer and mention its coupon code at check-in before work begins.',
   },
@@ -73,7 +92,7 @@ const faqs = [
   },
   {
     question: 'What counts as a qualifying repair or brake package?',
-    answer: 'The 10% discount applies to a repair over $300, and it stops at $100. The brake discount applies to a qualifying brake package. Buy 2, get 1 free applies to eligible fluid services. Ask at check-in if you are not sure a job qualifies.',
+    answer: 'The 10% discount applies to a repair over $300, and it stops at $100. The 15% discount applies to a qualifying brake package. Buy 2, get 1 free applies to eligible fluid services. Ask at check-in if you are not sure a job qualifies.',
   },
   {
     question: 'Do coupons expire?',
@@ -89,7 +108,8 @@ const offerNodes = coupons.map(coupon => ({
   '@type': 'Offer',
   '@id': `${pageUrl}#${coupon.code}`,
   name: coupon.name,
-        description: `${coupon.detail}. This discount uses coupon code ${coupon.code}. ${finePrint}`,
+  description: [coupon.detail.replace(/\.?$/, '.'), coupon.terms, `Coupon code ${coupon.code}.`, finePrint].filter(Boolean).join(' '),
+  ...(coupon.price ? { price: coupon.price, priceCurrency: 'USD' } : {}),
   url: pageUrl,
   seller: { '@id': shopId },
 }));
@@ -136,7 +156,7 @@ const schemas = [{
       <p class="eyebrow">Nichols Auto Repair · Wheat Ridge, CO</p>
       <h1>Auto Repair Coupons, Discounts &amp; Service Specials</h1>
       <p class="specials-sub">Save on qualifying auto repair and maintenance at our Wheat Ridge shop.</p>
-      <p>These are the coupons and discounts Nichols Auto Repair is offering at check-in: 10% off a qualifying repair over $300 (code 10%off, maximum discount $100), a free visual vehicle health check with any service (Health123), buy 2 get 1 free on eligible fluid services (Fluids123), and 15% off a qualifying brake package (Brakes123). Mention one code before work begins. Offers cannot be combined and have no cash value.</p>
+      <p>Use <strong>Brakes299</strong> for a $299 brake package per axle, front or rear. Other offers include 15% off qualifying brake packages, 10% off repairs over $300 (up to $100 off), a free visual vehicle health check with any service and buy two, get one free on eligible fluid services. Mention one code at check-in before work begins. Offers cannot be combined and have no cash value.</p>
       <p class="specials-address"><Icon name="pin" /> <span>{shop.street} · {shop.city}</span></p>
     </div>
     <div class="specials-photo">
@@ -146,7 +166,7 @@ const schemas = [{
 
   <section class="wrap specials-grid" aria-label="Current coupons">
     {coupons.map(coupon => (
-      <article class:list={['coupon', coupon.tone]}>
+      <article id={coupon.code} class:list={['coupon', coupon.tone, { featured: coupon.featured }]}>
         <div class="coupon-main">
           <span class="coupon-icon" aria-hidden="true">
             {coupon.icon === 'tools' && <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 30 8 38l-2-2 8-8M30 14l8-8 4 4-8 8"/><path d="M18 20a8 8 0 0 0 10 10l8-8a8 8 0 0 0-10-10l-2 2 6 6-4 4-6-6-2 2Z"/></svg>}
@@ -167,7 +187,7 @@ const schemas = [{
             <span class="copied" hidden>Copied</span>
           </button>
         </div>
-        <p class="fine">{finePrint}</p>
+        <p class="fine">{coupon.terms && `${coupon.terms} `}{finePrint}</p>
         <a class="coupon-book" href={couponBookingPath(coupon.code)}>Book with this coupon</a>
         <a class="coupon-link" href={coupon.href}>{coupon.link} <Icon /></a>
       </article>
@@ -336,6 +356,13 @@ const schemas = [{
     padding: 22px 22px 16px;
     border: 2px dashed #c6a15a;
     border-radius: 18px;
+  }
+
+  .coupon.featured { grid-column: 1 / -1; }
+  @media (min-width: 981px) {
+    .coupon.featured .coupon-book { grid-column: 3; grid-row: 2; }
+    .coupon.featured .fine { grid-column: 2; grid-row: 2; align-self: center; }
+    .coupon.featured .coupon-link { grid-column: 2; }
   }
 
   .coupon.navy {
